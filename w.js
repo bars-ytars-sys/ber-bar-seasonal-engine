@@ -462,31 +462,36 @@ if (location.hostname === "ecobr.ru") {
     return true;
   }
 
-  const tabletMenuWidth = matchMedia('(min-width: 641px) and (max-width: 1199px)');
-  let tabletMenuLoading = false;
+  const desktopMenuWidth = matchMedia('(min-width: 641px)');
+  let desktopMenuAssetsAttached = false;
 
-  function loadTabletMenu() {
-    if (!tabletMenuWidth.matches || tabletMenuLoading || !mountDesktopMenu()) return;
-    tabletMenuLoading = true;
+  function loadDesktopMenu() {
+    if (!desktopMenuWidth.matches || desktopMenuAssetsAttached || !mountDesktopMenu()) return;
+    desktopMenuAssetsAttached = true;
     const assets = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/';
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.href = assets + 'menu-layout.css?v=3a6f4cfafa';
+    const wideStylesheet = document.createElement('link');
+    wideStylesheet.rel = 'stylesheet';
+    wideStylesheet.media = '(min-width: 1200px)';
+    wideStylesheet.href = assets + 'menu-layout-wide.css?v=81a77667b5';
     const script = document.createElement('script');
     script.src = assets + 'menu-layout.js?v=179a774d85';
     const reset = () => {
-      tabletMenuLoading = false;
+      desktopMenuAssetsAttached = false;
       stylesheet.remove();
+      wideStylesheet.remove();
       script.remove();
     };
     stylesheet.addEventListener('error', reset, { once: true });
     script.addEventListener('error', reset, { once: true });
     stylesheet.addEventListener('load', () => document.head.append(script), { once: true });
-    document.head.append(stylesheet);
+    document.head.append(stylesheet, wideStylesheet);
   }
 
-  loadTabletMenu();
-  tabletMenuWidth.addEventListener('change', loadTabletMenu);
+  loadDesktopMenu();
+  desktopMenuWidth.addEventListener('change', loadDesktopMenu);
 
   function mountMenu(record) {
     const art = record.querySelector('.t396__artboard');
@@ -607,7 +612,7 @@ if (location.hostname === "ecobr.ru") {
   document.addEventListener('click', event => {
     if (event.target.closest?.('a[href="#menu"]')) {
       mountDesktopMenu();
-      loadTabletMenu();
+      loadDesktopMenu();
       return;
     }
     if (!event.target.closest?.('a[href="#menum"]')) return;

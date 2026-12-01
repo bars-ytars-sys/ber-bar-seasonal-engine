@@ -4,13 +4,18 @@ import hashlib,re
 
 HERE=Path(__file__).resolve().parent
 def apply(source,prefix):
-    for kind,tag,attr in [('css','link','href'),('js','script','src')]:
-        name='menu-layout.'+kind
-        source=re.sub(r'<link\b[^>]*href=["\'][^"\']*/menu-layout\.css[^"\']*["\'][^>]*>','',source) if kind=='css' else re.sub(r'<script\b[^>]*src=["\'][^"\']*/menu-layout\.js[^"\']*["\'][^>]*></script>','',source)
-        digest=hashlib.sha256((HERE/'assets'/name).read_bytes()).hexdigest()[:10]
-        url=f'{prefix}/br-assets/{name}?v={digest}'
-        code=f'<link rel="stylesheet" href="{url}">' if kind=='css' else f'<script src="{url}" defer></script>'
-        close='</head>' if kind=='css' else '</body>'
+    assets = (
+        ('menu-layout.css', 'link', 'href', '</head>'),
+        ('menu-layout-wide.css', 'link', 'href', '</head>'),
+        ('menu-layout.js', 'script', 'src', '</body>'),
+    )
+    for name, tag, attr, close in assets:
+        is_stylesheet = tag == 'link'
+        pattern = rf'<{tag}\b[^>]*{attr}=["\'][^"\']*/{re.escape(name)}[^"\']*["\'][^>]*>'
+        source = re.sub(pattern if is_stylesheet else pattern + '</script>', '', source)
+        digest = hashlib.sha256((HERE / 'assets' / name).read_bytes()).hexdigest()[:10]
+        url = f'{prefix}/br-assets/{name}?v={digest}'
+        code = f'<link rel="stylesheet" href="{url}">' if is_stylesheet else f'<script src="{url}" defer></script>'
         assert close in source
-        source=source.replace(close,code+close,1)
+        source = source.replace(close, code + close, 1)
     return source

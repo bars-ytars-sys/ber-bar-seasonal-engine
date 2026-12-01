@@ -418,6 +418,47 @@ if (location.hostname === "ecobr.ru") {
     return element;
   }
 
+  function mountDesktopMenu() {
+    const column = document.querySelector('#allrecords[data-tilda-project-id="4027012"] #rec1728108931 [data-group-id="1766499026279000004"]');
+    if (!column || column.querySelector('.br-desktop-menu')) return;
+
+    const links = [
+      ['/doma', 'Каталог домов'], ['/new-year', 'Новый год и каникулы'],
+      ['/vip-programmy', 'Программы отдыха'], ['/spa', 'SPA и релакс'],
+      ['/banchan', 'Банные программы и чаны'], ['/aktivnosti-v-beryozovoj-roshhe', 'Чем заняться'],
+      ['/vip-programmy#prazdniki', 'Праздники и мероприятия'], ['/special', 'Специальные предложения'],
+      [certificate, 'Подарочный сертификат'], ['/about', 'О базе']
+    ];
+    const nav = document.createElement('nav');
+    nav.className = 'br-desktop-menu';
+    nav.setAttribute('aria-label', 'Разделы сайта');
+    nav.append(...links.map(([href, text]) => link(text, href)));
+
+    const styles = document.createElement('style');
+    styles.textContent = `
+      #rec1728108931 [data-group-id="1766499026279000004"]:has(> .br-desktop-menu) > :not(.br-desktop-menu) {
+        opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+      }
+      #rec1728108931 [data-group-id="1766499026279000004"]:has(> .br-desktop-menu) > :not(.br-desktop-menu) * {
+        visibility:hidden!important; pointer-events:none!important;
+      }
+      #rec1728108931 .br-desktop-menu {
+        position:absolute; inset:0 auto auto 0; z-index:2; display:grid; gap:1px;
+        width:min(208px,calc(19vw - 10px)); pointer-events:auto; font:400 15px/1.2 TildaSans,Arial,sans-serif;
+      }
+      #rec1728108931 .br-desktop-menu a {
+        display:flex; align-items:center; gap:6px; min-height:26px; color:#1a1b19!important; text-decoration:none;
+      }
+      #rec1728108931 .br-desktop-menu a::before {
+        content:""; flex:0 0 6px; height:6px; border-radius:50%; background:#9aed9b;
+      }
+      #rec1728108931 .br-desktop-menu a[href="/new-year"] {font-weight:700;color:#166653!important}
+      #rec1728108931 .br-desktop-menu a:is(:hover,:focus-visible) {text-decoration:underline}
+    `;
+    document.head.append(styles);
+    column.append(nav);
+  }
+
   function mountMenu(record) {
     const art = record.querySelector('.t396__artboard');
     const close = record.querySelector('a[href="#menuopen"]');
@@ -535,6 +576,10 @@ if (location.hostname === "ecobr.ru") {
   }
 
   document.addEventListener('click', event => {
+    if (event.target.closest?.('a[href="#menu"]')) {
+      mountDesktopMenu();
+      return;
+    }
     if (!event.target.closest?.('a[href="#menum"]')) return;
     const record = document.querySelector('#allrecords[data-tilda-project-id="4027012"] #rec1729227991');
     if (!record) return;

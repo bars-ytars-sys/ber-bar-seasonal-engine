@@ -420,7 +420,8 @@ if (location.hostname === "ecobr.ru") {
 
   function mountDesktopMenu() {
     const column = document.querySelector('#allrecords[data-tilda-project-id="4027012"] #rec1728108931 [data-group-id="1766499026279000004"]');
-    if (!column || column.querySelector('.br-desktop-menu')) return;
+    if (!column) return false;
+    if (column.querySelector('.br-desktop-menu')) return true;
 
     const links = [
       ['/doma', 'Каталог домов'], ['/new-year', 'Новый год и каникулы'],
@@ -430,7 +431,7 @@ if (location.hostname === "ecobr.ru") {
       [certificate, 'Подарочный сертификат'], ['/about', 'О базе']
     ];
     const nav = document.createElement('nav');
-    nav.className = 'br-desktop-menu';
+    nav.className = 'br-desktop-menu br-nov-menu';
     nav.setAttribute('aria-label', 'Разделы сайта');
     nav.append(...links.map(([href, text]) => link(text, href)));
 
@@ -452,12 +453,40 @@ if (location.hostname === "ecobr.ru") {
       #rec1728108931 .br-desktop-menu a::before {
         content:""; flex:0 0 6px; height:6px; border-radius:50%; background:#9aed9b;
       }
-      #rec1728108931 .br-desktop-menu a[href="/new-year"] {font-weight:700;color:#166653!important}
+      #rec1728108931 :is(.br-desktop-menu,.br-menu-sections) a[href="/new-year"] {font-weight:700;color:#166653!important}
       #rec1728108931 .br-desktop-menu a:is(:hover,:focus-visible) {text-decoration:underline}
+      #rec1728108931.br-menu-ready .br-menu-shell {pointer-events:auto}
     `;
     document.head.append(styles);
     column.append(nav);
+    return true;
   }
+
+  const tabletMenuWidth = matchMedia('(min-width: 641px) and (max-width: 1199px)');
+  let tabletMenuLoading = false;
+
+  function loadTabletMenu() {
+    if (!tabletMenuWidth.matches || tabletMenuLoading || !mountDesktopMenu()) return;
+    tabletMenuLoading = true;
+    const assets = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/';
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = assets + 'menu-layout.css?v=3a6f4cfafa';
+    const script = document.createElement('script');
+    script.src = assets + 'menu-layout.js?v=179a774d85';
+    const reset = () => {
+      tabletMenuLoading = false;
+      stylesheet.remove();
+      script.remove();
+    };
+    stylesheet.addEventListener('error', reset, { once: true });
+    script.addEventListener('error', reset, { once: true });
+    stylesheet.addEventListener('load', () => document.head.append(script), { once: true });
+    document.head.append(stylesheet);
+  }
+
+  loadTabletMenu();
+  tabletMenuWidth.addEventListener('change', loadTabletMenu);
 
   function mountMenu(record) {
     const art = record.querySelector('.t396__artboard');
@@ -578,6 +607,7 @@ if (location.hostname === "ecobr.ru") {
   document.addEventListener('click', event => {
     if (event.target.closest?.('a[href="#menu"]')) {
       mountDesktopMenu();
+      loadTabletMenu();
       return;
     }
     if (!event.target.closest?.('a[href="#menum"]')) return;

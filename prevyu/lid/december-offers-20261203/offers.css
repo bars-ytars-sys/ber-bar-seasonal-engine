@@ -52,7 +52,7 @@
 .dec-card-body {
   padding: clamp(19px, 2.5vw, 30px);
 }
-.dec-card-meta, .dec-card-intro, .dec-card-benefit, .dec-card h2 {
+.dec-card-meta, .dec-card-intro, .dec-card-benefit, .dec-card h3 {
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -62,16 +62,16 @@
   font-weight: 600;
   line-height: 1.4;
 }
-.dec-card h2 {
+.dec-card h3 {
   color: var(--ink);
   font: 700 clamp(25px, 3.05vw, 41px)/1.07 var(--heading);
   margin-top: 10px;
 }
-.dec-offers:not(.dec-offers--bp) .dec-card h2 {
+.dec-offers:not(.dec-offers--bp) .dec-card h3 {
   text-transform: uppercase;
   letter-spacing: -.025em;
 }
-.dec-offers--bp .dec-card h2 { font-weight: 400; }
+.dec-offers--bp .dec-card h3 { font-weight: 400; }
 .dec-card-intro, .dec-card-benefit, .dec-card-rules {
   font-size: clamp(15px, 1.6vw, 17px);
   line-height: 1.46;
@@ -140,3 +140,11 @@
   .dec-card img { aspect-ratio: 1.82; }
   .dec-card-details { margin-top: 16px; }
 }
+
+.dec-offers-heading {
+  margin: 0 0 clamp(16px, 2.4vw, 29px);
+  color: var(--ink);
+  font: 700 clamp(26px, 3.2vw, 43px)/1.08 var(--heading);
+}
+.dec-offers--br .dec-offers-heading { text-transform: uppercase; }
+.dec-offers--bp .dec-offers-heading { font-weight: 400; }

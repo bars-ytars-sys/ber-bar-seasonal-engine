@@ -1,6 +1,22 @@
 <!DOCTYPE html> <html lang="ru"> <head><meta name="robots" content="noindex,nofollow,noarchive">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self' https://neo.tildaapi.com https://static.tildacdn.com https://static.tildacdn.net">
 <link rel="stylesheet" href="offers.css">
+<style>
+#br-home-layout #programmy-otdyha {padding:16px;scroll-margin-top:calc(var(--brx-top,60px) + 20px)}
+.br-offer-teaser__card {position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(204px,58vw,336px);max-width:980px;margin:auto;overflow:hidden;border-radius:13px;background:#183027}
+.br-offer-teaser__card>img,.br-offer-teaser__card::before {position:absolute;inset:0;width:100%;height:100%}
+.br-offer-teaser__card>img {z-index:-2;object-fit:cover;object-position:center 25%}
+.br-offer-teaser__card::before {z-index:-1;content:"";background:linear-gradient(0deg,#10241df5 0%,#10241db8 34%,transparent 78%)}
+.br-offer-teaser__copy {padding:clamp(13px,3vw,30px)}
+#br-home-layout #br-offer-teaser-title {margin:0;color:#fff;font:700 clamp(18px,4.9vw,37px)/1.1 DespairDisplay,TildaSans,sans-serif;text-transform:uppercase}
+.br-offer-teaser__copy p {margin:4px 0 9px;color:#f2fbf6;font:500 clamp(13px,3.7vw,18px)/1.22 TildaSans,Arial,sans-serif}
+.br-offer-teaser__copy a {display:inline-flex;align-items:center;gap:13px;min-height:44px;padding:0 12px;border-radius:7px;background:#f4fbf8;color:#173c30!important;font:700 15px/1.2 TildaSans,Arial,sans-serif}
+.br-offer-teaser__copy a:focus-visible {outline:2px solid #19af82;outline-offset:2px}
+@media(min-width:700px) {#br-home-layout #programmy-otdyha {padding:28px clamp(20px,4.2vw,60px)} .br-offer-teaser__card>img {object-position:center 18%}}
+.brh-section--offers { padding-bottom:6px; }
+.brh-section--offers .brh-section__heading { margin-bottom:0; }
+#br-home-offers { padding-top:clamp(24px, 3vw, 43px); }
+</style>
 <link rel="stylesheet" href="december-popup.css?v=romantic-20261204">
 <script defer src="december-popup.js?v=placement-20261204"></script>
 <script defer src="br-menu.js?v=placement-20261204"></script>
@@ -8,7 +24,7 @@
 <script>
 (function () {
   const url = new URL(location.href);
-  const anchors = ['#offers-december','#br-home-offers','#offer-contest','#offer-romantic'];
+  const anchors = ['#offers-december','#offer-contest','#offer-romantic'];
   if (url.searchParams.get('offers') !== 'december' && !anchors.includes(url.hash)) return;
   const special = new URL('br-special.html', url);
   special.hash = url.hash.startsWith('#offer-') ? url.hash : '#offers-december';
@@ -3242,7 +3258,19 @@ body.bnovo .bnovo__guests.dropdown__list {
 body.bnovo .bnovo__form .openReceptionButton:focus-visible { outline: 2px solid #12785b; outline-offset: -4px; }
 </style></template> </section> <section class="brh brh-section" id="br-home-houses" aria-labelledby="br-home-houses-title"> <div class="brh-section__heading"> <h2 id="br-home-houses-title">Наши дома</h2> <div class="brh-house-controls"> <a class="brh-link" href="br-catalog.html">Смотреть все 22 дома →</a> <div class="brh-house-arrows" role="group" aria-label="Листать дома" hidden> <button type="button" data-brh-step="-1" aria-controls="br-house-cards" aria-label="Предыдущий дом">‹</button> <button type="button" data-brh-step="1" aria-controls="br-house-cards" aria-label="Следующий дом">›</button> </div> </div> </div> <p class="brh-house-count">22 дома на базе — выберите свой. Наличие и стоимость покажет бронирование.</p><div class="brh-grid" id="br-house-cards"> <article class="brh-card brh-house"> <div class="brh-house__visual"> <a href="https://ecobr.ru/doma/bariloche" aria-label="Посмотреть дом: Барилоче"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-bariloche.webp" alt="Барилоче — зимний внешний вид" loading="lazy" decoding="async" fetchpriority="low"></figure></a> <div class="brh-house__badges"><span>До 7 гостей</span><span>Панорамные окна</span></div> <div class="brh-house__photos" role="group" aria-label="Фотографии дома: Барилоче" hidden><button type="button" aria-label="Внешний вид" aria-pressed="true" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-bariloche.webp" data-alt="Барилоче — зимний внешний вид"></button> <button type="button" aria-label="Гостиная" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-bariloche-1.webp" data-alt="Барилоче — гостиная"></button> <button type="button" aria-label="Интерьер" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-bariloche-3.webp" data-alt="Барилоче — интерьер"></button> </div> </div> <div class="brh-card__body"> <h3 class="brh-card__name">Барилоче</h3> <a class="brh-house__button" href="https://ecobr.ru/booking?onlyrooms=653512" data-br-book-house="bariloche">Выбрать даты</a> <a class="brh-house-details" href="https://ecobr.ru/doma/bariloche">Фото и описание →</a></div> </article> <article class="brh-card brh-house"> <div class="brh-house__visual"> <a href="https://ecobr.ru/doma/panorama" aria-label="Посмотреть дом: Панорама"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/hero-panorama-garland.webp" alt="Панорама — зимний внешний вид" loading="lazy" decoding="async" fetchpriority="low"></figure></a> <div class="brh-house__badges"><span>До 8 гостей</span><span>Панорамные окна</span></div> <div class="brh-house__photos" role="group" aria-label="Фотографии дома: Панорама" hidden><button type="button" aria-label="Внешний вид" aria-pressed="true" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/hero-panorama-garland.webp" data-alt="Панорама — зимний внешний вид"></button> <button type="button" aria-label="Гостиная" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-panorama-1.webp" data-alt="Панорама — гостиная"></button> <button type="button" aria-label="Интерьер" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-panorama-3.webp" data-alt="Панорама — интерьер"></button> </div> </div> <div class="brh-card__body"> <h3 class="brh-card__name">Панорама</h3> <a class="brh-house__button" href="https://ecobr.ru/booking?onlyrooms=629588" data-br-book-house="panorama">Выбрать даты</a> <a class="brh-house-details" href="https://ecobr.ru/doma/panorama">Фото и описание →</a></div> </article> <article class="brh-card brh-house"> <div class="brh-house__visual"> <a href="https://ecobr.ru/doma/house-2" aria-label="Посмотреть дом: Хаус-2"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-2.webp" alt="Хаус-2 — зимний внешний вид" loading="lazy" decoding="async" fetchpriority="low"></figure></a> <div class="brh-house__badges"><span>До 5 гостей</span><span>Банный чан</span></div> <div class="brh-house__photos" role="group" aria-label="Фотографии дома: Хаус-2" hidden><button type="button" aria-label="Внешний вид" aria-pressed="true" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-2.webp" data-alt="Хаус-2 — зимний внешний вид"></button> <button type="button" aria-label="Гостиная" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-house-2-1.webp" data-alt="Хаус-2 — гостиная"></button> <button type="button" aria-label="Интерьер" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-house-2-3.webp" data-alt="Хаус-2 — интерьер"></button> </div> </div> <div class="brh-card__body"> <h3 class="brh-card__name">Хаус-2</h3> <a class="brh-house__button" href="https://ecobr.ru/booking?onlyrooms=385868" data-br-book-house="house-2">Выбрать даты</a> <a class="brh-house-details" href="https://ecobr.ru/doma/house-2">Фото и описание →</a></div> </article> <article class="brh-card brh-house"> <div class="brh-house__visual"> <a href="https://ecobr.ru/doma/barn-2" aria-label="Посмотреть дом: Барнхаус-2"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-2.webp" alt="Барнхаус-2 — зимний внешний вид" loading="lazy" decoding="async" fetchpriority="low"></figure></a> <div class="brh-house__badges"><span>До 6 гостей</span><span>Банный чан</span></div> <div class="brh-house__photos" role="group" aria-label="Фотографии дома: Барнхаус-2" hidden><button type="button" aria-label="Фасад" aria-pressed="true" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-2.webp" data-alt="Барнхаус-2 — зимний внешний вид"></button> <button type="button" aria-label="Интерьер" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-barn-2-interior.webp" data-alt="Столовая «Барнхауса‑2» у панорамных окон"></button> <button type="button" aria-label="Двор с чаном" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/barn-2-warm.webp" data-alt="Двор «Барнхауса‑2» с банным чаном"></button> </div> </div> <div class="brh-card__body"> <h3 class="brh-card__name">Барнхаус-2</h3> <a class="brh-house__button" href="https://ecobr.ru/booking?onlyrooms=385873" data-br-book-house="barn-2">Выбрать даты</a> <a class="brh-house-details" href="https://ecobr.ru/doma/barn-2">Фото и описание →</a></div> </article> <article class="brh-card brh-house"> <div class="brh-house__visual"> <a href="https://ecobr.ru/doma/chalet" aria-label="Посмотреть дом: Шале"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-chalet.webp" alt="Шале — зимний внешний вид" loading="lazy" decoding="async" fetchpriority="low"></figure></a> <div class="brh-house__badges"><span>До 6 гостей</span><span>Банный чан</span></div> <div class="brh-house__photos" role="group" aria-label="Фотографии дома: Шале" hidden><button type="button" aria-label="Внешний вид" aria-pressed="true" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-chalet.webp" data-alt="Шале — зимний внешний вид"></button> <button type="button" aria-label="Гостиная" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-chalet-1.webp" data-alt="Шале — гостиная"></button> <button type="button" aria-label="Интерьер" aria-pressed="false" data-src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/house-chalet-3.webp" data-alt="Шале — интерьер"></button> </div> </div> <div class="brh-card__body"> <h3 class="brh-card__name">Шале</h3> <a class="brh-house__button" href="https://ecobr.ru/booking?onlyrooms=617543" data-br-book-house="chalet">Выбрать даты</a> <a class="brh-house-details" href="https://ecobr.ru/doma/chalet">Фото и описание →</a></div> </article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/baus-1" aria-label="Фото и описание: Баус-1"><figure><img data-br-cover-fallback="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-baus-1.webp" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-baus-1-warm.webp" alt="Баус-1 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 2 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Баус-1</h3><a class="brh-house__button" data-br-book-house="baus-1" href="https://ecobr.ru/booking?onlyrooms=509613">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/baus-1">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/aframe-white" aria-label="Фото и описание: А-фрейм белый"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-cover-aframe-white.webp" alt="А-фрейм белый — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">А-фрейм белый</h3><a class="brh-house__button" data-br-book-house="aframe-white" href="https://ecobr.ru/booking?onlyrooms=385866">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/aframe-white">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/sfera" aria-label="Фото и описание: Сфера"><figure><img data-br-cover-fallback="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-sfera-exterior.webp" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-sfera-exterior-clean.webp" alt="Сфера — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Сфера</h3><a class="brh-house__button" data-br-book-house="sfera" href="https://ecobr.ru/booking?onlyrooms=385875">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/sfera">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/holidayhouse" aria-label="Фото и описание: Холидей хаус"><figure><img data-br-cover-fallback="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-holidayhouse.webp" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-holidayhouse-warm.webp" alt="Холидей хаус — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Холидей хаус</h3><a class="brh-house__button" data-br-book-house="holidayhouse" href="https://ecobr.ru/booking?onlyrooms=438674">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/holidayhouse">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/scandi" aria-label="Фото и описание: Сканди"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-scandi.webp" alt="Сканди — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 8 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Сканди</h3><a class="brh-house__button" data-br-book-house="scandi" href="https://ecobr.ru/booking?onlyrooms=615528">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/scandi">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/aframe-luxe-black" aria-label="Фото и описание: А-фрейм люкс черный"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-cover-aframe-luxe-black.webp" alt="А-фрейм люкс черный — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">А-фрейм люкс черный</h3><a class="brh-house__button" data-br-book-house="aframe-luxe-black" href="https://ecobr.ru/booking?onlyrooms=385863">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/aframe-luxe-black">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/aframe-luxe-white" aria-label="Фото и описание: А-фрейм люкс белый"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-aframe-luxe-white-front.webp" alt="А-фрейм люкс белый — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">А-фрейм люкс белый</h3><a class="brh-house__button" data-br-book-house="aframe-luxe-white" href="https://ecobr.ru/booking?onlyrooms=385864">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/aframe-luxe-white">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/house-1" aria-label="Фото и описание: Хаус-1"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-1.webp" alt="Хаус-1 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 5 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Хаус-1</h3><a class="brh-house__button" data-br-book-house="house-1" href="https://ecobr.ru/booking?onlyrooms=385867">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/house-1">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/aframe-black" aria-label="Фото и описание: А-фрейм черный"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-aframe-black.webp" alt="А-фрейм черный — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">А-фрейм черный</h3><a class="brh-house__button" data-br-book-house="aframe-black" href="https://ecobr.ru/booking?onlyrooms=385865">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/aframe-black">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/aframe-neo" aria-label="Фото и описание: А-фрейм НЕО"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-aframe-neo.webp" alt="А-фрейм НЕО — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">А-фрейм НЕО</h3><a class="brh-house__button" data-br-book-house="aframe-neo" href="https://ecobr.ru/booking?onlyrooms=390169">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/aframe-neo">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/house-3" aria-label="Фото и описание: Хаус-3"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-3-front.webp" alt="Хаус-3 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 5 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Хаус-3</h3><a class="brh-house__button" data-br-book-house="house-3" href="https://ecobr.ru/booking?onlyrooms=385869">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/house-3">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/house-4" aria-label="Фото и описание: Хаус-4"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-4.webp" alt="Хаус-4 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 4 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Хаус-4</h3><a class="brh-house__button" data-br-book-house="house-4" href="https://ecobr.ru/booking?onlyrooms=385870">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/house-4">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/barn-1" aria-label="Фото и описание: Барнхаус-1"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-1.webp" alt="Барнхаус-1 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 6 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Барнхаус-1</h3><a class="brh-house__button" data-br-book-house="barn-1" href="https://ecobr.ru/booking?onlyrooms=385871">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/barn-1">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/barn-4" aria-label="Фото и описание: Барнхаус-4"><figure><img data-br-cover-fallback="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-barn-4.webp" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-4-warm.webp" alt="Барнхаус-4 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 6 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Барнхаус-4</h3><a class="brh-house__button" data-br-book-house="barn-4" href="https://ecobr.ru/booking?onlyrooms=385872">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/barn-4">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/barn-3" aria-label="Фото и описание: Барнхаус-3"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-3-front.webp" alt="Барнхаус-3 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span>До 6 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Барнхаус-3</h3><a class="brh-house__button" data-br-book-house="barn-3" href="https://ecobr.ru/booking?onlyrooms=385874">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/barn-3">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/baus-2" aria-label="Фото и описание: Баус-2"><figure><img data-br-cover-fallback="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-baus-2.webp" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-baus-2-warm.webp" alt="Баус-2 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 2 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Баус-2</h3><a class="brh-house__button" data-br-book-house="baus-2" href="https://ecobr.ru/booking?onlyrooms=509614">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/baus-2">Фото и описание →</a></div></article> <article class="brh-card brh-house"> <div class="brh-house__visual"><a href="https://ecobr.ru/doma/baus-3" aria-label="Фото и описание: Баус-3"><figure><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-baus-3.webp" alt="Баус-3 — зимний внешний вид" width="600" height="600" loading="lazy" decoding="async" fetchpriority="low"></figure></a><div class="brh-house__badges"><span class="dec-romantic-mark">Участвует в «Романтике»</span><span>До 2 гостей</span></div></div> <div class="brh-card__body"><h3 class="brh-card__name">Баус-3</h3><a class="brh-house__button" data-br-book-house="baus-3" href="https://ecobr.ru/booking?onlyrooms=580069">Выбрать даты</a><a class="brh-house-details" href="https://ecobr.ru/doma/baus-3">Фото и описание →</a></div></article></div> </section>
 
-<section class="br-winter-route br-winter-holiday" aria-labelledby="br-winter-holiday-title"><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-barn-4-warm.webp" alt="Зимний «Барнхаус-4» с гирляндой и тёплым светом в окнах" loading="lazy" decoding="async"><div><h2 id="br-winter-holiday-title">Новый год и каникулы</h2><p>Новогодний заезд с 31 декабря по 3 января. Январские каникулы — с 3 января.</p><p class="br-winter-holiday__perk">В новогодний заезд — лотерея и подарки в каждом доме.</p><a class="br-winter-primary" href="https://ecobr.ru/new-year">Посмотреть заезды <span aria-hidden="true">→</span></a></div></section>  <div class="brh-wide-bg"> <section class="brh brh-section" id="br-home-activities" aria-labelledby="br-home-activities-title"> <div class="brh-section__heading"> <h2 id="br-home-activities-title">Чем заняться</h2> <a class="brh-link" href="https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe">Все активности →</a> </div> <div class="brh-activities__track" id="br-activity-cards"> <a class="brh-activity" href="#br-home-spa"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-spa-pool-access.webp" alt="" loading="lazy" decoding="async"> <span class="brh-activity__label">SPA и бассейн<span aria-hidden="true">↗︎</span></span> </a> <a class="brh-activity" href="#popup:restoran" id="br-home-restaurant"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-restaurant-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/2724db627a5c4d98-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/2724db627a5c4d98-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/2724db627a5c4d98-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-restaurant-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Ресторан<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:ferma"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-farm-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/9922e0294feab220-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/9922e0294feab220-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/9922e0294feab220-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-farm-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Контактная ферма<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="https://ecobr.ru/banchan"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-tub-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/40492dcd780340d7-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/40492dcd780340d7-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-tub-hq.webp 750w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Бани и чаны<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:floating"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-float-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/6c4aa16b3f29aa4e-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/6c4aa16b3f29aa4e-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/6c4aa16b3f29aa4e-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-float-hq.webp 1011w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Сухой флоатинг<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe#koni"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-koni-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/f66480a737dbb6c8-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/f66480a737dbb6c8-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/f66480a737dbb6c8-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-koni-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Конные прогулки<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:zimnajarybalka"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-fish-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/8a13a1065bca3bde-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/8a13a1065bca3bde-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-fish-hq.webp 1024w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Рыбалка<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:sup"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-sup-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/1855e70aa2b961f6-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/1855e70aa2b961f6-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/1855e70aa2b961f6-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-sup-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Сапборды<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe#baggi"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-baggi-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/a32019ccc8750737-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-baggi-hq.webp 750w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Багги<span aria-hidden="true">↗</span></span> </a> </div> </section> </div> <section id="br-home-house-options" aria-label="Выбор дома по категории"><span hidden data-br-slot="rec2851363001"></span></section> <div id="br-home-map"><span hidden data-br-slot="rec1841838861"></span><div class="brh brh-map-heading"><h2>Карта территории</h2><p>Нажмите на дом или место, чтобы узнать подробнее.</p></div><span hidden data-br-slot="rec2856176101"></span></div> <span hidden data-br-slot="rec4153838101"></span> <div id="br-home-spa"><span hidden data-br-slot="rec2263527021"></span></div> </div> <script>
+<section class="br-winter-route br-winter-holiday" aria-labelledby="br-winter-holiday-title"><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-barn-4-warm.webp" alt="Зимний «Барнхаус-4» с гирляндой и тёплым светом в окнах" loading="lazy" decoding="async"><div><h2 id="br-winter-holiday-title">Новый год и каникулы</h2><p>Новогодний заезд с 31 декабря по 3 января. Январские каникулы — с 3 января.</p><p class="br-winter-holiday__perk">В новогодний заезд — лотерея и подарки в каждом доме.</p><a class="br-winter-primary" href="https://ecobr.ru/new-year">Посмотреть заезды <span aria-hidden="true">→</span></a></div></section>  <div class="brh-wide-bg"> <section class="brh brh-section" id="br-home-activities" aria-labelledby="br-home-activities-title"> <div class="brh-section__heading"> <h2 id="br-home-activities-title">Чем заняться</h2> <a class="brh-link" href="https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe">Все активности →</a> </div> <div class="brh-activities__track" id="br-activity-cards"> <a class="brh-activity" href="#br-home-spa"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-spa-pool-access.webp" alt="" loading="lazy" decoding="async"> <span class="brh-activity__label">SPA и бассейн<span aria-hidden="true">↗︎</span></span> </a> <a class="brh-activity" href="#popup:restoran" id="br-home-restaurant"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-restaurant-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/2724db627a5c4d98-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/2724db627a5c4d98-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/2724db627a5c4d98-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-restaurant-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Ресторан<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:ferma"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-farm-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/9922e0294feab220-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/9922e0294feab220-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/9922e0294feab220-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-farm-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Контактная ферма<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="https://ecobr.ru/banchan"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-tub-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/40492dcd780340d7-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/40492dcd780340d7-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-tub-hq.webp 750w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Бани и чаны<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:floating"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-float-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/6c4aa16b3f29aa4e-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/6c4aa16b3f29aa4e-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/6c4aa16b3f29aa4e-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-float-hq.webp 1011w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Сухой флоатинг<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe#koni"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-koni-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/f66480a737dbb6c8-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/f66480a737dbb6c8-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/f66480a737dbb6c8-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-koni-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Конные прогулки<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:zimnajarybalka"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-fish-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/8a13a1065bca3bde-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/8a13a1065bca3bde-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-fish-hq.webp 1024w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Рыбалка<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="#popup:sup"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-sup-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/1855e70aa2b961f6-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/1855e70aa2b961f6-720-q86.webp 720w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/1855e70aa2b961f6-960-q86.webp 960w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-sup-hq.webp 1100w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Сапборды<span aria-hidden="true">↗</span></span> </a> <a class="brh-activity" href="https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe#baggi"> <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-baggi-hq.webp" alt="" loading="lazy" decoding="async" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/br-speed-20261118/a32019ccc8750737-480-q86.webp 480w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-home-preview/home-assets/activity-baggi-hq.webp 750w" sizes="(max-width:639px) calc(50vw - 21px), (max-width:960px) 50vw, 34vw" fetchpriority="low"> <span class="brh-activity__label">Багги<span aria-hidden="true">↗</span></span> </a> </div> </section> </div> <section id="br-home-house-options" aria-label="Выбор дома по категории"><span hidden data-br-slot="rec2851363001"></span></section> <section id="programmy-otdyha" aria-labelledby="br-offer-teaser-title">
+  <div class="br-offer-teaser__card">
+      <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-birthday-panoramic.webp"
+           alt="" width="1500" height="1125" loading="lazy" decoding="async">
+      <div class="br-offer-teaser__copy">
+        <h2 id="br-offer-teaser-title">Программы отдыха</h2>
+        <p>Дни рождения, SPA и банные программы</p>
+        <a href="https://ecobr.ru/vip-programmy">Смотреть программы <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+</section>
+<section class="brh brh-section brh-section--offers" id="br-home-offers" aria-labelledby="br-home-offers-title"> <div class="brh-section__heading"><h2 id="br-home-offers-title">Специальные предложения</h2><a class="brh-link" href="br-special.html">Все предложения →</a></div> </section> <span hidden data-br-slot="rec3546311701"></span>
+<div id="br-home-map"><span hidden data-br-slot="rec1841838861"></span><div class="brh brh-map-heading"><h2>Карта территории</h2><p>Нажмите на дом или место, чтобы узнать подробнее.</p></div><span hidden data-br-slot="rec2856176101"></span></div> <span hidden data-br-slot="rec4153838101"></span> <div id="br-home-spa"><span hidden data-br-slot="rec2263527021"></span></div> </div> <script>
 (() => {
   'use strict';
   function mount() {
@@ -3574,7 +3602,304 @@ document.querySelectorAll('#br-house-cards img[data-br-cover-fallback]').forEach
   }, {once: true});
 })();
 </script> <!-- nominify end --> </div> </div> </div> </div>
-<div id="rec1910740261" class="r t-rec t-rec_pt_0 t-rec_pb_15 t-rec_pb-res-480_15 t-record_scaled" style="padding-top:0px;padding-bottom:15px;background-color:#f4f6fb; " data-animationappear="off" data-record-type="1196" data-bg-color="#f4f6fb"> <!-- T1196 --> <div class="t1196"> <div class="t1196__container_flex t-container t-container_flex "> <div class="t-col t-col_12 t1196__col"> </div> <div class="t1196__scroll-icon-wrapper" style="mix-blend-mode: multiply;"> <svg role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" height="42" width="42"> <rect class="tooltip-horizontal-scroll-icon_card" x="480" width="200" height="200" rx="5" fill="rgba(190,190,190,0.3)"></rect> <rect class="tooltip-horizontal-scroll-icon_card" y="0" width="200" height="200" rx="5" fill="rgba(190,190,190,0.3)"></rect> <rect class="tooltip-horizontal-scroll-icon_card" x="240" width="200" height="200" rx="5" fill="rgba(190,190,190,0.3)"></rect> <path class="tooltip-horizontal-scroll-icon_hand" d="M78.9579 285.7C78.9579 285.7 37.8579 212.5 20.5579 180.8C-2.44209 138.6 -6.2422 120.8 9.6579 112C19.5579 106.5 33.2579 108.8 41.6579 123.4L61.2579 154.6V32.3C61.2579 32.3 60.0579 0 83.0579 0C107.558 0 105.458 32.3 105.458 32.3V91.7C105.458 91.7 118.358 82.4 133.458 86.6C141.158 88.7 150.158 92.4 154.958 104.6C154.958 104.6 185.658 89.7 200.958 121.4C200.958 121.4 236.358 114.4 236.358 151.1C236.358 187.8 192.158 285.7 192.158 285.7H78.9579Z" fill="rgba(190,190,190,1)"></path> <style>.tooltip-horizontal-scroll-icon_hand{animation:tooltip-horizontal-scroll-icon_anim-scroll-hand 2s infinite}.tooltip-horizontal-scroll-icon_card{animation:tooltip-horizontal-scroll-icon_anim-scroll-card 2s infinite}@keyframes tooltip-horizontal-scroll-icon_anim-scroll-hand{0%{transform:translateX(80px) scale(1);opacity:0}10%{transform:translateX(80px) scale(1);opacity:1}20%,60%{transform:translateX(175px) scale(.6);opacity:1}80%{transform:translateX(5px) scale(.6);opacity:1}to{transform:translateX(5px) scale(.6);opacity:0}}@keyframes tooltip-horizontal-scroll-icon_anim-scroll-card{0%,60%{transform:translateX(0)}80%,to{transform:translateX(-240px)}}</style> </svg> </div> </div> <div class="t1196__items"> <div class="t1196__controls t1196__controls_slider"> <button
+<div id="rec3546311701" class="r t-rec" style=" " data-animationappear="off" data-record-type="131"> <!-- T123 --> <div class="t123"> <div class="t-container_100 "> <div class="t-width t-width_100 "> <!-- nominify begin --> <!-- ТЁПЛАЯ ОСЕНЬ — блок с акциями для ecobr.ru
+     Тильда → Библиотека → Другое → T123 (HTML-код) → вставить целиком.
+
+     КУДА СТАВИТЬ: на главной, сразу под блоком с заголовком
+     «Ради нас берут выходной!» (запись rec1694735441).
+     Сам заголовок в том блоке меняется в редакторе Тильды
+     на «Тёплая осень» — мышкой, код для этого не нужен.
+
+     ОФОРМЛЕНИЕ ВЗЯТО С САЙТА, замерено на живых карточках:
+       карточка   белая, скругление 14px, без рамки и тени
+       заголовок  DespairDisplay, 700, заглавными, #1a1b19
+       текст      TildaSans, 16px
+       кнопка     контурная мятная: цвет и рамка #2ed8a3,
+                  фон #f4f6fb, скругление 5px, заглавными
+     Поэтому блок не выбивается из остальной страницы.
+
+     ПЕРЕД ВСТАВКОЙ: загрузите три фото из tilda/images в
+     Настройки сайта → Файлы и подставьте ссылки вместо ФОТО_…
+
+     КНОПКИ: по баням — к менеджеру (форма «Обратный звонок», #zayavka),
+     их онлайн не бронируют. По остальным акциям — прямо в модуль
+     бронирования с подставленными датами и промокодом.
+     --> <div class="to-wrap"> <div class="to-grid"> <article class="to-card br-weekday-offer" id="uyutnye-budni"> <div class="to-pic"><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/baus-2-chan-winter-800.webp" srcset="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/baus-2-chan-winter-800.webp 800w, https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/baus-2-chan-winter-1440.webp 1440w" sizes="(max-width: 767px) calc(100vw - 36px), 570px" alt="Гостья в банном чане «Баус‑2» зимой" width="1440" height="810" loading="lazy" decoding="async"></div> <div class="to-body"> <h3 class="to-t">Уютные будни</h3> <p class="to-d">Встречаем зиму в тепле. Днём — прогулки среди заснеженных берёз, вечером — горячий чан под открытым небом и уют вашего дома. Приезжайте отдыхать — мы обо всём позаботимся.</p> <p class="to-hl">При бронировании <strong>от 2 суток в будни классический чан включён в стоимость проживания.</strong></p> <p class="to-terms">Предложение доступно для отдельных категорий домов. Подробности уточняйте у менеджера. Акции не суммируются.</p> <a class="to-btn br-winter-primary" href="https://ecobr.ru/booking">Выбрать даты</a> </div> </article> <article class="to-card" id="podarochnyy-sertifikat"> <div class="to-pic"><img class="br-nov-gift-photo" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/house-winter-sfera.webp" alt="" loading="lazy" decoding="async"><span class="br-gift-cover-caption" aria-hidden="true">Сертификат на отдых</span></div> <div class="to-body"> <h3 class="to-t">Подарочный сертификат</h3> <p class="to-d">Выберите номинал, оформление под повод и укажите имя получателя.</p> <a class="to-btn br-winter-primary" href="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/certificate/?site=ecobr" target="_blank" rel="noopener">Выбрать сертификат</a> </div> </article> </div> </div> <style>
+/* Все значения ниже сняты с живых карточек сайта — блок должен
+   читаться как его часть, а не как вставка. */
+.to-wrap{
+  --to-accent:#2ed8a3;
+  --to-ink:#1a1b19;
+  --to-muted:#6c7370;
+  --to-btn-bg:#f4f6fb;
+  --to-radius:14px;
+  max-width:1280px;margin:0 auto;padding:0 20px;box-sizing:border-box;
+  font-family:'TildaSans',Arial,sans-serif;color:var(--to-ink);
+}
+.to-wrap *{box-sizing:border-box}
+
+.to-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+
+/* Выбор из двух программ раскрывается по нажатию — карточка остаётся
+   такой же, как соседние, и блок не разрастается. */
+.to-pick{margin-top:16px;border-top:1px solid #eceeed;padding-top:16px}
+.to-pick[hidden]{display:none}
+.to-opt + .to-opt{margin-top:18px;padding-top:16px;border-top:1px solid #eceeed}
+.to-opt .to-btn{margin-top:4px}
+
+.to-btn--toggle{cursor:pointer;font-family:'DespairDisplay',Arial,sans-serif}
+/* Подробности каникул убраны под раскрытие — иначе карточка выше соседних */
+.to-more{margin:0 0 12px}
+.to-more summary{cursor:pointer;font-size:13px;color:var(--to-accent);list-style:none}
+.to-more summary::-webkit-details-marker{display:none}
+.to-more summary::after{content:" ↓";font-size:10px}
+.to-more[open] summary::after{content:" ↑"}
+.to-btn--toggle::after{content:" ↓";font-size:11px}
+.to-btn--toggle[aria-expanded="true"]::after{content:" ↑"}
+
+/* Оговорка под всеми акциями блока — одна строка, чтобы не спорить
+   с карточками, но относится к каждой из них. */
+/* Оговорка внизу карточки, под кнопкой: относится к своей акции. */
+.to-terms{margin:14px 0 0;font-size:12.5px;color:var(--to-muted)}
+
+.to-grid.is-open{align-items:start}
+.to-card{
+  background:#fff;border-radius:var(--to-radius);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.to-pic{
+  height:230px;background-size:cover;background-position:center;
+  background-repeat:no-repeat;flex:none;
+}
+.to-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+
+.to-t{
+  font-family:'DespairDisplay',Arial,sans-serif;font-weight:700;
+  text-transform:uppercase;font-size:21px;line-height:1.25;
+  color:var(--to-ink);margin:0 0 11px;
+}
+.to-d{margin:0 0 13px;font-size:16px;line-height:1.45}
+
+.to-row{display:flex;align-items:baseline;gap:12px;margin:0 0 2px}
+.to-row--sep{margin-top:18px;padding-top:16px;border-top:1px solid #eceeed}
+.to-name{
+  font-family:'DespairDisplay',Arial,sans-serif;font-weight:700;
+  text-transform:uppercase;font-size:14px;line-height:1.3;
+}
+.to-price{margin-left:auto;font-weight:700;font-size:20px;white-space:nowrap}
+.to-note{margin:0 0 10px;font-size:13px;color:var(--to-muted)}
+
+/* Цена и скидка подаются одинаково, как на Барских: мелкая подпись
+   сверху, значение крупно, слева тонкая черта акцентом. */
+.to-hl{margin:6px 0 16px;padding-left:13px;border-left:2px solid var(--to-accent)}
+.to-hl__label{
+  display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--to-muted);margin-bottom:4px;
+}
+.to-hl__val{
+  display:block;font-family:'DespairDisplay',Arial,sans-serif;font-weight:700;
+  font-size:26px;line-height:1.1;color:var(--to-ink);
+}
+
+.to-big{
+  font-family:'DespairDisplay',Arial,sans-serif;font-weight:700;
+  font-size:29px;margin:4px 0 14px;
+}
+
+.to-list{list-style:none;margin:0 0 14px;padding:0}
+.to-list li{position:relative;padding-left:18px;margin-bottom:7px;font-size:15px;line-height:1.45}
+.to-list li::before{
+  content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;
+  border-radius:50%;background:var(--to-accent);
+}
+
+.to-promo{
+  display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  border:1px dashed var(--to-accent);border-radius:5px;padding:8px 13px;
+  margin:0 0 14px;cursor:pointer;font-weight:700;font-size:14px;
+}
+.to-promo small{font-weight:400;font-size:12px;color:var(--to-muted)}
+.to-promo.is-copied{border-style:solid;background:#f0faf6}
+
+.to-fine{font-size:12px;line-height:1.45;color:var(--to-muted);margin:0 0 12px}
+
+/* Кнопка — точная копия кнопок сайта: контур, а не заливка */
+.to-btn{
+  margin-top:auto;align-self:flex-start;display:inline-block;text-decoration:none;
+  font-family:'DespairDisplay',Arial,sans-serif;font-weight:600;font-size:13.5px;
+  text-transform:uppercase;color:var(--to-accent);
+  background:var(--to-btn-bg);border:1px solid var(--to-accent);border-radius:5px;
+  padding:13px 22px;
+}
+.to-btn:hover{background:var(--to-accent);color:#fff}
+
+@media(max-width:1023px){
+  .to-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:639px){
+  .to-wrap{padding:0 14px}
+  .to-grid{grid-template-columns:1fr;gap:14px}
+  .to-grid{grid-template-columns:1fr}
+  .to-pic{height:190px}
+  .to-body{padding:20px}
+}
+
+/* --- Блок с заголовком «Тёплая осень» (rec1694735441) ---
+   Это Zero Block высотой 261px, а содержимого в нём две строки: заголовок
+   и «Хорошее место по версии Яндекса». Пустоты больше, чем текста.
+   Поджимаем его сверху вниз, чтобы карточки шли сразу под заголовком.
+
+   Почему !important в таблице стилей, а не inline: Тильда сама пишет top
+   в inline-стиль при каждом пересчёте масштаба и затирает любую нашу
+   правку. Объявление !important в стилях такой inline-стиль перебивает.
+   Значения — в «проектных» пикселях: их масштабирует zoom самого элемента,
+   поэтому раскладка остаётся верной на всех ширинах.
+
+   В редакторе Тильды то же самое делается мышкой: потянуть низ блока вверх
+   и подвинуть строки. Тогда этот кусок можно удалить. */
+@media screen and (min-width:961px){
+  #rec1694735441 .tn-elem[data-elem-id="1765543910875"]{top:26px!important}
+  #rec1694735441 .tn-elem[data-elem-id="1774001435540000002"]{top:88px!important}
+}
+@media screen and (min-width:641px) and (max-width:960px){
+  #rec1694735441 .tn-elem[data-elem-id="1765543910875"]{top:26px!important}
+  #rec1694735441 .tn-elem[data-elem-id="1774001435540000002"]{top:96px!important}
+}
+</style> <script>
+/* Промокод копируется по клику — гость не переписывает его руками. */
+(function () {
+  /* Выбор из двух программ раскрывается по нажатию */
+  var t = document.querySelector('[data-pick]');
+  if (t) {
+    var panel = t.parentNode.querySelector('.to-pick');
+    t.addEventListener('click', function () {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+      var сетка = t.closest('.to-grid');
+      if (сетка) сетка.classList.toggle('is-open', !open);
+      t.textContent = open ? 'Выбрать программу' : 'Свернуть';
+    });
+  }
+
+
+  /* Высота холста Zero Block задаётся в экранных пикселях и в стилях её
+     не выразить — считаем сами: «проектная» высота × zoom элемента.
+     Тильда пересчитывает её при resize, поэтому повторяем после неё.
+     Значения берутся из констант, так что от повторов ничего не копится. */
+  (function () {
+    var rec = document.getElementById('rec1694735441');
+    if (!rec) return;
+    function squeeze() {
+      var head = rec.querySelector('[data-elem-id="1765543910875"]');
+      if (!head) return;
+      var w = window.innerWidth;
+      var h = w > 960 ? 150 : w > 640 ? 158 : 0;   /* на телефонах блок и так низкий */
+      if (!h) return;
+      var px = Math.round(h * (parseFloat(head.style.zoom) || 1)) + 'px';
+      ['.t396__artboard', '.t396__carrier', '.t396__filter'].forEach(function (sel) {
+        var n = rec.querySelector(sel);
+        if (n) n.style.setProperty('height', px, 'important');
+      });
+    }
+    squeeze();
+    [150, 600, 1500, 3000].forEach(function (ms) { setTimeout(squeeze, ms); });
+    window.addEventListener('resize', function () { setTimeout(squeeze, 80); });
+  })();
+
+  var el = document.querySelector('.to-promo');
+  if (!el) return;
+  el.addEventListener('click', function () {
+    var done = function () {
+      el.classList.add('is-copied');
+      el.querySelector('small').textContent = 'скопировано';
+    };
+    var code = el.getAttribute('data-code');
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done);
+    else done();
+  });
+})();
+</script> <style>#rec3546311701 .to-card[hidden]{display:none!important}</style> <style id="br-home-winter-offers">
+#allrecords #rec3546311701 .to-wrap > .to-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-flow:row !important;
+  grid-auto-columns:auto !important;
+  align-items:stretch !important;
+  width:min(calc(100% - 28px),980px);
+  margin-inline:auto;
+  gap:18px;
+  padding:0;
+  overflow:visible !important;
+  scroll-snap-type:none;
+}
+#allrecords #rec3546311701 .to-grid > .to-card {
+  min-width:0;
+  width:auto !important;
+  height:auto !important;
+  display:flex;
+  flex-direction:column;
+}
+#allrecords #rec3546311701 .to-card .to-pic {
+  display:block;
+  position:relative;
+  flex:none;
+  height:auto !important;
+  aspect-ratio:16 / 8.5;
+  overflow:hidden;
+  background:#e9eeea;
+}
+#allrecords #rec3546311701 .to-card .to-pic img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 60%;
+}
+#allrecords #rec3546311701 .br-gift-cover-caption {
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  padding:7px 11px;
+  border-radius:8px;
+  background:#f8f1de;
+  color:#1e3a31;
+  font:700 13px/1.25 TildaSans,Arial,sans-serif;
+}
+#allrecords #rec3546311701 .to-card .to-body {
+  flex:1 1 auto !important;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+#allrecords #rec3546311701 .to-card .to-terms {
+  margin:0 0 15px;
+  font-size:14px;
+}
+#allrecords #rec3546311701 .to-body > .to-btn {
+  display:flex !important;
+  align-items:center;
+  align-self:stretch;
+  justify-content:center;
+  width:100%;
+  min-height:60px;
+  margin-top:auto;
+  padding:10px 14px;
+  background:#2ed8a3;
+  color:#132a22 !important;
+  border:1px solid transparent;
+  border-radius:10px;
+  font:700 15px/1.23 DespairDisplay,TildaSans,Arial,sans-serif;
+  text-align:center;
+}
+#allrecords #rec3546311701 .to-body > .to-btn:hover { background:#24c997; }
+#allrecords #rec3546311701 .to-body > .to-btn:focus-visible { outline:2px solid #195b49; outline-offset:3px; }
+#allrecords #rec3546311701 .акции-точки { display:none !important; }
+@media(max-width:680px) {
+  #allrecords #rec3546311701 .to-wrap > .to-grid { grid-template-columns:minmax(0,1fr) !important; }
+  #allrecords #rec3546311701 .to-body > .to-btn { min-height:48px; }
+}
+</style> <!-- nominify end --> </div> </div> </div> </div> <div id="rec1910740261" class="r t-rec t-rec_pt_0 t-rec_pb_15 t-rec_pb-res-480_15 t-record_scaled" style="padding-top:0px;padding-bottom:15px;background-color:#f4f6fb; " data-animationappear="off" data-record-type="1196" data-bg-color="#f4f6fb"> <!-- T1196 --> <div class="t1196"> <div class="t1196__container_flex t-container t-container_flex "> <div class="t-col t-col_12 t1196__col"> </div> <div class="t1196__scroll-icon-wrapper" style="mix-blend-mode: multiply;"> <svg role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" height="42" width="42"> <rect class="tooltip-horizontal-scroll-icon_card" x="480" width="200" height="200" rx="5" fill="rgba(190,190,190,0.3)"></rect> <rect class="tooltip-horizontal-scroll-icon_card" y="0" width="200" height="200" rx="5" fill="rgba(190,190,190,0.3)"></rect> <rect class="tooltip-horizontal-scroll-icon_card" x="240" width="200" height="200" rx="5" fill="rgba(190,190,190,0.3)"></rect> <path class="tooltip-horizontal-scroll-icon_hand" d="M78.9579 285.7C78.9579 285.7 37.8579 212.5 20.5579 180.8C-2.44209 138.6 -6.2422 120.8 9.6579 112C19.5579 106.5 33.2579 108.8 41.6579 123.4L61.2579 154.6V32.3C61.2579 32.3 60.0579 0 83.0579 0C107.558 0 105.458 32.3 105.458 32.3V91.7C105.458 91.7 118.358 82.4 133.458 86.6C141.158 88.7 150.158 92.4 154.958 104.6C154.958 104.6 185.658 89.7 200.958 121.4C200.958 121.4 236.358 114.4 236.358 151.1C236.358 187.8 192.158 285.7 192.158 285.7H78.9579Z" fill="rgba(190,190,190,1)"></path> <style>.tooltip-horizontal-scroll-icon_hand{animation:tooltip-horizontal-scroll-icon_anim-scroll-hand 2s infinite}.tooltip-horizontal-scroll-icon_card{animation:tooltip-horizontal-scroll-icon_anim-scroll-card 2s infinite}@keyframes tooltip-horizontal-scroll-icon_anim-scroll-hand{0%{transform:translateX(80px) scale(1);opacity:0}10%{transform:translateX(80px) scale(1);opacity:1}20%,60%{transform:translateX(175px) scale(.6);opacity:1}80%{transform:translateX(5px) scale(.6);opacity:1}to{transform:translateX(5px) scale(.6);opacity:0}}@keyframes tooltip-horizontal-scroll-icon_anim-scroll-card{0%,60%{transform:translateX(0)}80%,to{transform:translateX(-240px)}}</style> </svg> </div> </div> <div class="t1196__items"> <div class="t1196__controls t1196__controls_slider"> <button
 class="t-btn t1196__control t1196__control_left t1196__control_sm"
 style="border-radius:50px;background-color:rgba(46,216,163,1);"
 type="button"

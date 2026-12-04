@@ -18,7 +18,14 @@
   min-height: 44px;
   white-space: nowrap;
 }
+
+@media (min-width: 960px) {
+  #offers-december .dec-offers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #offers-december .dec-card-body { padding: clamp(18px, 2vw, 26px); }
+  #offers-december .dec-card h3 { font-size: clamp(23px, 2.2vw, 32px); }
+}
 </style>
+<script defer src="br-menu.js"></script>
 <script>document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation()},true);</script>
 <script>
 (function () {
@@ -3272,7 +3279,7 @@ body.bnovo .bnovo__form .openReceptionButton:focus-visible { outline: 2px solid 
   </div>
   <div class="dec-offers-grid">
     <article class="dec-card">
-      <img src="media/br-december-640.webp" srcset="media/br-december-640.webp 640w, media/br-december-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1240px) 46vw, 565px" width="1200" height="800" alt="Семья отдыхает в зимнем лесу" loading="lazy" decoding="async" style="--photo-y:38%">
+      <img src="media/br-december-640.webp" srcset="media/br-december-640.webp 640w, media/br-december-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 959px) 46vw, (max-width: 1240px) 30vw, 370px" width="1200" height="800" alt="Семья отдыхает в зимнем лесу" loading="lazy" decoding="async" style="--photo-y:38%">
       <div class="dec-card-body">
         <p class="dec-card-meta">Конкурс для гостей · 1–31 декабря 2026</p>
         <h3>Декабрь в кадре</h3>
@@ -3295,7 +3302,7 @@ body.bnovo .bnovo__form .openReceptionButton:focus-visible { outline: 2px solid 
       </div>
     </article>
     <article class="dec-card">
-      <img src="media/br-two-640.webp" srcset="media/br-two-640.webp 640w, media/br-two-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1240px) 46vw, 565px" width="1200" height="800" alt="Шампанское и воздушные шары в зимнем домике" loading="lazy" decoding="async" style="--photo-y:49%">
+      <img src="media/br-two-640.webp" srcset="media/br-two-640.webp 640w, media/br-two-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 959px) 46vw, (max-width: 1240px) 30vw, 370px" width="1200" height="800" alt="Шампанское и воздушные шары в зимнем домике" loading="lazy" decoding="async" style="--photo-y:49%">
       <div class="dec-card-body">
         <p class="dec-card-meta">Для двоих · от 2 ночей</p>
         <h3>Время для двоих</h3>
@@ -3307,6 +3314,22 @@ body.bnovo .bnovo__form .openReceptionButton:focus-visible { outline: 2px solid 
             <p>При бронировании от 2 ночей на двоих в доме выбранной категории подготовим романтическое оформление, воздушные шары и шампанское к вашему приезду.</p>
             <p>Акции не суммируются. Банный чан и наполнение оплачиваются отдельно. Даты акции и наличие домов уточняйте у менеджера.</p>
             <p class="dec-house-links"><a href="https://ecobr.ru/doma">Каталог домов «Берёзовой рощи»</a></p>
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="dec-card" id="uyutnye-budni">
+      <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-weekday-chan.webp" width="1024" height="1024" alt="Банный чан «Берёзовой рощи» в зимний день" loading="lazy" decoding="async" style="--photo-y:47%">
+      <div class="dec-card-body">
+        <p class="dec-card-meta">Зимний отдых · от 2 суток</p>
+        <h3>Уютные будни</h3>
+        <p class="dec-card-intro">Зимний лес днём и горячий чан под открытым небом вечером.</p>
+        <p class="dec-card-benefit">Классический чан включён в стоимость проживания в будни</p>
+        <details class="dec-card-details">
+          <summary>Условия акции</summary>
+          <div class="dec-card-rules">
+            <p>Предложение действует при бронировании от 2 суток в будни для отдельных категорий домов. Подробности уточняйте у менеджера. Акции не суммируются.</p>
+            <p><a href="https://ecobr.ru/booking">Выбрать даты</a></p>
           </div>
         </details>
       </div>

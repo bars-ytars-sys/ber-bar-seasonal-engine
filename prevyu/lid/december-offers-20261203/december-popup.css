@@ -186,3 +186,23 @@ html:has(.dec-spotlight[open]) { overflow:hidden; }
 @media (max-width:700px) {
   #allrecords #rec4154603401 .bo-grid { width:calc(100% - 32px); }
 }
+
+#allrecords #rec4153950101 .to-wrap {
+  width:min(100% - 80px,1160px);
+  margin:0 auto clamp(24px,4vw,56px);
+  padding:0;
+}
+#allrecords #rec4153950101 .to-winter-grid { grid-template-columns:minmax(0,1fr); margin:0; }
+@media (min-width:701px) {
+  #allrecords #rec4153950101 #uyutnye-budni {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #allrecords #rec4153950101 #uyutnye-budni .to-body > .to-btn {
+    width:auto;
+    align-self:flex-start;
+  }
+}
+@media (max-width:700px) {
+  #allrecords #rec4153950101 .to-wrap { width:calc(100% - 32px); }
+}

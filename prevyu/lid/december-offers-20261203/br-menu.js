@@ -1,7 +1,7 @@
 // The production BR menu from w.js, scoped to this homepage demo.
 (() => {
   const site = 'https://ecobr.ru';
-  if (!document.querySelector('#allrecords[data-tilda-page-id="103448346"] #offers-december')) return;
+  if (!document.querySelector('#allrecords:is([data-tilda-page-id="103448346"],[data-tilda-page-id="105929926"])')) return;
   const certificate = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/certificate/?site=ecobr';
   const groups = [
     ['Баусы', ['baus-1', 'baus-2', 'baus-3']],
@@ -20,7 +20,7 @@
 
   function link(text, href) {
     const element = document.createElement('a');
-    element.href = new URL(href, site).href;
+    element.href = href === '/doma' ? 'br-catalog.html' : new URL(href, site).href;
     element.textContent = text;
     return element;
   }
@@ -118,7 +118,7 @@
         <button type="button" aria-label="Закрыть меню">×</button>
       </div>
       <div class="br-mobile-menu__body">
-        <a class="br-mobile-menu__catalog" href="${site}/doma">
+        <a class="br-mobile-menu__catalog" href="br-catalog.html">
           <span><strong>Каталог домов</strong><small>Фотографии и описание всех 22 домов</small></span>
           <span aria-hidden="true">→</span>
         </a>

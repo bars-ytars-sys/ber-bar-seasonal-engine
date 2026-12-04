@@ -3,7 +3,7 @@
     '#popup:dr': 'День рождения',
     '#popup:romantic': 'Романтик',
     '#popup:girlparty': 'Девичник',
-    '#popup:fotoden': 'Фотодень',
+    '#popup:fotoden': 'Фотосессия от 1 часа',
   };
   const telegramLink = 'a[href="https://t.me/ecobazabr"]';
 

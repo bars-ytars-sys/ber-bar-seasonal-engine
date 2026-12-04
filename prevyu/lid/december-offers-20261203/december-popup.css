@@ -135,3 +135,54 @@ html:has(.dec-spotlight[open]) { overflow:hidden; }
     gap:14px !important; padding:0; overflow:visible; scroll-snap-type:none;
   }
 }
+
+#allrecords .dec-home-copy > .bo-terms { margin:0 0 15px; }
+#allrecords .dec-home-copy > .dec-home-terms { margin-left:0; }
+
+@media (min-width:681px) {
+  #allrecords :is(#br-home-contest,#bp-home-contest) .dec-home-copy::after {
+    content:"";
+    min-height:36px;
+  }
+  @supports (grid-template-rows:subgrid) {
+    #allrecords .dec-home-card {
+      display:grid !important;
+      grid-row:span 7;
+      grid-template-rows:subgrid;
+      row-gap:0;
+    }
+    #allrecords .dec-home-copy {
+      display:grid !important;
+      grid-row:2 / -1;
+      grid-template-rows:subgrid;
+      grid-template-columns:minmax(0,1fr);
+      row-gap:0;
+    }
+    #allrecords .dec-home-copy > :is(.to-btn,.bo-btn) { margin-top:0; }
+    #allrecords .dec-home-copy > .bo-btn { justify-self:start; }
+  }
+}
+
+@media (min-width:701px) {
+  #offers-december .dec-offers-grid:not(:has(.dec-card-details[open])) { align-items:stretch; }
+  #offers-december .dec-card,
+  #offers-december .dec-card-body { display:flex; flex-direction:column; }
+  #offers-december .dec-card-body { flex:1; }
+  #offers-december .dec-card-details { margin-top:auto; padding-top:20px; }
+}
+#allrecords #rec4154603401 #bo-zavtrak[hidden] { display:none !important; }
+#allrecords #rec4154603401 .bo-wrap { padding:0 0 clamp(24px,4vw,56px); }
+#allrecords #rec4154603401 .bo-grid {
+  width:min(100% - 80px,1160px);
+  grid-template-columns:minmax(0,1fr);
+}
+#allrecords #rec4154603401 #bo-warming-weekdays { border-radius:12px; }
+@media (min-width:701px) {
+  #allrecords #rec4154603401 #bo-warming-weekdays {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width:700px) {
+  #allrecords #rec4154603401 .bo-grid { width:calc(100% - 32px); }
+}

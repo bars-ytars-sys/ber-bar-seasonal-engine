@@ -57,6 +57,12 @@ html:has(.dec-spotlight[open]) { overflow:hidden; }
   text-decoration:none !important; cursor:pointer;
 }
 .dec-offers .dec-spotlight-launch { background:var(--button-bg); color:var(--button-ink) !important; margin:0 0 14px; }
+.dec-spotlight-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; }
+.dec-spotlight .dec-spotlight-terms {
+  display:inline-flex; align-items:center; min-height:44px;
+  color:var(--ink) !important; text-decoration:underline !important; text-underline-offset:3px;
+  font-weight:600;
+}
 .dec-spotlight-bar { display:flex; align-items:center; justify-content:space-between; gap:5px 12px; padding:1px 9px; border-top:1px solid var(--line); }
 .dec-spotlight-paging { display:flex; align-items:center; gap:0; }
 .dec-spotlight button {
@@ -92,7 +98,7 @@ html:has(.dec-spotlight[open]) { overflow:hidden; }
   .dec-spotlight-slide { grid-template-columns:minmax(0, 1fr); grid-template-rows:auto 1fr; min-height:0; }
   .dec-spotlight-photo { height:clamp(155px,32vh,270px); min-height:0; object-position:50% 46%; }
   .dec-spotlight-copy { display:flex; flex-direction:column; align-items:flex-start; align-self:stretch; padding:13px 15px 14px; }
-  .dec-spotlight .dec-spotlight-action { margin-top:auto; }
+  .dec-spotlight .dec-spotlight-copy > :is(.dec-spotlight-action,.dec-spotlight-actions) { margin-top:auto; }
   .dec-spotlight h2 { margin:4px 0 8px; }
   .dec-spotlight p { margin-bottom:8px; }
   .dec-spotlight-bar { padding:1px 6px; }

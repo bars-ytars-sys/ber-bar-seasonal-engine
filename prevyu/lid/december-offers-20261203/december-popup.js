@@ -72,22 +72,7 @@
       const area = dialog.getBoundingClientRect();
       if (event.clientX < area.left || event.clientX > area.right || event.clientY < area.top || event.clientY > area.bottom) dialog.close();
     }
-    const link = event.target.closest('[data-dec-details]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const card = document.getElementById(link.hash.slice(1));
-    const details = card?.querySelector('details');
-    if (!details) return;
-    event.preventDefault();
-    dialog.close();
-    details.open = true;
-    requestAnimationFrame(() => {
-      card.scrollIntoView({block:'start'});
-      details.querySelector('summary').focus({preventScroll:true});
-    });
   });
-  for (const launch of document.querySelectorAll('[data-dec-launch]')) {
-    launch.addEventListener('click', event => { event.preventDefault(); open(); });
-  }
   const {hash, searchParams} = new URL(location.href);
   if (hash || [...searchParams.keys()].some(key => !['v', 'popup'].includes(key))) return;
   let seen = false;

@@ -1,7 +1,7 @@
 // The production BR menu from w.js, scoped to this homepage demo.
 (() => {
   const site = 'https://ecobr.ru';
-  if (!document.querySelector('#allrecords:is([data-tilda-page-id="103448346"],[data-tilda-page-id="105929926"])')) return;
+  if (!document.querySelector('#allrecords:is([data-tilda-page-id="103448346"],[data-tilda-page-id="105929926"],[data-tilda-page-id="107747416"])')) return;
   const certificate = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/certificate/?site=ecobr';
   const groups = [
     ['Баусы', ['baus-1', 'baus-2', 'baus-3']],
@@ -20,7 +20,8 @@
 
   function link(text, href) {
     const element = document.createElement('a');
-    element.href = href === '/doma' ? 'br-catalog.html' : new URL(href, site).href;
+    const previews = {'/doma':'br-catalog.html','/special':'br-special.html'};
+    element.href = previews[href] || new URL(href, site).href;
     element.textContent = text;
     return element;
   }

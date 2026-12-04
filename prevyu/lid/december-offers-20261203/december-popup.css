@@ -171,18 +171,36 @@ html:has(.dec-spotlight[open]) { overflow:hidden; }
   #offers-december .dec-card-details { margin-top:auto; padding-top:20px; }
 }
 #allrecords #rec4154603401 #bo-zavtrak[hidden] { display:none !important; }
-#allrecords #rec4154603401 .bo-wrap { padding:0 0 clamp(24px,4vw,56px); }
+#allrecords #rec4154603401 .bo-wrap { padding:0 0 clamp(20px,2.4vw,34px); }
 #allrecords #rec4154603401 .bo-grid {
   width:min(100% - 80px,1160px);
   grid-template-columns:minmax(0,1fr);
 }
+#offers-december.dec-offers--bp { margin-block:clamp(16px,2vw,28px); }
 #allrecords #rec4154603401 #bo-warming-weekdays { border-radius:12px; }
+#allrecords #rec4154603401 #bo-warming-weekdays .bo-pic {
+  width:100%;
+  aspect-ratio:1.85;
+  background-position:center 61%;
+}
 @media (min-width:701px) {
-  #allrecords #rec4154603401 #bo-warming-weekdays {
+  #allrecords #rec4154603401 #bo-warming-weekdays .bo-pic {
+    aspect-ratio:3.3;
+    background-position:center 64%;
+  }
+  #allrecords #rec4154603401 #bo-warming-weekdays .bo-body {
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:minmax(0,1fr) max-content;
+    column-gap:clamp(20px,4vw,48px);
+  }
+  #allrecords #rec4154603401 #bo-warming-weekdays :is(.bo-t,.bo-d,.bo-terms) { grid-column:1; }
+  #allrecords #rec4154603401 #bo-warming-weekdays .bo-actions {
+    grid-area:1 / 2 / span 4;
+    align-self:center;
+    margin-top:0;
   }
 }
+#allrecords #rec4154603401 #bo-warming-weekdays .bo-terms { margin-top:0; }
 @media (max-width:700px) {
   #allrecords #rec4154603401 .bo-grid { width:calc(100% - 32px); }
 }

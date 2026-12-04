@@ -2170,6 +2170,7 @@ body.bp-hero-in-view .bbk-чип{visibility:hidden;pointer-events:none}
   if(u.pathname==='/booking'&&!u.search)return homeAnchor('#bb-stay');
   // Tilda also creates relative links later, e.g. privacy and seasonal offers.
   if(sameOrigin&&config.houseBase&&u.pathname.startsWith(config.houseBase))return raw;
+  if(sameOrigin&&window.BPPreviewRoutes&&u.pathname===new URL("../bp-certificate-order/index.html",home).pathname)return raw;
   const base=new URL('./',home).pathname;
   if(sameOrigin&&window.BPPreviewRoutes&&!u.pathname.startsWith(base))return 'https://barskie-polya.ru'+u.pathname+u.search+u.hash;
   if(sameOrigin&&window.BPPreviewRoutes&&base==='/'&&!u.pathname.endsWith('.html'))return 'https://barskie-polya.ru'+u.pathname+u.search+u.hash;

@@ -14,7 +14,7 @@
     ['/new-year', 'Новый год и каникулы'], ['/vip-programmy', 'Программы отдыха'],
     ['/vip-programmy#prazdniki', 'Праздники и мероприятия'], ['/spa', 'SPA и релакс'], ['/banchan', 'Бани и банные чаны'],
     ['/aktivnosti-v-beryozovoj-roshhe', 'Чем заняться'], ['/deti', 'Отдых с детьми'],
-    ['/special', 'Специальные предложения'], [certificate, 'Сертификат'],
+    ['/special', 'Специальные предложения'], [certificate, 'Подарочный сертификат'],
     ['/about', 'О базе'], ['/kartabr', 'Карта территории'], ['/contacts', 'Контакты']
   ];
 
@@ -36,7 +36,7 @@
       ['/vip-programmy', 'Программы отдыха'], ['/spa', 'SPA и релакс'],
       ['/banchan', 'Банные программы и чаны'], ['/aktivnosti-v-beryozovoj-roshhe', 'Чем заняться'],
       ['/vip-programmy#prazdniki', 'Праздники и мероприятия'], ['/special', 'Специальные предложения'],
-      [certificate, 'Сертификат'], ['/about', 'О базе']
+      [certificate, 'Подарочный сертификат'], ['/about', 'О базе']
     ];
     const nav = document.createElement('nav');
     nav.className = 'br-desktop-menu br-nov-menu';

@@ -80,22 +80,17 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.href = assets + 'menu-layout.css?v=3a6f4cfafa';
-    const wideStylesheet = document.createElement('link');
-    wideStylesheet.rel = 'stylesheet';
-    wideStylesheet.media = '(min-width: 1200px)';
-    wideStylesheet.href = assets + 'menu-layout-wide.css?v=81a77667b5';
     const script = document.createElement('script');
     script.src = assets + 'menu-layout.js?v=179a774d85';
     const reset = () => {
       desktopMenuAssetsAttached = false;
       stylesheet.remove();
-      wideStylesheet.remove();
       script.remove();
     };
     stylesheet.addEventListener('error', reset, { once: true });
     script.addEventListener('error', reset, { once: true });
     stylesheet.addEventListener('load', () => document.head.append(script), { once: true });
-    document.head.append(stylesheet, wideStylesheet);
+    document.head.append(stylesheet);
   }
 
   loadDesktopMenu();

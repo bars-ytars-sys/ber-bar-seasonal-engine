@@ -20,7 +20,14 @@
 
   function link(text, href) {
     const element = document.createElement('a');
-    const previews = {'/doma':'br-catalog.html','/special':'br-special.html'};
+    const previews = {
+      '/doma': 'br-catalog.html',
+      '/special': 'br-special.html',
+      '/vip-programmy': '../br-winter-20261120/vip-programmy/',
+      '/vip-programmy#prazdniki': '../br-winter-20261120/vip-programmy/#prazdniki',
+      '/banchan': '../br-winter-20261120/banchan/',
+      '/aktivnosti-v-beryozovoj-roshhe': '../br-winter-20261120/aktivnosti-v-beryozovoj-roshhe/'
+    };
     element.href = previews[href] || new URL(href, site).href;
     element.textContent = text;
     return element;

@@ -68,7 +68,8 @@ for site in ['br','bp']:
     stories=byid(t,'st-row')
     t=t[:stories[2]]+(PARTS/'br-home-gift.html').read_text()+t[stories[2]:]
     t=t.replace("лента.querySelectorAll('.st__c')","лента.querySelectorAll('.st__c[data-s]')",1)
-    t=t.replace('</body>',(PARTS/'br-home-contest.html').read_text()+'</body>',1)
+    gift_template='<template id="br-home-gift-template">'+(PARTS/'br-home-gift.html').read_text()+'</template>'
+    t=t.replace('</body>',(PARTS/'br-home-contest.html').read_text()+gift_template+'</body>',1)
    else:
     g=grid(t,'bp-winter-offers','bo-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser')
     keep=''.join(str(c) for c in s.select('article') if c.get('id')!='bo-warming-weekdays')
@@ -120,7 +121,7 @@ for site in ['br','bp']:
   if site=='br':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',r'\1br-site-runtime.js',t)
   title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
   if not page and site=='br':
-   for filename in ['december-popup.css','december-popup.js','br-home-placement.css']:
+   for filename in ['december-popup.css','december-popup.js','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'

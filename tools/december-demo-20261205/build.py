@@ -71,7 +71,10 @@ for site in ['br','bp']:
     g=grid(t,'rec4153950101','to-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser');t=replace_inner(t,g,str(s.select_one('#uyutnye-budni')))
     a,b,c,d=byid(t,'rec4153950101');native_record=BeautifulSoup(t[a:d],'html.parser')
     for card in native_record.select('article.to-card'):
-     if 'Банный отдых с самоваром' in card.get_text():card.decompose()
+     if 'Банный отдых с самоваром' in card.get_text():
+      card['id']='br-samovar-offer'
+      card.select_one('.to-pic')['role']='img'
+      card.select_one('.to-pic')['aria-label']='Комната отдыха с самоваром'
     for container in native_record.select('.to-grid'):
      if not container.select_one('article'):container.decompose()
     t=t[:a]+str(native_record)+t[d:]
@@ -107,6 +110,7 @@ for site in ['br','bp']:
   if site=='br':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',r'\1br-site-runtime.js',t)
   title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
   if page=='-special':title+='<link rel="stylesheet" href="offers.css"><link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="december-special.js"></script>'
+  if page=='-special' and site=='br':title+='<link rel="stylesheet" href="br-samovar.css?v='+hashlib.sha256((OUT/'br-samovar.css').read_bytes()).hexdigest()[:10]+'">'
   if page=='-catalog':title+='<link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="romantic-catalog.js"></script>'
   t=re.sub(r'(<head\b[^>]*>)',lambda m:m.group()+title,t,count=1,flags=re.I)
   t=t.replace('v=20261205','v='+revision).replace('src=br-site-runtime.js','src=br-site-runtime.js?v='+revision).replace('src="december-special.js"','src="december-special.js?v='+revision+'"')

@@ -58,7 +58,17 @@ for site in ['br','bp']:
   manifest[name]={'source':origin+route,'sha256':hashlib.sha256(t.encode()).hexdigest()}
   if not page:
    new=(PARTS/(site+'-home-offers.html')).read_text()
-   if site=='br':t=replace_inner(t,grid(t,'rec3546311701','to-grid'),new)
+   if site=='br':
+    offers=grid(t,'rec3546311701','to-grid')
+    weekday=byid(t,'uyutnye-budni')
+    t=replace_inner(t,offers,t[weekday[0]:weekday[3]]+new)
+    offers=grid(t,'rec3546311701','to-grid')
+    contest='<button class="br-contest-trigger" type="button" data-dec-open aria-haspopup="dialog" aria-controls="br-contest-popup">Розыгрыш в соцсетях «Декабрь в кадре»</button>'
+    t=t[:offers[3]]+contest+t[offers[3]:]
+    stories=byid(t,'st-row')
+    t=t[:stories[2]]+(PARTS/'br-home-gift.html').read_text()+t[stories[2]:]
+    t=t.replace("лента.querySelectorAll('.st__c')","лента.querySelectorAll('.st__c[data-s]')",1)
+    t=t.replace('</body>',(PARTS/'br-home-contest.html').read_text()+'</body>',1)
    else:
     g=grid(t,'bp-winter-offers','bo-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser')
     keep=''.join(str(c) for c in s.select('article') if c.get('id')!='bo-warming-weekdays')
@@ -109,6 +119,11 @@ for site in ['br','bp']:
   t=Attributes(t,origin).output()
   if site=='br':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',r'\1br-site-runtime.js',t)
   title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
+  if not page and site=='br':
+   for filename in ['december-popup.css','december-popup.js','br-home-placement.css']:
+    token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
+    url=f'{filename}?v={token}'
+    title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
   if page=='-special':title+='<link rel="stylesheet" href="offers.css"><link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="december-special.js"></script>'
   if page=='-special' and site=='br':title+='<link rel="stylesheet" href="br-samovar.css?v='+hashlib.sha256((OUT/'br-samovar.css').read_bytes()).hexdigest()[:10]+'">'
   if page=='-catalog':title+='<link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="romantic-catalog.js"></script>'

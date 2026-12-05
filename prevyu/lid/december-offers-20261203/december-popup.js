@@ -23,6 +23,11 @@
     if (event.clientX < area.left || event.clientX > area.right || event.clientY < area.top || event.clientY > area.bottom) dialog.close();
   });
 
+  if (dialog.hasAttribute('data-dec-manual')) {
+    document.querySelectorAll('[data-dec-open]').forEach(button => button.addEventListener('click', open));
+    return;
+  }
+
   const {hash, searchParams} = new URL(location.href);
   if (hash || [...searchParams.keys()].some(key => !['v', 'popup'].includes(key))) return;
   let seen = false;

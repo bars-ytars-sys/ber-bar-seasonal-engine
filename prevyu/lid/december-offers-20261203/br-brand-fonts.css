@@ -1,0 +1,6 @@
+/* Brand typography from ecobr.ru on every BR demo viewport. */
+:root {--br-text-font:TildaSans,Arial,sans-serif;--br-title-font:DespairDisplay,TildaSans,Arial,sans-serif}
+body,.dec-home-copy,.dec-card-body,.dec-spotlight-copy,.dec-home-terms {font-family:TildaSans,Arial,sans-serif}
+#br-home-start .brx__h1,#br-home-start .brx__sub,.brh-card__name,.brp-card h3,.br-mobile-menu {font-family:TildaSans,Arial,sans-serif!important}
+.to-t,.dec-card h3,.dec-spotlight h2,.br-winter-holiday h2,
+.to-btn,.dec-card-details summary,.dec-spotlight-action,.br-contest-trigger {font-family:DespairDisplay,TildaSans,Arial,sans-serif!important}

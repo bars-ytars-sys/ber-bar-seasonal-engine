@@ -125,6 +125,7 @@ for site in ['br','bp']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
+  if site=='br':title+='<link rel="stylesheet" href="br-brand-fonts.css?v='+hashlib.sha256((OUT/'br-brand-fonts.css').read_bytes()).hexdigest()[:10]+'">'
   if page=='-special':title+='<link rel="stylesheet" href="offers.css"><link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="december-special.js"></script>'
   if page=='-special' and site=='br':title+='<link rel="stylesheet" href="br-samovar.css?v='+hashlib.sha256((OUT/'br-samovar.css').read_bytes()).hexdigest()[:10]+'">'
   if page=='-catalog':title+='<link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="romantic-catalog.js"></script>'

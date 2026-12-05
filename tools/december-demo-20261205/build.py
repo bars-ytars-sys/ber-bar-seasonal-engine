@@ -74,6 +74,10 @@ for site in ['br','bp']:
     g=grid(t,'bp-winter-offers','bo-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser')
     keep=''.join(str(c) for c in s.select('article') if c.get('id')!='bo-warming-weekdays')
     t=replace_inner(t,g,new+keep)
+    g=grid(t,'bp-winter-offers','bo-grid')
+    contest='<button class="bp-contest-trigger" type="button" data-dec-open aria-haspopup="dialog" aria-controls="bp-contest-popup">Розыгрыш в соцсетях «Декабрь в кадре»</button>'
+    t=t[:g[3]]+contest+t[g[3]:]
+    t=t.replace('</body>',(PARTS/'bp-home-contest.html').read_text()+'</body>',1)
   elif page=='-special':
    number='9004120401' if site=='br' else '9004120402';native='4153950101' if site=='br' else '4154603401'
    record=(PARTS/(site+'-seasonal-record.html')).read_text().replace('Поделитесь кадрами своего отдыха и получите классический чан в подарок.','Классический чан за публикацию поста или Reels об отдыхе.')
@@ -139,6 +143,11 @@ for site in ['br','bp']:
   if not page and site=='br':
    title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261205.webp" fetchpriority="high">'
    for filename in ['december-popup.css','december-popup.js','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js']:
+    token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
+    url=f'{filename}?v={token}'
+    title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
+  if not page and site=='bp':
+   for filename in ['december-popup.css','bp-contest-popup.js','bp-home-placement.css']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'

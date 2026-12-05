@@ -69,6 +69,12 @@ for site in ['br','bp']:
    if site=='br':
     t=t.replace('data-tab-rec-ids="4153950101"','data-tab-rec-ids="9004120401,4153950101"').replace('value="4153950101"','value="9004120401,4153950101"')
     g=grid(t,'rec4153950101','to-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser');t=replace_inner(t,g,str(s.select_one('#uyutnye-budni')))
+    a,b,c,d=byid(t,'rec4153950101');native_record=BeautifulSoup(t[a:d],'html.parser')
+    for card in native_record.select('article.to-card'):
+     if 'Банный отдых с самоваром' in card.get_text():card.decompose()
+    for container in native_record.select('.to-grid'):
+     if not container.select_one('article'):container.decompose()
+    t=t[:a]+str(native_record)+t[d:]
    else:
     t=t.replace('1753397881,1753397891,1753397901,4154603401','9004120402,4154603401')
     t=t.replace('1753397911,1753397921,1753397941','1753397901,1753397881,1753397891,1753397911,1753397921,1753397941')

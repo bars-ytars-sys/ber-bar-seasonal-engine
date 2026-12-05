@@ -1,10 +1,6 @@
 @media(max-width:639px) {
 /* Local review changes requested by AS. Native brand fonts, header and actions stay in place. */
-body.br-as-review #br-home-start .brx__slide img {
-  object-fit:contain;
-  object-position:center;
-  transform:none;
-}
+body.br-as-review #br-home-start .brx__slide[data-k="house"] img {object-position:50% 50%}
 body.br-as-review #br-home-houses {scroll-margin-top:calc(var(--brx-top,80px) + 22px)}
 body.br-as-review #br-house-cards .brh-house .brh-card__body {
   flex-direction:column;
@@ -35,14 +31,6 @@ body.br-as-review #br-house-cards .brh-house__visual img {object-fit:contain;tra
 .br-as-gift__ribbon i::before {right:3px;border-radius:16px 16px 2px 16px;transform:rotate(22deg)}
 .br-as-gift__ribbon i::after {left:3px;border-radius:16px 16px 16px 2px;transform:rotate(-22deg)}
 
-  body.br-as-review #allrecords #br-home-start.br-winter-hero--brand {display:flex;flex-direction:column;min-height:0;height:auto}
-  body.br-as-review #br-home-start.br-winter-hero--brand::after {display:none}
-  body.br-as-review #br-home-start.br-winter-hero--brand > .brx__copy {display:contents}
-  body.br-as-review #br-home-start.br-winter-hero--brand .br-winter-hero__intro {order:1;padding:22px 18px 20px;text-shadow:none}
-  body.br-as-review #br-home-start.br-winter-hero--brand .brx__slides {position:relative;inset:auto;z-index:0;order:2;aspect-ratio:1784/882}
-  body.br-as-review #br-home-start.br-winter-hero--brand .brx__slide {position:relative;inset:auto;display:block}
-  body.br-as-review #br-home-start.br-winter-hero--brand .brx__slide img {display:block;width:100%;height:auto;object-fit:contain;transform:none;animation:none}
-  body.br-as-review #br-home-start.br-winter-hero--brand .br-winter-hero__footer {order:3;padding:16px 16px 14px}
   #br-home-layout .br-as-gift__photo {height:auto;aspect-ratio:16/8}
 
 }

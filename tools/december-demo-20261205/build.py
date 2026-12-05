@@ -121,6 +121,7 @@ for site in ['br','bp']:
   if site=='br':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',r'\1br-site-runtime.js',t)
   title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
   if not page and site=='br':
+   title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261205.webp" fetchpriority="high">'
    for filename in ['december-popup.css','december-popup.js','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'

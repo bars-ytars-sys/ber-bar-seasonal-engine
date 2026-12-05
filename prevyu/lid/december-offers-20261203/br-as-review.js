@@ -7,6 +7,13 @@
     const holiday = layout?.querySelector('.br-winter-holiday');
     const activities = document.getElementById('br-home-activities')?.closest('.brh-wide-bg');
     if (!hero || !holiday || !activities) return false;
+    const picture = hero.querySelector('.brx__slide[data-k="house"]');
+    if (picture && !picture.querySelector('[data-br-portrait]')) {
+      const source = document.createElement('source');
+      source.media = '(max-width:639px)';source.type = 'image/webp';
+      source.srcset = 'media/br-hero-portrait-20261205.webp';
+      source.dataset.brPortrait = '';picture.prepend(source);
+    }
     const parent = activities.parentNode, next = activities.nextSibling;
     const link = holiday.querySelector('.br-winter-primary');
     const originalLink = link?.innerHTML, originalId = holiday.getAttribute('id');

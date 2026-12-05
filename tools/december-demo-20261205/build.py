@@ -113,6 +113,22 @@ for site in ['br','bp']:
    assert needle in t
    t=t.replace(needle, "const romanticOnly = new URLSearchParams(location.search).get('offer') === 'romantic'; const houses = D.houses.filter(h => !romanticOnly || /^(?:baus-[123]|aframe-)/.test(h.id)).sort",1)
   # Preserve production DOM and assets; change only read-only origin guards for the mirror.
+  if site=='br':t=t.replace('ИНДИВИДУАЛЬНЫЙ ФОТОДЕНЬ','ФОТОСЕССИЯ ОТ 1 ЧАСА')
+  if site=='bp':t=t.replace(' (в Шале без животных)','')
+  if site=='bp' and not page:
+   # The live runtime matches relative hrefs. Preserve its final house destinations
+   # before the mirror makes those anchors absolute.
+   map_span=byid(t,'rec1649328981');map_html=t[map_span[1]:map_span[2]]
+   map_routes={**{f'/barnhauses/#barn-{n}':f'/barnhauses/barnhause{n}' for n in [1,2]},**{f'/gardens/#garden-{n}':f'/gardens/garden{n}' for n in range(1,6)}}
+   for old,new in map_routes.items():
+    needle=f'href="{old}"';assert map_html.count(needle)==1,needle
+    map_html=map_html.replace(needle,f'href="{new}"')
+   t=replace_inner(t,map_span,map_html)
+  if site=='bp':
+   # The native navigation's preview fallback must not turn a GitHub certificate
+   # URL into a path on barskie-polya.ru. Keep the production destination.
+   needle="if(sameOrigin&&window.BPPreviewRoutes&&!u.pathname.startsWith(base))"
+   if needle in t:t=t.replace(needle,"if(sameOrigin&&u.pathname.startsWith('/ber-bar-seasonal-engine/'))return u.href;\n  "+needle,1)
   t=t.replace('window.location.hostname','__DecemberSource.hostname').replace('location.hostname','__DecemberSource.hostname')
   t=t.replace('window.location.pathname','__DecemberSource.pathname').replace('location.pathname','__DecemberSource.pathname')
   # Remove analytics initializers from the noindex demo, preserving all content and controls.

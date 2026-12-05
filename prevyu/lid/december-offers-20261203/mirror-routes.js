@@ -9,6 +9,8 @@
     const raw = anchor.getAttribute('href');
     if (!raw || /^(?:#|tel:|mailto:|javascript:|data:)/.test(raw)) return;
     let url; try { url = new URL(raw, location.href); } catch { return; }
+    // GitHub-hosted certificates and other project pages keep their actual host.
+    if (url.origin === location.origin && url.pathname.startsWith('/ber-bar-seasonal-engine/')) return;
     const path = url.pathname.replace(/\/$/,'') || '/';
     if (url.origin !== origin && !(url.origin === location.origin && (raw.startsWith('/') || path === '/new-year' || path === '/privacy'))) return;
     const target = files[path] ? new URL(files[path], new URL('.',location.href)) : new URL(url.pathname,origin);

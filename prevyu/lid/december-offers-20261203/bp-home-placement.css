@@ -113,6 +113,7 @@
 #bp-contest-popup .dec-spotlight-note {margin:12px 0 4px;font-size:14px}
 #bp-contest-popup .dec-romantic-price dt,#bp-contest-popup .dec-romantic-rate {font-size:14px}
 #bp-contest-popup .bp-promo-actions {display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto}
+#bp-contest-popup [data-bp-promo-slide="0"] .bp-promo-actions {margin-top:0}
 #bp-contest-popup .bp-promo-nav {display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:6px 12px;border-top:1px solid var(--line);background:var(--panel)}
 #bp-contest-popup .bp-promo-nav > button {font-size:28px;line-height:1}
 #bp-contest-popup .bp-promo-dots {display:flex;gap:2px}

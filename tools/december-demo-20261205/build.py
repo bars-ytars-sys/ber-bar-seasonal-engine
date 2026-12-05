@@ -1,0 +1,114 @@
+"""Rebuild the six December demo pages from fresh public HTML snapshots."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, urlunsplit
+import re, json, hashlib, sys, html
+from bs4 import BeautifulSoup
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/'prevyu/lid/december-offers-20261203'
+PARTS=Path(__file__).parent
+BASE=Path(sys.argv[1])
+VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
+class Span(HTMLParser):
+ def __init__(self,text,predicate,start=0):
+  super().__init__(convert_charrefs=False);self.text=text;self.lines=[0];self.lines += [m.end() for m in re.finditer('\n',text)];self.predicate=predicate;self.minimum=start;self.stack=[];self.result=None;self.begin=None;self.inner=None;self.feed(text)
+ def pos(self):
+  row,col=self.getpos();return self.lines[row-1]+col
+ def handle_starttag(self,tag,attrs):
+  if self.result:return
+  p=self.pos()
+  if self.begin is None:
+   if p<self.minimum or not self.predicate(tag,dict(attrs)):return
+   self.begin=p;self.inner=p+len(self.get_starttag_text())
+  if tag not in VOID:self.stack.append(tag)
+ def handle_startendtag(self,tag,attrs):pass
+ def handle_endtag(self,tag):
+  if self.begin is None or self.result or tag not in self.stack:return
+  while self.stack:
+   if self.stack.pop()==tag:break
+  if not self.stack:self.result=(self.begin,self.inner,self.pos(),self.text.index('>',self.pos())+1)
+def span(t,predicate,start=0):
+ p=Span(t,predicate,start);assert p.result,'Missing target';return p.result
+def byid(t,id):return span(t,lambda tag,a:a.get('id')==id)
+def grid(t,record,cls):return span(t,lambda tag,a:tag=='div' and cls in a.get('class','').split(),byid(t,record)[1])
+def replace_inner(t,s,body):return t[:s[1]]+body+t[s[2]:]
+class Attributes(HTMLParser):
+ def __init__(self,t,origin):
+  super().__init__(convert_charrefs=False);self.t=t;self.origin=origin;self.lines=[0]+[m.end() for m in re.finditer('\n',t)];self.edits=[];self.feed(t)
+ def handle_starttag(self,tag,attrs):
+  raw=self.get_starttag_text();row,col=self.getpos();start=self.lines[row-1]+col
+  def change(m):
+   value=html.unescape(m.group(3));key=m.group(1).lower()
+   if value.startswith('//'):value='https:'+value
+   elif value.startswith('/') and not value.startswith('//'):value=urljoin(self.origin,value)
+   return m.group(1)+'='+m.group(2)+html.escape(value,quote=True)+m.group(2)
+  new=re.sub(r'\b(href|src|action|poster)\s*=\s*([\'"])(.*?)\2',change,raw,flags=re.I|re.S)
+  if raw!=new:self.edits.append((start,start+len(raw),new))
+ def handle_startendtag(self,tag,attrs):self.handle_starttag(tag,attrs)
+ def output(self):
+  t=self.t
+  for a,b,v in reversed(self.edits):t=t[:a]+v+t[b:]
+  return t
+revision=hashlib.sha256(b''.join((OUT/n).read_bytes() for n in ['native-offers.css','mirror-routes.js','december-special.js'])+(BASE/'w.js').read_bytes()).hexdigest()[:10]
+manifest={}
+for site in ['br','bp']:
+ origin='https://ecobr.ru' if site=='br' else 'https://barskie-polya.ru'
+ for page,route in [('', '/'),('-special','/special'),('-catalog','/doma' if site=='br' else '/houses')]:
+  name=site+page;t=(BASE/(name+'.html')).read_text();assert 'id="allrecords"' in t
+  manifest[name]={'source':origin+route,'sha256':hashlib.sha256(t.encode()).hexdigest()}
+  if not page:
+   new=(PARTS/(site+'-home-offers.html')).read_text()
+   if site=='br':t=replace_inner(t,grid(t,'rec3546311701','to-grid'),new)
+   else:
+    g=grid(t,'bp-winter-offers','bo-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser')
+    keep=''.join(str(c) for c in s.select('article') if c.get('id')!='bo-warming-weekdays')
+    t=replace_inner(t,g,new+keep)
+  elif page=='-special':
+   number='9004120401' if site=='br' else '9004120402';native='4153950101' if site=='br' else '4154603401'
+   record=(PARTS/(site+'-seasonal-record.html')).read_text().replace('Поделитесь кадрами своего отдыха и получите классический чан в подарок.','Классический чан за публикацию поста или Reels об отдыхе.')
+   if site=='br':
+    t=t.replace('data-tab-rec-ids="4153950101"','data-tab-rec-ids="9004120401,4153950101"').replace('value="4153950101"','value="9004120401,4153950101"')
+    g=grid(t,'rec4153950101','to-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser');t=replace_inner(t,g,str(s.select_one('#uyutnye-budni')))
+   else:
+    t=t.replace('1753397881,1753397891,1753397901,4154603401','9004120402,4154603401')
+    t=t.replace('1753397911,1753397921,1753397941','1753397901,1753397881,1753397891,1753397911,1753397921,1753397941')
+    b=byid(t,'bo-zavtrak');t=t[:b[0]]+t[b[3]:]
+   tabid='1758798101' if site=='br' else '1753397871'
+   tabspan=byid(t,'rec'+tabid);tabs=BeautifulSoup(t[tabspan[0]:tabspan[3]],'html.parser')
+   selected=None
+   for item in tabs.select('[data-tab-rec-ids]'):
+    active='900412040' in item.get('data-tab-rec-ids','')
+    classes=[c for c in item.get('class',[]) if not c.endswith('_active')]
+    if active:classes+=['t1281__tab_active','t1281__tab-style2_active'];selected=item.get('data-tab-rec-ids')
+    item['class']=classes
+    button=item.select_one('button')
+    if button:button['aria-selected']='true' if active else 'false';button['tabindex']='0' if active else '-1'
+   for option in tabs.select('option'):
+    option.attrs.pop('selected',None)
+    if option.get('value')==selected:option['selected']=''
+   t=t[:tabspan[0]]+str(tabs)+t[tabspan[3]:]
+   at=byid(t,'rec'+native)[0];t=t[:at]+record+t[at:]
+  if page=='-catalog' and site=='br':
+   needle='const houses = [...D.houses].sort'
+   assert needle in t
+   t=t.replace(needle, "const romanticOnly = new URLSearchParams(location.search).get('offer') === 'romantic'; const houses = D.houses.filter(h => !romanticOnly || /^(?:baus-[123]|aframe-)/.test(h.id)).sort",1)
+  # Preserve production DOM and assets; change only read-only origin guards for the mirror.
+  t=t.replace('window.location.hostname','__DecemberSource.hostname').replace('location.hostname','__DecemberSource.hostname')
+  t=t.replace('window.location.pathname','__DecemberSource.pathname').replace('location.pathname','__DecemberSource.pathname')
+  # Remove analytics initializers from the noindex demo, preserving all content and controls.
+  t=re.sub(r'<script\b[^>]*>.*?</script>',lambda m:'' if any(x in m.group() for x in ['mc.yandex.ru/metrika/tag.js','s.id=\'tildastatscript\'','s.id="tildastatscript"']) else m.group(),t,flags=re.S|re.I)
+  t=Attributes(t,origin).output()
+  if site=='br':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',r'\1br-site-runtime.js',t)
+  title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
+  if page=='-special':title+='<link rel="stylesheet" href="offers.css"><link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="december-special.js"></script>'
+  if page=='-catalog':title+='<link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="romantic-catalog.js"></script>'
+  t=re.sub(r'(<head\b[^>]*>)',lambda m:m.group()+title,t,count=1,flags=re.I)
+  t=t.replace('v=20261205','v='+revision).replace('src=br-site-runtime.js','src=br-site-runtime.js?v='+revision).replace('src="december-special.js"','src="december-special.js?v='+revision+'"')
+  t=t.replace('<title>','<title>Демо — ',1)
+  (OUT/(name+'.html')).write_text(t)
+  manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
+w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')
+(OUT/'br-site-runtime.js').write_text(w)
+(ROOT/'.codex-work/december-mirror-20261205').mkdir(parents=True,exist_ok=True)
+(ROOT/'.codex-work/december-mirror-20261205/sources.json').write_text(json.dumps(manifest,indent=2))
+print('Built six demos from fresh source snapshots; production files untouched.')

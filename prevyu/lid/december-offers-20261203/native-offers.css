@@ -1,0 +1,36 @@
+/* Only the new offers and their badges. Native headers, first screens and other blocks retain production styles. */
+.dec-home-copy > .dec-home-terms { display:inline-flex; align-items:center; min-height:36px; margin:0; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+#br-home-romantic .dec-home-terms {color:#126550}
+#bp-home-romantic .dec-home-terms {color:#f0bf94}
+.dec-home-card .to-pic img {object-position:center 44%}
+.dec-home-card .bo-pic {background-position:center 40%}
+#allrecords .dec-home-copy > :is(.to-hl,.bo-d:has(strong)) {font-size:15px}
+#allrecords .dec-home-copy > :is(.to-terms,.bo-terms) {margin:0 0 15px}
+#allrecords .dec-home-copy > :is(.to-btn,.bo-btn) {margin-top:auto}
+#allrecords .dec-home-copy > .dec-home-terms {margin-top:5px}
+.dec-home-card:first-child .dec-home-copy::after {content:"";display:block;min-height:41px}
+.dec-romantic-mark {display:inline-flex;align-items:center;max-width:100%;padding:5px 9px;border-radius:99px;background:#d5f3e7;color:#11513c;font:700 12px/1.2 TildaSans,Arial,sans-serif}
+.brp-photo > .dec-romantic-mark,.bph-card > a:first-child > .dec-romantic-mark {position:absolute;z-index:1;top:10px;right:10px}
+.bph-card > a:first-child:has(.dec-romantic-mark) {position:relative}
+.bph-card .dec-romantic-mark {border:1px solid #efdab7;background:#233d34f5;color:#f8e9d0}
+@media(min-width:640px) {
+ #bp-winter-offers .bo-grid:has(.dec-home-card) {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #bp-winter-offers .bo-grid:has(.dec-home-card) > .bo-card {grid-column:auto;flex-direction:column}
+ #bp-winter-offers .bo-grid:has(.dec-home-card) > .bo-card .bo-pic {width:100%}
+ .dec-home-copy > :is(.to-d,.bo-d):first-of-type {min-height:4.2em}
+}
+#allrecords #rec4153950101 .to-grid,#allrecords #rec4154603401 .bo-grid {grid-template-columns:minmax(0,1fr)}
+#allrecords #rec4153950101 .to-grid > .to-card,#allrecords #rec4154603401 .bo-grid > .bo-card {width:100%;max-width:none;grid-column:1/-1}
+
+@media(max-width:700px){.dec-home-card:first-child .dec-home-copy::after{display:none}}
+/* The native BP subgrid has five rows for older cards. New conditions add rows,
+   so this offer group keeps its native flex card layout instead. */
+#allrecords #bp-winter-offers .bo-grid:has(.dec-home-card) {row-gap:20px}
+#allrecords #bp-winter-offers .bo-grid:has(.dec-home-card) > .bo-card {
+ display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;
+}
+#allrecords #bp-winter-offers .bo-grid:has(.dec-home-card) .bo-body {
+ display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;
+}
+/* The native BR menu label is a decorative sibling over the link hit area. */
+#t-header :is([data-elem-id="1766505019137000006"],[data-elem-id="1718876193999"]),#t-header :is([data-elem-id="1766505019137000006"],[data-elem-id="1718876193999"]) * {pointer-events:none!important}

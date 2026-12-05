@@ -62,14 +62,13 @@
       event.preventDefault(); event.stopPropagation(); dialog.close(); return;
     }
     if (event.key !== 'Tab') return;
-    const controls = focusables(), first = controls[0], last = controls.at(-1);
-    if (!first) { event.preventDefault(); return; }
-    const current = document.activeElement;
-    if (event.shiftKey && (current === first || !dialog.contains(current))) {
-      event.preventDefault(); last.focus();
-    } else if (!event.shiftKey && (current === last || !dialog.contains(current))) {
-      event.preventDefault(); first.focus();
-    }
+    event.preventDefault();
+    const controls = focusables();
+    if (!controls.length) return;
+    const current = controls.indexOf(document.activeElement);
+    const next = current < 0 ? (event.shiftKey ? controls.length - 1 : 0)
+      : (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+    controls[next].focus();
   });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

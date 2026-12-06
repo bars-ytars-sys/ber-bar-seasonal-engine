@@ -499,8 +499,8 @@ if (__DecemberSource.hostname === "ecobr.ru") {
     const callback = record.querySelector('a[href$="#zayavka"], a[href="#zayavka-deti"]');
     const logo = record.querySelector('[data-elem-id="1766501078669000001"] img');
     const address = record.querySelector('[data-elem-id="1718876193886"] .tn-atom');
-    const houseLinks = document.querySelectorAll('#rec1728108931 a[href*="/doma/"]');
-    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^\/doma\/|\/$/g, ''), a]));
+    const houseLinks = document.querySelectorAll('#rec1728108931 a[href*="/doma/"], #rec1728108931 a[href*="doma--"]');
+    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\/doma\/|^.*\/doma--|\.html$|\/$/g, ''), a]));
     if (!art || !close || !callback || !logo || !address || groups.some(([, ids]) => ids.some(id => !houses.has(id)))) return null;
 
     const shell = document.createElement('div');

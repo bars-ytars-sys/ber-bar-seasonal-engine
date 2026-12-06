@@ -64,6 +64,8 @@ for row in rows:
   t=enhance_house_mobile(t,url)
   t=apply_text(t)
   if u.hostname=='ecobr.ru':t=enhance_navigation(t)
+  # The production w.js checks the live hostname and keeps the old menu on GitHub Pages.
+  if u.hostname=='ecobr.ru':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',lambda m:m.group(1)+asset+'br-site-runtime.js?v='+hashlib.sha256((OUT/'br-site-runtime.js').read_bytes()).hexdigest()[:10],t)
   p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)
  v=p.read_text();left=len(re.findall('багги|квадро',v,re.I));assert left==0,(url,left)
  manifest.append({'source':url,'demo':target,'page_id':re.search(r'data-tilda-page-id=[\"\'](\d+)',v).group(1),'remaining':left,'sha256':hashlib.sha256(v.encode()).hexdigest()})

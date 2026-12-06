@@ -196,6 +196,8 @@ for site in ['br','bp']:
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
 w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')
+w=w.replace('a[href*="/doma/"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^\\/doma\\/|\\/$/g, \'\'), a]));','a[href*="/doma/"], #rec1728108931 a[href*="doma--"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\\/doma\\/|^.*\\/doma--|\\.html$|\\/$/g, \'\'), a]));')
+assert 'a[href*="/doma/"], #rec1728108931 a[href*="doma--"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\\/doma\\/|^.*\\/doma--|\\.html$|\\/$/g, \'\'), a]));' in w
 (OUT/'br-site-runtime.js').write_text(w)
 (ROOT/'.codex-work/december-mirror-20261205').mkdir(parents=True,exist_ok=True)
 (ROOT/'.codex-work/december-mirror-20261205/sources.json').write_text(json.dumps(manifest,indent=2))

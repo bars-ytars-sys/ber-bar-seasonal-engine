@@ -118,6 +118,12 @@ for site in ['br','bp']:
   # Preserve production DOM and assets; change only read-only origin guards for the mirror.
   if site=='br':t=t.replace('ИНДИВИДУАЛЬНЫЙ ФОТОДЕНЬ','ФОТОСЕССИЯ ОТ 1 ЧАСА')
   if site=='bp':t=t.replace(' (в Шале без животных)','')
+  if site=='bp' and page in ('','-special') and (not page or re.search(r'\bid\s*=\s*[\"\']tulupy[\"\']',t)):
+   card=byid(t,'tulupy');fragment=t[card[0]:card[3]]
+   needle=' и самовар.</p>'
+   assert fragment.count(needle)==1,'Unexpected Barskie Zabavy description'
+   fragment=fragment.replace(needle,' и самовар. Также есть ватрушки и лыжи.</p>',1)
+   t=t[:card[0]]+fragment+t[card[3]:]
   if site=='bp' and not page:
    # The live runtime matches relative hrefs. Preserve its final house destinations
    # before the mirror makes those anchors absolute.

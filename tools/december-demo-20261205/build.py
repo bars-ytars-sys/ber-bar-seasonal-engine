@@ -197,6 +197,7 @@ for site in ([site_filter] if site_filter else ['br','bp']):
   if site=='bp' and not page:t=enhance_bp_arrows(t)
   t=apply_text(t)
   if site=='br':t=enhance_navigation(t)
+  if site=='br':t=__import__('br_map_winter').winter_map(t)
   if site=='bp':t=enhance_bp_menu(t)
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()

@@ -67,6 +67,7 @@ for row in rows:
   t=enhance_house_mobile(t,url)
   t=apply_text(t)
   if u.hostname=='ecobr.ru':t=enhance_navigation(t)
+  if u.hostname=='ecobr.ru':t=__import__('br_map_winter').winter_map(t)
   # The production w.js checks the live hostname and keeps the old menu on GitHub Pages.
   if u.hostname=='ecobr.ru':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',lambda m:m.group(1)+asset+'br-site-runtime.js?v='+hashlib.sha256((OUT/'br-site-runtime.js').read_bytes()).hexdigest()[:10],t)
   if u.hostname=='barskie-polya.ru':t=enhance_bp_menu(t)

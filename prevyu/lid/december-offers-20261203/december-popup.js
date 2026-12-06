@@ -78,6 +78,8 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); });
+  // BP stays manual-only: never block an arriving guest with a modal.
+  if (dialog.dataset.brand === 'bp') return;
   // One shared trigger; do not interrupt anchors, another dialog, or an active form.
   const autoOpen = () => setTimeout(() => {
     if (seen || location.hash || document.visibilityState !== 'visible') return;

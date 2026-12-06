@@ -7,25 +7,16 @@
   const key = 'bp-december-corner-2026-closed';
   let index = 0, closed = false;
   const dock = document.querySelector('#rec2238427471 .t975');
-  const chat = document.querySelector('#rec1798395461 .t898__btn');
   const chatToggle = document.getElementById('t898__btn_input_1798395461');
   function restoreChat() {
-    chat?.classList.remove('bp-corner-chat-raised');
-    chat?.style.removeProperty('--bp-corner-chat-bottom');
+    document.documentElement.classList.remove('bp-corner-open');
   }
   function place() {
+    document.documentElement.classList.toggle('bp-corner-open',!notice.hidden);
     if (dock) {
       const r = dock.getBoundingClientRect();
       const height = getComputedStyle(dock).position === 'fixed' ? Math.max(0,innerHeight-r.top) : 0;
       notice.style.setProperty('--bp-corner-dock',height+'px');
-    }
-    if (notice.hidden || !chat) { restoreChat(); return; }
-    if (matchMedia('(max-width:639px)').matches) {
-      chat.style.setProperty('--bp-corner-chat-bottom',(innerHeight-notice.getBoundingClientRect().top+12)+'px');
-      chat.classList.add('bp-corner-chat-raised');
-    } else {
-      restoreChat();
-      notice.style.setProperty('--bp-corner-bottom',(innerHeight-chat.getBoundingClientRect().top+12)+'px');
     }
   }
   let frame;

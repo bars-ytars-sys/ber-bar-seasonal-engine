@@ -413,7 +413,7 @@ if (__DecemberSource.hostname === "ecobr.ru") {
 
   function link(text, href) {
     const element = document.createElement('a');
-    element.href = href;
+    element.href = href.startsWith('/') ? 'https://ecobr.ru' + href : href;
     element.textContent = text;
     return element;
   }
@@ -511,7 +511,7 @@ if (__DecemberSource.hostname === "ecobr.ru") {
         <button type="button" aria-label="Закрыть меню">×</button>
       </div>
       <div class="br-mobile-menu__body">
-        <a class="br-mobile-menu__catalog" href="/doma">
+        <a class="br-mobile-menu__catalog" href="https://ecobr.ru/doma">
           <span><strong>Каталог домов</strong><small>Фотографии и описание всех 22 домов</small></span>
           <span aria-hidden="true">→</span>
         </a>

@@ -201,6 +201,8 @@ for site in ([site_filter] if site_filter else ['br','bp']):
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
 w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')
+w=w.replace('<a class="br-mobile-menu__catalog" href="/doma">','<a class="br-mobile-menu__catalog" href="https://ecobr.ru/doma">')
+w=w.replace('    element.href = href;\n    element.textContent = text;',"    element.href = href.startsWith('/') ? 'https://ecobr.ru' + href : href;\n    element.textContent = text;")
 w=w.replace('a[href*="/doma/"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^\\/doma\\/|\\/$/g, \'\'), a]));','a[href*="/doma/"], #rec1728108931 a[href*="doma--"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\\/doma\\/|^.*\\/doma--|\\.html$|\\/$/g, \'\'), a]));')
 assert 'a[href*="/doma/"], #rec1728108931 a[href*="doma--"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\\/doma\\/|^.*\\/doma--|\\.html$|\\/$/g, \'\'), a]));' in w
 if site_filter!='bp':(OUT/'br-site-runtime.js').write_text(w)

@@ -1,6 +1,6 @@
 /* Non-modal BP notice: no backdrop, inert background or document scroll lock. */
 .bp-corner-promo {
-  position:fixed;right:24px;bottom:24px;z-index:99990;
+  position:fixed;right:24px;bottom:var(--bp-corner-bottom,24px);z-index:99990;
   width:min(460px,calc(100vw - 48px));max-height:calc(100vh - 48px);
   box-sizing:border-box;overflow:hidden;border:1px solid #526b61;border-radius:13px;
   background:#233d34;color:#f3ead9;box-shadow:0 6px 26px #14271f35;
@@ -25,6 +25,7 @@
 .bp-corner-dots [aria-current=true] span {background:#f0bf94}
 .bp-corner-promo :is(a,button):focus-visible {outline:2px solid #f0bf94;outline-offset:-3px}
 @media(max-width:639px) {
+  body #allrecords #rec1798395461 .t898 .t898__btn.bp-corner-chat-raised {bottom:var(--bp-corner-chat-bottom)!important}
   .bp-corner-promo {left:12px;right:12px;bottom:calc(var(--bp-corner-dock,76px) + 12px);width:auto;max-height:40vh;max-height:40dvh}
   .bp-corner-deck {height:200px;max-height:calc(40vh - 42px);max-height:calc(40dvh - 42px)}
   .bp-corner-slide {grid-template-columns:96px minmax(0,1fr)}

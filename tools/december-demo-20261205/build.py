@@ -10,6 +10,7 @@ OUT=ROOT/'prevyu/lid/december-offers-20261203'
 PARTS=Path(__file__).parent
 remove_retired=runpy.run_path(str(PARTS/'remove-retired-activities.py'))['transform']
 apply_text=runpy.run_path(str(PARTS/'release2-text.py'))['apply_text']
+enhance_bp_arrows=runpy.run_path(str(PARTS/'bp-story-arrows.py'))['enhance_bp_arrows']
 program_stamp=hashlib.sha256(b''.join((OUT/n).read_bytes() for n in ['br-programs-hub.css','br-programs-hub.js'])+(PARTS/'programs-hub.html').read_bytes()+(PARTS/'programs-hub.py').read_bytes()).hexdigest()[:12]
 BASE=Path(sys.argv[1])
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -89,7 +90,7 @@ for site in ['br','bp']:
     t=t.replace('</body>',gift_template+'</body>',1)
    else:
     # Keep the entire native production offer row, including warming weekdays.
-    t=t.replace('</body>',(PARTS/'bp-home-contest.html').read_text()+'</body>',1)
+    t=t.replace('</body>',(PARTS/'bp-corner-promo.html').read_text()+'</body>',1)
   elif page=='-special':
    number='9004120401' if site=='br' else '9004120402';native='4153950101' if site=='br' else '4154603401'
    record=(PARTS/(site+'-seasonal-record.html')).read_text().replace('Поделитесь кадрами своего отдыха и получите классический чан в подарок.','Классический чан за публикацию поста или Reels об отдыхе.')
@@ -174,7 +175,7 @@ for site in ['br','bp']:
    title+='<style id="br-gift-integration">'+(OUT/'br-newyear-gift-access.css').read_text()+'</style>'
    title+='<script>document.addEventListener("DOMContentLoaded",()=>{'+(OUT/'br-newyear-gift-access.js').read_text()+'});</script>'
   if not page and site=='bp':
-   for filename in ['december-popup.css','home-promo.css','december-popup.js','bp-home-placement.css']:
+   for filename in ['december-popup.css','bp-corner-promo.css','bp-corner-promo.js','bp-home-placement.css']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
@@ -188,6 +189,7 @@ for site in ['br','bp']:
   t=t.replace('v=20261205','v='+revision).replace('src=br-site-runtime.js','src=br-site-runtime.js?v='+revision).replace('src="december-special.js"','src="december-special.js?v='+revision+'"')
   t=t.replace('<title>','<title>Демо — ',1)
   t=remove_retired(t)
+  if site=='bp' and not page:t=enhance_bp_arrows(t)
   t=apply_text(t)
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()

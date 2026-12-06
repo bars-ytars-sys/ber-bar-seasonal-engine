@@ -10,3 +10,6 @@
 #rec3546311701 .br-home-actions > .dec-home-terms {margin:0}
 @media(min-width:681px) {#rec3546311701 .br-home-actions {min-height:104px}}
 @media(max-width:680px) {#allrecords #rec3546311701 .br-home-actions > .to-btn {min-height:48px}}
+
+/* iOS Safari can paint the December cards over the fixed full-screen map; hide the page under it. */
+@media(max-width:639px){body:has(#rec2856176101.карта-полная) #allrecords .t-rec:not(#rec2856176101):not(:has(#rec2856176101)),body:has(#rec2856176101.карта-полная) #br-home-layout > :not(#br-home-map):not(:has(#rec2856176101)){visibility:hidden}}

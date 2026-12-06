@@ -1,0 +1,31 @@
+/* Two homepage-only slides. Native offer rows and all other pages are untouched. */
+.dec-spotlight[data-dec-carousel] {width:min(740px,calc(100% - 24px));font-size:16px;overflow:hidden}
+.dec-spotlight[data-dec-carousel][open] {display:flex;flex-direction:column}
+.home-promo-controls {position:absolute;top:0;left:0;right:0;z-index:3;height:0}
+.home-promo .dec-spotlight-deck {flex:1;min-height:0;overflow:auto;touch-action:pan-y pinch-zoom}
+.home-promo .home-promo-slide {display:flex;flex-direction:column;grid-area:1/1;min-height:0}
+.home-promo .home-promo-slide[hidden] {display:flex!important;visibility:hidden;pointer-events:none}
+.home-promo .dec-spotlight-photo {height:300px;min-height:0;object-position:center 30%;flex:none}
+.home-promo .dec-spotlight-copy {display:flex;flex-direction:column;align-items:stretch;flex:1;padding:20px 24px}
+.home-promo .dec-spotlight-terms {font-size:15px}
+.home-promo-details {margin:14px 0;font-size:15px;line-height:1.5}
+.home-promo summary {min-height:44px;padding:10px 12px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);cursor:pointer}
+.home-promo-details ol {margin:14px 0;padding-left:22px}
+.home-promo-details li {margin:0 0 9px}
+.home-promo .dec-spotlight-note {margin:12px 0 4px;font-size:14px}
+.home-promo .dec-romantic-price dt,.home-promo .dec-romantic-rate {font-size:14px}
+.home-promo-actions {display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto}
+.home-promo [data-promo-slide="0"] .home-promo-actions {margin-top:0}
+.home-promo-nav {display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:6px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.home-promo-nav > button {font-size:28px;line-height:1}
+.home-promo-dots {display:flex;gap:2px}
+.home-promo-dots button {display:grid;place-items:center;border-color:transparent;background:transparent}
+.home-promo-dots span {width:9px;height:9px;border-radius:50%;border:1px solid var(--accent)}
+.home-promo-dots button[aria-current="true"] span {background:var(--accent)}
+.home-promo-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home-promo :is(summary,a,button):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.home-promo.dec-spotlight--br {--panel:#fff;--ink:#1a1b19;--muted:#68736e;--accent:#126550;--button:#2ed8a3;--line:#d5e0dc;--control:#f4f6fb}
+@media(max-width:680px) {
+  .home-promo .dec-spotlight-photo {height:clamp(150px,24dvh,210px);object-position:center 42%}
+  .home-promo .dec-spotlight-copy {padding:16px}
+}

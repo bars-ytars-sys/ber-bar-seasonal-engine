@@ -57,26 +57,16 @@ for site in ['br','bp']:
   name=site+page;t=(BASE/(name+'.html')).read_text();assert 'id="allrecords"' in t
   manifest[name]={'source':origin+route,'sha256':hashlib.sha256(t.encode()).hexdigest()}
   if not page:
-   new=(PARTS/(site+'-home-offers.html')).read_text()
    if site=='br':
     offers=grid(t,'rec3546311701','to-grid')
-    weekday=byid(t,'uyutnye-budni')
-    t=replace_inner(t,offers,t[weekday[0]:weekday[3]]+new)
-    offers=grid(t,'rec3546311701','to-grid')
-    contest='<button class="br-contest-trigger" type="button" data-dec-open aria-haspopup="dialog" aria-controls="br-contest-popup">Розыгрыш в соцсетях «Декабрь в кадре»</button>'
-    t=t[:offers[3]]+contest+t[offers[3]:]
+    t=replace_inner(t,offers,(PARTS/'br-home-offers.html').read_text())
     stories=byid(t,'st-row')
     t=t[:stories[2]]+(PARTS/'br-home-gift.html').read_text()+t[stories[2]:]
     t=t.replace("лента.querySelectorAll('.st__c')","лента.querySelectorAll('.st__c[data-s]')",1)
     gift_template='<template id="br-home-gift-template">'+(PARTS/'br-home-gift.html').read_text()+'</template>'
-    t=t.replace('</body>',(PARTS/'br-home-contest.html').read_text()+gift_template+'</body>',1)
+    t=t.replace('</body>',gift_template+'</body>',1)
    else:
-    g=grid(t,'bp-winter-offers','bo-grid');s=BeautifulSoup(t[g[1]:g[2]],'html.parser')
-    keep=''.join(str(c) for c in s.select('article') if c.get('id')!='bo-warming-weekdays')
-    t=replace_inner(t,g,new+keep)
-    g=grid(t,'bp-winter-offers','bo-grid')
-    contest='<button class="bp-contest-trigger" type="button" data-dec-open aria-haspopup="dialog" aria-controls="bp-contest-popup">Розыгрыш в соцсетях «Декабрь в кадре»</button>'
-    t=t[:g[3]]+contest+t[g[3]:]
+    # Keep the entire native production offer row, including warming weekdays.
     t=t.replace('</body>',(PARTS/'bp-home-contest.html').read_text()+'</body>',1)
   elif page=='-special':
    number='9004120401' if site=='br' else '9004120402';native='4153950101' if site=='br' else '4154603401'
@@ -142,12 +132,12 @@ for site in ['br','bp']:
   title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
   if not page and site=='br':
    title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261205.webp" fetchpriority="high">'
-   for filename in ['december-popup.css','december-popup.js','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js']:
+   for filename in ['december-popup.css','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js','br-newyear-gift.css','br-newyear-gift.js']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
   if not page and site=='bp':
-   for filename in ['december-popup.css','bp-contest-popup.js','bp-home-placement.css']:
+   for filename in ['december-popup.css','home-promo.css','december-popup.js','bp-home-placement.css']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'

@@ -15,31 +15,15 @@
       source.dataset.brPortrait = '';picture.prepend(source);
     }
     const parent = activities.parentNode, next = activities.nextSibling;
-    const link = holiday.querySelector('.br-winter-primary');
-    const originalLink = link?.innerHTML, originalId = holiday.getAttribute('id');
-    let applied = false, wrap;
+    let applied = false;
     function sync() {
       if (phone.matches === applied) return;
       applied = phone.matches;
       document.body.classList.toggle('br-as-review', applied);
       if (applied) {
         holiday.before(activities);
-        holiday.id = 'br-home-newyear';
-        holiday.classList.add('br-as-gift');
-        const photo = holiday.querySelector(':scope > img');
-        if (photo) {
-          wrap = document.createElement('div');wrap.className = 'br-as-gift__photo';
-          photo.before(wrap);wrap.append(photo);
-          const ribbon = document.createElement('span');ribbon.className = 'br-as-gift__ribbon';
-          ribbon.setAttribute('aria-hidden','true');ribbon.innerHTML = '<i></i>';wrap.append(ribbon);
-        }
-        if (link) link.innerHTML = 'Открыть подарок <span aria-hidden="true">→</span>';
       } else {
         parent.insertBefore(activities, next?.parentNode === parent ? next : null);
-        holiday.classList.remove('br-as-gift');
-        if (originalId === null) holiday.removeAttribute('id');else holiday.id = originalId;
-        if (wrap) {wrap.before(wrap.querySelector('img'));wrap.remove();wrap = null;}
-        if (link) link.innerHTML = originalLink;
       }
     }
     phone.addEventListener('change', sync);sync();return true;

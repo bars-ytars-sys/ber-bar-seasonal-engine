@@ -17,20 +17,4 @@ body.br-as-review #br-house-cards .brh-house :is(.brh-house__button,.brh-house-d
 }
 body.br-as-review #br-house-cards .brh-house__visual figure {aspect-ratio:3/2;background:#e8efea}
 body.br-as-review #br-house-cards .brh-house__visual img {object-fit:contain;transform:none}
-#br-home-layout .br-as-gift__photo {position:relative;min-width:0;overflow:hidden;padding:0;height:100%}
-#br-home-layout .br-as-gift__photo img {display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 32%}
-.br-as-gift__ribbon {position:absolute;inset:0;pointer-events:none}
-.br-as-gift__ribbon::before,.br-as-gift__ribbon::after {
-  content:"";position:absolute;background:linear-gradient(90deg,#155a46,#268466 50%,#155a46);
-  box-shadow:0 1px 5px #102e2450;
-}
-.br-as-gift__ribbon::before {top:0;bottom:0;left:75%;width:14px}
-.br-as-gift__ribbon::after {top:29%;left:0;right:0;height:14px}
-.br-as-gift__ribbon i {position:absolute;z-index:1;left:calc(75% + 7px);top:calc(29% + 7px);width:10px;height:10px;border-radius:50%;background:#c9e8d5}
-.br-as-gift__ribbon i::before,.br-as-gift__ribbon i::after {content:"";position:absolute;bottom:3px;width:25px;height:16px;border:4px solid #c9e8d5;background:#17634bd9}
-.br-as-gift__ribbon i::before {right:3px;border-radius:16px 16px 2px 16px;transform:rotate(22deg)}
-.br-as-gift__ribbon i::after {left:3px;border-radius:16px 16px 16px 2px;transform:rotate(-22deg)}
-
-  #br-home-layout .br-as-gift__photo {height:auto;aspect-ratio:16/8}
-
 }

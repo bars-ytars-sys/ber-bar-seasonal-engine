@@ -1,0 +1,24 @@
+/* Only the New Year house/category panel; native page layout stays in charge. */
+#дома [data-br-newyear-houses] { min-width: 0; }
+#дома .br-newyear-houses__panel[hidden] { display: none !important; }
+#дома .br-newyear-houses__grid { min-width: 0; }
+#дома .br-newyear-house { min-width: 0; }
+#дома .br-newyear-house__photo { display: block; }
+#дома .br-newyear-house .выбор__имя { font-family: var(--br-text-font,TildaSans,Arial,sans-serif); font-weight: 700; }
+#дома .br-newyear-house__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; font: 600 15px/1.3 DespairDisplay,TildaSans,Arial,sans-serif; }
+#дома .br-newyear-house__actions a { display: inline-flex; min-height: 44px; align-items: center; color: #174d40; text-decoration: underline; text-underline-offset: 3px; }
+#дома .br-newyear-house__actions a:last-child { padding: 8px 12px; border-radius: 8px; background: #174d40; color: #fff; text-decoration: none; }
+#дома .br-newyear-houses__panel--multiple .br-newyear-houses__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+#дома .br-newyear-houses__panel--multiple .br-newyear-house { display: flex; flex-direction: column; }
+#дома .br-newyear-houses__panel--multiple .выбор__заг { gap: 8px; }
+#дома .br-newyear-houses__panel--multiple .выбор__имя { font-size: 24px; line-height: 1.1; }
+#дома .br-newyear-houses__panel--multiple .выбор__гости { font-size: 13px; }
+#дома .br-newyear-houses__panel--multiple .br-newyear-house > .выбор__текст { margin: 10px 0 12px; min-height: 0; font-size: 14px; }
+#дома .br-newyear-houses__panel--multiple .выбор__фото { margin-top: auto; }
+#дома .br-newyear-houses__panel--multiple .выбор__фото img { object-position: center 15%; }
+#дома .br-newyear-houses__intro { margin-top: 0; min-height: 0; }
+#дома :is(.br-newyear-house a,[data-br-newyear-tab]):focus-visible { outline: 2px solid #168769; outline-offset: 3px; }
+@media(max-width:639px) {
+  #дома .br-newyear-houses__panel--multiple .br-newyear-houses__grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  #дома .br-newyear-houses__panel--multiple .выбор__имя { font-size: 28px; }
+}

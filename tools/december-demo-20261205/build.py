@@ -9,6 +9,8 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'prevyu/lid/december-offers-20261203'
 PARTS=Path(__file__).parent
 remove_retired=runpy.run_path(str(PARTS/'remove-retired-activities.py'))['transform']
+apply_text=runpy.run_path(str(PARTS/'release2-text.py'))['apply_text']
+program_stamp=hashlib.sha256(b''.join((OUT/n).read_bytes() for n in ['br-programs-hub.css','br-programs-hub.js'])+(PARTS/'programs-hub.html').read_bytes()+(PARTS/'programs-hub.py').read_bytes()).hexdigest()[:12]
 BASE=Path(sys.argv[1])
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
 class Span(HTMLParser):
@@ -159,6 +161,7 @@ for site in ['br','bp']:
    routes={r['source'].rstrip('/') or r['source']:r['demo'] for r in json.loads(source_manifest.read_text())}
    for home in ['https://ecobr.ru','https://barskie-polya.ru']:
     if home in routes:routes[home+'/']=routes.pop(home)
+   routes['https://ecobr.ru/vip-programmy']='site/br/vip-programmy.html?v='+program_stamp
    title+='<script>window.DecemberDemoRoutes='+json.dumps(routes)+';</script><script defer src="source-mirror-routes.js?v='+hashlib.sha256((OUT/'source-mirror-routes.js').read_bytes()).hexdigest()[:10]+'"></script>'
   if not page and site=='br':
    title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261206.webp" fetchpriority="high">'
@@ -185,6 +188,7 @@ for site in ['br','bp']:
   t=t.replace('v=20261205','v='+revision).replace('src=br-site-runtime.js','src=br-site-runtime.js?v='+revision).replace('src="december-special.js"','src="december-special.js?v='+revision+'"')
   t=t.replace('<title>','<title>Демо — ',1)
   t=remove_retired(t)
+  t=apply_text(t)
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
 w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')

@@ -1,0 +1,59 @@
+/* Restored from ea4f4fc family component; isolated from every other page/block. */
+[data-br-children-page="birthday"] {
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 32px));
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 0 28px;
+  color: #1a1b19;
+  font: 400 16px/1.4 TildaSans, Arial, sans-serif;
+}
+[data-br-children-page="birthday"] * { box-sizing: border-box; }
+[data-br-children-page="birthday"] .br-family-birthday {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e0e6e2;
+  border-radius: 16px;
+  scroll-margin-top: 100px;
+}
+[data-br-children-page="birthday"] .br-family-birthday__media { position: relative; min-width: 0; align-self: start; }
+[data-br-children-page="birthday"] .br-family-birthday__photos {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+[data-br-children-page="birthday"] .br-family-birthday__photos::-webkit-scrollbar { display: none; }
+[data-br-children-page="birthday"] figure { flex: 0 0 100%; min-width: 0; aspect-ratio: 4 / 3; margin: 0; scroll-snap-align: start; }
+[data-br-children-page="birthday"] img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+[data-br-children-page="birthday"] .br-family-birthday__navigation { position: absolute; inset: auto 12px 12px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+[data-br-children-page="birthday"] .br-family-birthday__navigation > span { padding: 7px 12px; border-radius: 20px; background: #fffffff0; color: #1a1b19; font: 600 13px/1 TildaSans, Arial, sans-serif; }
+[data-br-children-page="birthday"] .br-family-birthday__navigation > div { display: flex; gap: 8px; }
+[data-br-children-page="birthday"] .br-family-birthday__navigation button { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffffc0; border-radius: 50%; background: #fffffff0; color: #1a1b19; cursor: pointer; }
+[data-br-children-page="birthday"] .br-family-birthday__navigation button:disabled { opacity: .55; cursor: default; }
+[data-br-children-page="birthday"] .br-family-birthday__navigation svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+[data-br-children-page="birthday"] .br-family-birthday__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 13px; padding: clamp(20px, 3vw, 36px); min-width: 0; }
+[data-br-children-page="birthday"] h2 { margin: 0; font: 600 clamp(25px,2.5vw,32px)/1.2 DespairDisplay,TildaSans,Arial,sans-serif; text-transform: uppercase; text-wrap: balance; letter-spacing: normal; }
+[data-br-children-page="birthday"] p { margin: 0; font: 400 16px/1.45 TildaSans,Arial,sans-serif; color: #4a514e; }
+[data-br-children-page="birthday"] details { width: 100%; border: 0; padding: 0; }
+[data-br-children-page="birthday"] .br-nov-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 20px; border-radius: 9px; background: #174d40; color: #fff !important; font: 600 15px/1.4 DespairDisplay,TildaSans,Arial,sans-serif; text-decoration: none; list-style: none; cursor: pointer; }
+[data-br-children-page="birthday"] summary::-webkit-details-marker { display: none; }
+[data-br-children-page="birthday"] details[open] > p { margin-top: 16px; }
+[data-br-children-page="birthday"] :is(a,button,.br-family-birthday__photos,summary):focus-visible { outline: 2px solid #168769; outline-offset: 3px; }
+#rec1750149901 .br-children-activity-notes { box-sizing: border-box; width: min(1200px, 100%); margin: 0 auto; padding: 18px 30px 28px; color: #4a514e; font: 400 16px/1.45 TildaSans,Arial,sans-serif; }
+#rec1750149901 .br-children-activity-notes p { margin: 0; }
+#rec1750149901 .br-children-activity-notes p + p { margin-top: 8px; }
+@media (max-width: 960px) {
+  [data-br-children-page="birthday"] .br-family-birthday { grid-template-columns: minmax(0,1fr); border-radius: 14px; }
+  [data-br-children-page="birthday"] .br-family-birthday__copy { padding: 20px 16px; gap: 12px; }
+  [data-br-children-page="birthday"] h2 { font-size: 25px; }
+  [data-br-children-page="birthday"] p { font-size: 15px; }
+  [data-br-children-page="birthday"] .br-family-contact { width: 100%; font-size: 14px; text-align: center; }
+}
+@media (max-width: 700px) {
+  [data-br-children-page="birthday"] .br-family-birthday__copy { grid-row: 1; }
+  [data-br-children-page="birthday"] summary { display: flex; }
+}

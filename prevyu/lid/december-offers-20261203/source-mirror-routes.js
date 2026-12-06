@@ -4,7 +4,8 @@
   const raw=a.getAttribute('href');if(!raw||/^(?:#|tel:|mailto:|javascript:|data:)/.test(raw))return;
   let url;try{url=new URL(raw,location.href)}catch{return}
   const key=url.origin+(url.pathname.replace(/\/$/,'')||'/'),path=routes[key];if(!path)return;
-  const next=new URL(path,base);next.search=url.search;next.hash=url.hash;
+  const next=new URL(path,base),stamp=next.searchParams.get('v');next.search=url.search;
+  if(stamp)next.searchParams.set('v',stamp);next.hash=url.hash;
   if(a.href!==next.href)a.href=next.href;
  }
  function scan(root){if(root.matches?.('a[href]'))link(root);root.querySelectorAll?.('a[href]').forEach(link)}

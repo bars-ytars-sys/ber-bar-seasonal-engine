@@ -1,0 +1,205 @@
+{
+  "source_commit": "ab8c3e50532b5f14cc61fa86483608d411b5f7a6",
+  "source_path": "prevyu/lid/december-offers-20261203/br-catalog.html",
+  "source_field": "window.BRStayData.houses",
+  "houses": [
+    {
+      "id": "baus-1",
+      "name": "Баус-1",
+      "roomId": 509613,
+      "url": "https://ecobr.ru/doma/baus-1",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-baus-1-warm.webp",
+      "capacity": 2,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "aframe-white",
+      "name": "А-фрейм белый",
+      "roomId": 385866,
+      "url": "https://ecobr.ru/doma/aframe-white",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-cover-aframe-white.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "sfera",
+      "name": "Сфера",
+      "roomId": 385875,
+      "url": "https://ecobr.ru/doma/sfera",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-sfera-exterior-clean.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "bariloche",
+      "name": "Барилоче",
+      "roomId": 653512,
+      "url": "https://ecobr.ru/doma/bariloche",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-bariloche.webp",
+      "capacity": 7,
+      "detail": "3 отдельные спальни"
+    },
+    {
+      "id": "panorama",
+      "name": "Панорама",
+      "roomId": 629588,
+      "url": "https://ecobr.ru/doma/panorama",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/hero-panorama-garland.webp",
+      "capacity": 8,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "holidayhouse",
+      "name": "Холидей хаус",
+      "roomId": 438674,
+      "url": "https://ecobr.ru/doma/holidayhouse",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-holidayhouse-warm.webp",
+      "capacity": 4,
+      "detail": "Отдельная спальня и гостиная"
+    },
+    {
+      "id": "scandi",
+      "name": "Сканди",
+      "roomId": 615528,
+      "url": "https://ecobr.ru/doma/scandi",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-scandi.webp",
+      "capacity": 8,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "aframe-luxe-black",
+      "name": "А-фрейм люкс черный",
+      "roomId": 385863,
+      "url": "https://ecobr.ru/doma/aframe-luxe-black",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-cover-aframe-luxe-black.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "aframe-luxe-white",
+      "name": "А-фрейм люкс белый",
+      "roomId": 385864,
+      "url": "https://ecobr.ru/doma/aframe-luxe-white",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-aframe-luxe-white-front.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "house-1",
+      "name": "Хаус-1",
+      "roomId": 385867,
+      "url": "https://ecobr.ru/doma/house-1",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-1.webp",
+      "capacity": 5,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "chalet",
+      "name": "Шале",
+      "roomId": 617543,
+      "url": "https://ecobr.ru/doma/chalet",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-chalet.webp",
+      "capacity": 6,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "aframe-black",
+      "name": "А-фрейм черный",
+      "roomId": 385865,
+      "url": "https://ecobr.ru/doma/aframe-black",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-aframe-black.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "aframe-neo",
+      "name": "А-фрейм НЕО",
+      "roomId": 390169,
+      "url": "https://ecobr.ru/doma/aframe-neo",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-aframe-neo.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "house-2",
+      "name": "Хаус-2",
+      "roomId": 385868,
+      "url": "https://ecobr.ru/doma/house-2",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-2.webp",
+      "capacity": 5,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "house-3",
+      "name": "Хаус-3",
+      "roomId": 385869,
+      "url": "https://ecobr.ru/doma/house-3",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-3-front.webp",
+      "capacity": 5,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "house-4",
+      "name": "Хаус-4",
+      "roomId": 385870,
+      "url": "https://ecobr.ru/doma/house-4",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-house-4.webp",
+      "capacity": 4,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "barn-1",
+      "name": "Барнхаус-1",
+      "roomId": 385871,
+      "url": "https://ecobr.ru/doma/barn-1",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-1.webp",
+      "capacity": 6,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "barn-4",
+      "name": "Барнхаус-4",
+      "roomId": 385872,
+      "url": "https://ecobr.ru/doma/barn-4",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-4-warm.webp",
+      "capacity": 6,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "barn-2",
+      "name": "Барнхаус-2",
+      "roomId": 385873,
+      "url": "https://ecobr.ru/doma/barn-2",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-2.webp",
+      "capacity": 6,
+      "detail": "2 отдельные комнаты"
+    },
+    {
+      "id": "barn-3",
+      "name": "Барнхаус-3",
+      "roomId": 385874,
+      "url": "https://ecobr.ru/doma/barn-3",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-barn-3-front.webp",
+      "capacity": 6,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "baus-2",
+      "name": "Баус-2",
+      "roomId": 509614,
+      "url": "https://ecobr.ru/doma/baus-2",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-baus-2-warm.webp",
+      "capacity": 2,
+      "detail": "Отдельный дом"
+    },
+    {
+      "id": "baus-3",
+      "name": "Баус-3",
+      "roomId": 580069,
+      "url": "https://ecobr.ru/doma/baus-3",
+      "image": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/card-previews/house-winter-baus-3.webp",
+      "capacity": 2,
+      "detail": "Отдельный дом"
+    }
+  ]
+}

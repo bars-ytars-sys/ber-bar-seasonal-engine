@@ -1,0 +1,82 @@
+@media (max-width:639px) {
+  #allrecords .br-house-mobile-flow .t396__artboard {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:20px !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:80px 30px 80px !important;
+    box-sizing:border-box !important;
+  }
+  #allrecords .br-house-mobile-flow .t396__carrier,
+  #allrecords .br-house-mobile-flow .t396__filter {height:100% !important;}
+  #allrecords .br-house-mobile-flow .t396__artboard > .tn-group,
+  #allrecords .br-house-mobile-flow .tn-group .tn-group,
+  #allrecords .br-house-mobile-flow .tn-group [data-elem-type="text"],
+  #allrecords .br-house-mobile-flow [data-elem-id="1766521741477000001"] {
+    position:relative !important;
+    top:auto !important;
+    left:auto !important;
+    width:100% !important;
+    height:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    margin:0 !important;
+    zoom:1 !important;
+    transform:none !important;
+  }
+  #allrecords .br-house-mobile-flow .tn-group .tn-molecule {
+    width:100% !important;
+    height:auto !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+  #allrecords .br-house-mobile-flow [data-group-id="1766521643226000009"] > .tn-molecule {gap:20px !important;}
+  #allrecords .br-house-mobile-flow [data-group-id="1766603799423000001"] > .tn-molecule {gap:10px !important;}
+  #allrecords .br-house-mobile-flow [data-group-id="1766521613261000007"] > .tn-molecule {
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:8px 10px !important;
+  }
+  #allrecords .br-house-mobile-flow [data-group-id="1766521613261000007"] .tn-elem {
+    position:relative !important;
+    top:auto !important;
+    left:auto !important;
+    width:auto !important;
+    max-width:100% !important;
+    height:auto !important;
+    min-width:0 !important;
+    flex:0 1 auto !important;
+    zoom:1 !important;
+    transform:none !important;
+  }
+  #allrecords .br-house-mobile-flow [data-group-id="1766521613261000007"] .tn-atom {
+    height:auto !important;
+    min-height:30px !important;
+    overflow:visible !important;
+  }
+  #allrecords .br-house-mobile-flow [data-elem-id="1766521741477000001"] {height:40px !important;}
+  #allrecords .br-house-mobile-flow [data-elem-id="1766521741477000001"] > .tn-atom {
+    width:100% !important;
+    height:100% !important;
+    box-sizing:border-box !important;
+  }
+  #allrecords .br-house-mobile-flow [data-elem-id="1766519870823000002"] {
+    display:block !important;
+    top:50px !important;
+    left:15px !important;
+    right:15px !important;
+    bottom:50px !important;
+    width:auto !important;
+    height:auto !important;
+    zoom:1 !important;
+  }
+  #allrecords .br-house-mobile-flow [data-elem-id="1766519870823000002"] > .tn-atom {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+  }
+}

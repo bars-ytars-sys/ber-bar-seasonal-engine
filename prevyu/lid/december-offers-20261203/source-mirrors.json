@@ -4,580 +4,580 @@
     "demo": "bp.html",
     "page_id": "41434555",
     "remaining": 0,
-    "sha256": "4716c402cdb82615bce7c64785eefd68cc1eafab3d5db7305684d6dcaa9a2a59"
+    "sha256": "764a4ce987772a2a22119613e752ca85d2e60262e62f493f156d1b689e0c2c60"
   },
   {
     "source": "https://barskie-polya.ru/banchan",
     "demo": "site/bp/banchan.html",
     "page_id": "131873426",
     "remaining": 0,
-    "sha256": "f35c8066ef75add9830809f96ec81a27b48708626aabb199c2bd5e28a45b534e"
+    "sha256": "c32d99073671cbecc64a5b348ba46836e76832ee43d06ec7ec6cb064b44feca8"
   },
   {
     "source": "https://barskie-polya.ru/barholiday",
     "demo": "site/bp/barholiday.html",
     "page_id": "58368527",
     "remaining": 0,
-    "sha256": "2969b7d5a405c3dd3100bfbca42bc82b025f3cd78d4c2dc8fa6dd6749fad192a"
+    "sha256": "0d6d360db5473294f3847b4ed69fd7447f2934859536d4e73d76eaa763dc8728"
   },
   {
     "source": "https://barskie-polya.ru/barnhauses",
     "demo": "site/bp/barnhauses.html",
     "page_id": "72706967",
     "remaining": 0,
-    "sha256": "e48f7e850bc5752c053e3e89c16a0eb7c2e6a4c057ab874b952603907cf2a32f"
+    "sha256": "93e3fc6d30d6f5bd2e913624766603388423476754b41ab5bbd544893327715f"
   },
   {
     "source": "https://barskie-polya.ru/barnhauses/barnhause1",
     "demo": "site/bp/barnhauses--barnhause1.html",
     "page_id": "141417266",
     "remaining": 0,
-    "sha256": "aeb212b8ab4f37de0d71a5832615c320a656f62ce22f40441b0db876604b80a9"
+    "sha256": "fd2de0e82be98cac6493e136e7446ab882d5a35429b1cd7dd7c78401b4cf01de"
   },
   {
     "source": "https://barskie-polya.ru/barnhauses/barnhause2",
     "demo": "site/bp/barnhauses--barnhause2.html",
     "page_id": "141417746",
     "remaining": 0,
-    "sha256": "c7bc13cbad0aadcb6bbfc41141f3be1db3320b186370a5d3f5fe6b05bf0d6a0d"
+    "sha256": "6c32a7e344576ba1d822bbef28bcf099f8bc004cf34790ce014e5fc18bb51398"
   },
   {
     "source": "https://barskie-polya.ru/barski",
     "demo": "site/bp/barski.html",
     "page_id": "72707949",
     "remaining": 0,
-    "sha256": "ab086ad44fa3f8f45f4fed89926670eb5b8d06deb966a6a8269a22fc9e3801a7"
+    "sha256": "c7ddb1057d11385d64c7e012dd13f0b6ae7e573dbb9eee122f93390cebc996c7"
   },
   {
     "source": "https://barskie-polya.ru/booking",
     "demo": "site/bp/booking.html",
     "page_id": "41939067",
     "remaining": 0,
-    "sha256": "b3f5ea8a616dc747acf1da390dbdd4ecfb460e0f120cd1e799cbbcdfa77b3008"
+    "sha256": "9988466bc12f0a95ab9474c917504069ab8b99d341b6f183159ac40e7d9c2f88"
   },
   {
     "source": "https://barskie-polya.ru/chalet",
     "demo": "site/bp/chalet.html",
     "page_id": "138607066",
     "remaining": 0,
-    "sha256": "206e008dd29e5a7c5f8866f3ccca60b0f323985f8a63110c68a98d1a17ebcb6d"
+    "sha256": "091786cd82436388cabd0274337f4f11eb6ca807fd58c1bea05a8771c68d64d5"
   },
   {
     "source": "https://barskie-polya.ru/dosug",
     "demo": "site/bp/dosug.html",
     "page_id": "72758847",
     "remaining": 0,
-    "sha256": "3869baba8c64b31fdfdb76800cb27784d791c093137970c8a1779f3d809e8040"
+    "sha256": "4ccabc376e2fd8fe382194dc96b416c751c19a437a44dfc6b569f519d4d0a015"
   },
   {
     "source": "https://barskie-polya.ru/dosug/ferma",
     "demo": "site/bp/dosug--ferma.html",
     "page_id": "139552146",
     "remaining": 0,
-    "sha256": "c4f8802b792757810c01300a97272ec74905ee0cca8e4553ee121b356f84bc66"
+    "sha256": "81594759f4c3e60b7a2321ac215d012faafae449f9d117c6a7900f154860be68"
   },
   {
     "source": "https://barskie-polya.ru/events",
     "demo": "site/bp/events.html",
     "page_id": "73003537",
     "remaining": 0,
-    "sha256": "a9a212475d89dc84af3b2f2c4bf6d614a960fcb1505aaf9a8c75c7b0a5375e99"
+    "sha256": "c0f782d83c2baa4bdb74bcb73e006523d2b659c7194e489c66337a7614c790fd"
   },
   {
     "source": "https://barskie-polya.ru/gardens",
     "demo": "site/bp/gardens.html",
     "page_id": "72704531",
     "remaining": 0,
-    "sha256": "9f975aa30379d3c918ceda9c8058946811b137941a61e736d258f8fc3f955747"
+    "sha256": "0c67a3a112319457489f68a4fcfb25a8f55f2570f72e797c3c01cd190645e266"
   },
   {
     "source": "https://barskie-polya.ru/gardens/garden1",
     "demo": "site/bp/gardens--garden1.html",
     "page_id": "141414996",
     "remaining": 0,
-    "sha256": "89b367f94f0cf87c270f5c9d3996d4972cb4f82987667354f05441ab7b99637c"
+    "sha256": "4ab2a4f7bc565afaf221fbfdd24fb321dbb9b2e010536266950ac2d4745f0f96"
   },
   {
     "source": "https://barskie-polya.ru/gardens/garden2",
     "demo": "site/bp/gardens--garden2.html",
     "page_id": "141415916",
     "remaining": 0,
-    "sha256": "c9c89412e0992992a7fb2e95f3d08cdad63c812012bbd70978d134319d9011a7"
+    "sha256": "12b1db7b1484c19475e8c267173aaeb71a8fa5255d9f1abdaa323925c4f194c4"
   },
   {
     "source": "https://barskie-polya.ru/gardens/garden3",
     "demo": "site/bp/gardens--garden3.html",
     "page_id": "141416306",
     "remaining": 0,
-    "sha256": "c2cdb98310d28ec257bddd70d03e1483a63f7343a06683072ab643e84acbdaf5"
+    "sha256": "d7cb65f49c594ab1c3590b3851cea6f043923cf68c89fa2127576e3dabf3f479"
   },
   {
     "source": "https://barskie-polya.ru/gardens/garden4",
     "demo": "site/bp/gardens--garden4.html",
     "page_id": "141416616",
     "remaining": 0,
-    "sha256": "5dec7ad3829d1fc9f0a4d82f1007adbe3755a9ad7c3d2e31a2471503c21cdae8"
+    "sha256": "80cf75de5f1789a2c14658914b9afe2d00fef9d086b1ef283f6a8f6af3d1c0dc"
   },
   {
     "source": "https://barskie-polya.ru/gardens/garden5",
     "demo": "site/bp/gardens--garden5.html",
     "page_id": "141416906",
     "remaining": 0,
-    "sha256": "0926099deba87dc9269b928c8aa4153fa6a586db1224692b6489fb24806798fc"
+    "sha256": "67b7493e585270397eda9e5470f868a77d368546c86a70a4790de8104409bffa"
   },
   {
     "source": "https://barskie-polya.ru/houses",
     "demo": "bp-catalog.html",
     "page_id": "57851909",
     "remaining": 0,
-    "sha256": "9b23180d19e7c0e0dcdd511fedd32e3713c3fb0a869359d9c9a15b9c5d042ff9"
+    "sha256": "8bc787fb5fb10e2f3fc48cacd5a8b21c9e8c1b03e3b0a33dd825573085831a62"
   },
   {
     "source": "https://barskie-polya.ru/maps",
     "demo": "site/bp/maps.html",
     "page_id": "101075316",
     "remaining": 0,
-    "sha256": "e0e02c84689145d339989312cbda32abd930100c3ed62ff11ab3f743070b13b8"
+    "sha256": "76a62f8d8fb3a2be19fd8ace00299f6cf2c363559813fd6d0087fb341713eebd"
   },
   {
     "source": "https://barskie-polya.ru/mayskiye2026",
     "demo": "site/bp/mayskiye2026.html",
     "page_id": "134833486",
     "remaining": 0,
-    "sha256": "55c41afe4111cbe1808bb33082ce4711ed16ed94e4e3d72b8a2835416894293f"
+    "sha256": "ec99bdfaa80e1d67decb0a9ec6b05976afdab8f41710eb6d677ffd2c8bd90524"
   },
   {
     "source": "https://barskie-polya.ru/new-year",
     "demo": "site/bp/new-year.html",
     "page_id": "99799076",
     "remaining": 0,
-    "sha256": "8cadbe86c15eed5b829d550b8e61055fe6b67cd12611d9a9b0e8fb338f6dd369"
+    "sha256": "31a5c454a89ecb934743b08bca99017f83ddce6b1164c4df7361714a3a2c0fef"
   },
   {
     "source": "https://barskie-polya.ru/perezagruzka",
     "demo": "site/bp/perezagruzka.html",
     "page_id": "55868169",
     "remaining": 0,
-    "sha256": "5e16d693a4476ad7b55bfdf486f12c3486e9e50bc9c5285b8d23d1ecec46cdc5"
+    "sha256": "e54ef58e6c5ade663ea6e85d0c799b15fb2a460fef626a0c4f9c2b7666874889"
   },
   {
     "source": "https://barskie-polya.ru/privacy",
     "demo": "site/bp/privacy.html",
     "page_id": "73516195",
     "remaining": 0,
-    "sha256": "7c1cd9f485ab14a10e38352c06ae1c1dcb70cf2c2ae4824b0c592b959fe91a9e"
+    "sha256": "3a5cc8294f5f256c25224d05a058b9a1d133e6fb197a718c53382e33a1dc3cfb"
   },
   {
     "source": "https://barskie-polya.ru/programmy/birthday",
     "demo": "site/bp/programmy--birthday.html",
     "page_id": "139555346",
     "remaining": 0,
-    "sha256": "f3cac9ddf700550ffb528a59f8bdad304c61549b6034a8607f8f5571ddc52022"
+    "sha256": "ea9f17f4632b8c8017fa46d8d7d1f900774a954fce038cca77ce894b9ca1c407"
   },
   {
     "source": "https://barskie-polya.ru/programmy/deti",
     "demo": "site/bp/programmy--deti.html",
     "page_id": "168800609",
     "remaining": 0,
-    "sha256": "cbc4db77dee73f6098c018e129e544089ec4652e7872f5ccc2d6125939874398"
+    "sha256": "84330f12931456f69b83678e148c5b0b9dd92a5060e17df41595d7d7538d112e"
   },
   {
     "source": "https://barskie-polya.ru/programmy/girlsparty",
     "demo": "site/bp/programmy--girlsparty.html",
     "page_id": "153801866",
     "remaining": 0,
-    "sha256": "057283f576d44d96ba95c6d0b03605e2c9856100c8d476b3973bdbfaf46277e5"
+    "sha256": "40462ba5e77a89e818ebd8e28be57b99eb1d651544fa6a22e3853713d2a5e756"
   },
   {
     "source": "https://barskie-polya.ru/programmy/photoden",
     "demo": "site/bp/programmy--photoden.html",
     "page_id": "139557116",
     "remaining": 0,
-    "sha256": "39802f476be0fa3e0f1c0c003dad11e5a0d35e46181923d00a53d58a9e56e777"
+    "sha256": "8220b365cf35303b5f05ecc4c9014fea81f6478c3df69470f5f26beb64a8cede"
   },
   {
     "source": "https://barskie-polya.ru/programmy/prozhivanie-s-pitomtsem",
     "demo": "site/bp/programmy--prozhivanie-s-pitomtsem.html",
     "page_id": "139548986",
     "remaining": 0,
-    "sha256": "b185541fb728e70e441ab28a56bccf1191a1f9703f9d7d167858176ef556cf89"
+    "sha256": "f7eb0643f192aa000bf7965201a1572b05f6348af03c9af93bc83957cad18a56"
   },
   {
     "source": "https://barskie-polya.ru/programmy/romantic",
     "demo": "site/bp/programmy--romantic.html",
     "page_id": "139556476",
     "remaining": 0,
-    "sha256": "2517fa204e9ccd2fa4b8affcef8f3f2a363f0d2dde7445e758c0b548839477f2"
+    "sha256": "9dce09b502e053a1a4cb892e34eeb6bcf968d395cccfbb202430e89a9c354019"
   },
   {
     "source": "https://barskie-polya.ru/rivers",
     "demo": "site/bp/rivers.html",
     "page_id": "72533517",
     "remaining": 0,
-    "sha256": "398ad2719b4b2dfe903e5978ed484fe61a95a6c872682ecb514aac022f669320"
+    "sha256": "c8ebd23df0f3af6e55a2ee7d12b1d199e2c80ae751e157500bd61c2416e24802"
   },
   {
     "source": "https://barskie-polya.ru/rivers/river1",
     "demo": "site/bp/rivers--river1.html",
     "page_id": "141409926",
     "remaining": 0,
-    "sha256": "3eb45cf2cf49c48476b894d440564f878de80008c8f0961b86db9ae542552f50"
+    "sha256": "dc2cfc6ef15570453ea4588453a691117a11ea38b973b3e933d3cd733afb6c9f"
   },
   {
     "source": "https://barskie-polya.ru/rivers/river2",
     "demo": "site/bp/rivers--river2.html",
     "page_id": "141412516",
     "remaining": 0,
-    "sha256": "8cc893d009878de44425ed14d0d2be8d730c21293647eac3fc03abc84069c7ae"
+    "sha256": "88063ef5ed4b46e1987c52c1855643a10c4f9625dc2700b54281e5b20bde64a1"
   },
   {
     "source": "https://barskie-polya.ru/rivers/river3",
     "demo": "site/bp/rivers--river3.html",
     "page_id": "141412966",
     "remaining": 0,
-    "sha256": "34fea17fa40e69e900edfbfeb9649946a73c61cbfd8434215a8195619e22048e"
+    "sha256": "e7bafb13ed37efba29cda57e6777c7f1bbaab3c95a78e16b822b4d4881a788e1"
   },
   {
     "source": "https://barskie-polya.ru/rivers/river4",
     "demo": "site/bp/rivers--river4.html",
     "page_id": "141413246",
     "remaining": 0,
-    "sha256": "ac6c15e223064a092e30712da49d56abebf98b81c4ec5ae827abadf704bec1f6"
+    "sha256": "136b29faf70ecc6a75c072d003b52f52f2515e8a622a87ad9b32bacec3fe5632"
   },
   {
     "source": "https://barskie-polya.ru/rivers/river5",
     "demo": "site/bp/rivers--river5.html",
     "page_id": "141413726",
     "remaining": 0,
-    "sha256": "2da3fbd56a9c0afdc18b1c4d4f1976d765157c58e19fe7788e53310ee9400a32"
+    "sha256": "44c54e5a314cbd0d99e89dfb5bac079ff27ce874ffcf552a62dbe41498e56681"
   },
   {
     "source": "https://barskie-polya.ru/rivers/river6",
     "demo": "site/bp/rivers--river6.html",
     "page_id": "141414526",
     "remaining": 0,
-    "sha256": "bfa1d4d4b520cf94a4fadfde1ef350e64aae3116dad52b22b1919fca544bf746"
+    "sha256": "7ebe6f228d064f0f35d599c2df82eb025ebe28540888eff81a9471d7b1c67a98"
   },
   {
     "source": "https://barskie-polya.ru/special",
     "demo": "bp-special.html",
     "page_id": "74584865",
     "remaining": 0,
-    "sha256": "7c3b3a777778802f41afaf7ca380a33d7b5531ccadf282b9def7e04842f35ec2"
+    "sha256": "3faf466e592905f638b60b5581f20aca77bff3d2dd4228156743e47990301c6b"
   },
   {
     "source": "https://barskie-polya.ru/split",
     "demo": "site/bp/split.html",
     "page_id": "174688909",
     "remaining": 0,
-    "sha256": "15f68febba0de1a6b98fbd31bcc40a80d6a46a69e1a20c46a7cf6de79f180c39"
+    "sha256": "08ee2fd0844ff82c070380b06d92006c9f66b84ecd291de8be3da9bc31b5c787"
   },
   {
     "source": "https://barskie-polya.ru/svidanie",
     "demo": "site/bp/svidanie.html",
     "page_id": "55855275",
     "remaining": 0,
-    "sha256": "b81bf34d943be1d1526a116bad559c03727047fb5e67ba984c3224ad5b427f33"
+    "sha256": "664b04b76230ddc222b356de982f794e6ae88c2b50d4b530ea65fb8204042e0d"
   },
   {
     "source": "https://barskie-polya.ru/tarif-comfort",
     "demo": "site/bp/tarif-comfort.html",
     "page_id": "142563126",
     "remaining": 0,
-    "sha256": "19bec97ee6b55c4ae9c3ec7188717cb16ce71c828c86f405bb7eb7343943185c"
+    "sha256": "b3a8d3e14e052bfa8db0cd61e4a02a7556ce039e6d85081c242828143d9891a9"
   },
   {
     "source": "https://ecobr.ru/",
     "demo": "br.html",
     "page_id": "103448346",
     "remaining": 0,
-    "sha256": "37e182e70e2ebbb54a2b6ee8689c236aaa180652e66f5559e71a6d950d83c9c8"
+    "sha256": "23d5c3c3b0a960ff3a303364213e5e821bad56edd226fc43532b6667794cb70e"
   },
   {
     "source": "https://ecobr.ru/about",
     "demo": "site/br/about.html",
     "page_id": "107685906",
     "remaining": 0,
-    "sha256": "c2f7288c600056f2e70292af9ce8437e4f3a699ee5cfdeed9886d76b8bdbb173"
+    "sha256": "920fff52725365b459bace6277905086027bd10dd8b985ef67c6ac58bec531f9"
   },
   {
     "source": "https://ecobr.ru/aktivnosti-v-beryozovoj-roshhe",
     "demo": "site/br/aktivnosti-v-beryozovoj-roshhe.html",
     "page_id": "106113576",
     "remaining": 0,
-    "sha256": "0d36c6c5b8865e06d4ee7a61ba80a272bd7f5dc20b3b316185e15a3b5b123d83"
+    "sha256": "52cbef76bc8a73400d4bc537098ece6a2d45694143a208aebfc958beacce1be9"
   },
   {
     "source": "https://ecobr.ru/banchan",
     "demo": "site/br/banchan.html",
     "page_id": "110192276",
     "remaining": 0,
-    "sha256": "f1c5f4bce1c1e9777c289f5322f8088b46e01d180710abf1582f3a49bb530fb3"
+    "sha256": "c7e4959c02f2a94134865c2461505f4d52f00a0c17b47d50465c5696cd9c9b3c"
   },
   {
     "source": "https://ecobr.ru/booking",
     "demo": "site/br/booking.html",
     "page_id": "107689386",
     "remaining": 0,
-    "sha256": "d2e7ef3d7bd545613b63e6e0a04e15851f4d4e5567534476b5a696b8b7efc502"
+    "sha256": "fbe370318318a200591e22ab245de8a4ca2cf20a9c158d95bcb3f15df9768036"
   },
   {
     "source": "https://ecobr.ru/contacts",
     "demo": "site/br/contacts.html",
     "page_id": "107750126",
     "remaining": 0,
-    "sha256": "4cb8bbee2cedeb5828d5ea3a20f39bc2d70b6a5ff0aface062bd03bc26386b8b"
+    "sha256": "2a4d9d21c8975b1303d104d661199d2d2dc8ca9d6b10ab36b84be0683b3e8353"
   },
   {
     "source": "https://ecobr.ru/deti",
     "demo": "site/br/deti.html",
     "page_id": "107506256",
     "remaining": 0,
-    "sha256": "ab45efa059d4f7e26950e76dc6534ae74e4e2b697f2607c73cfbcc6a98e8ef2f"
+    "sha256": "2a172eba5983d881cc5becae3d61b35e65c446e4e63b85a191c96ad6431f7c05"
   },
   {
     "source": "https://ecobr.ru/doma",
     "demo": "br-catalog.html",
     "page_id": "105929926",
     "remaining": 0,
-    "sha256": "7f690aab5e024b74207b42414a5b2265e7dfc96928f1826f6ef08ec748d56c3a"
+    "sha256": "d9e6fe3b67722b77d2f1da0cdbe89a3b3d2506e1c5331a65847c074f9568b490"
   },
   {
     "source": "https://ecobr.ru/doma/aframe-black",
     "demo": "site/br/doma--aframe-black.html",
     "page_id": "106582216",
     "remaining": 0,
-    "sha256": "2db789d49fbb0bf875cfa3691def6efd553c18cd8292da12fc60ca96fd32f462"
+    "sha256": "2df622bfa72b32d8c17f926d966d5c338c63f6b63d7a6ca61ad711ce3df11f6a"
   },
   {
     "source": "https://ecobr.ru/doma/aframe-luxe-black",
     "demo": "site/br/doma--aframe-luxe-black.html",
     "page_id": "106695046",
     "remaining": 0,
-    "sha256": "5562516972c13999ca7f0fd474ce1cac33435cf482aeade1106803c2fc7e02ed"
+    "sha256": "c779b7477dd8d7a8b7c8cb59f291854785ec2735bad6c05fc42f15fa00ea8bdb"
   },
   {
     "source": "https://ecobr.ru/doma/aframe-luxe-white",
     "demo": "site/br/doma--aframe-luxe-white.html",
     "page_id": "106586526",
     "remaining": 0,
-    "sha256": "b0cd095dafeb1585e2434764a1737414ed1f68ca7909afc85ecd079f14db892a"
+    "sha256": "d832ea1235f2cee6b21108a1117726b343b569eacd3fa3c96160cd1073a806f8"
   },
   {
     "source": "https://ecobr.ru/doma/aframe-neo",
     "demo": "site/br/doma--aframe-neo.html",
     "page_id": "106703246",
     "remaining": 0,
-    "sha256": "b616af1013a67aa47a8f32c5dcf5c7fc6c927e6b1a450bc4f7225b4ec915ab50"
+    "sha256": "f1ca1c829c2e4521ede3f88b47e2102d3ad35759ad8201c1dee37cf45f6e7705"
   },
   {
     "source": "https://ecobr.ru/doma/aframe-white",
     "demo": "site/br/doma--aframe-white.html",
     "page_id": "106432816",
     "remaining": 0,
-    "sha256": "a78cbc97f00d25d7eb01e8f6d9e5df6b4ff0b598c29487d593fbb3fb87bca03b"
+    "sha256": "24ca109dda7832029340ec3a9ba52214f1fe5122726cf97aed5004cfc4b243bc"
   },
   {
     "source": "https://ecobr.ru/doma/bariloche",
     "demo": "site/br/doma--bariloche.html",
     "page_id": "150592906",
     "remaining": 0,
-    "sha256": "45d90eb9fad7f1d4fa868a84ef51a47e7e5cd9b83820accf5986433714c1d0cc"
+    "sha256": "a12de9411e7f0f26cdcd90d32e9be3d36c6556126dd1ee9d2ccfbbc8ffbdf132"
   },
   {
     "source": "https://ecobr.ru/doma/barn-1",
     "demo": "site/br/doma--barn-1.html",
     "page_id": "106788916",
     "remaining": 0,
-    "sha256": "cf4b5476a2635f0acbcd741da2cef421cf0dafb4e1f0e924cec37df42eb76e7f"
+    "sha256": "344677c2d17670be9b20282bc18bce6b581482cb242620c8f43fe694ae49910c"
   },
   {
     "source": "https://ecobr.ru/doma/barn-2",
     "demo": "site/br/doma--barn-2.html",
     "page_id": "106797136",
     "remaining": 0,
-    "sha256": "f54889b049e640ed9c8d9c12481341f269109f1ffbf616460278014feac193e7"
+    "sha256": "d688bf8e25bce015b3c24685407bdcbdc22673a2683c59a3d2be359cffacaa7b"
   },
   {
     "source": "https://ecobr.ru/doma/barn-3",
     "demo": "site/br/doma--barn-3.html",
     "page_id": "106806186",
     "remaining": 0,
-    "sha256": "dc391fd87732724bb48c5d3be61d76cd1647207e3d2d476e8a8e8a58b07e50d2"
+    "sha256": "a7e91a8176c5efc601ab68bd5fb7e6acec536265a1fbfc659a15aaa91e23494b"
   },
   {
     "source": "https://ecobr.ru/doma/barn-4",
     "demo": "site/br/doma--barn-4.html",
     "page_id": "106793796",
     "remaining": 0,
-    "sha256": "a13faa1f01abbaed2dc606a0b600d612d08232f30a052c22c67f29cf4ef94bc2"
+    "sha256": "ae5832e4357d21396902606ed68e580171cc789b4cd6cf21a2ccb386fa13a71e"
   },
   {
     "source": "https://ecobr.ru/doma/baus-1",
     "demo": "site/br/doma--baus-1.html",
     "page_id": "106830026",
     "remaining": 0,
-    "sha256": "ccb92edad8b4a5d9a2d689707d61e07ec04a1d8373aa33e5abb81fdcefacc8f5"
+    "sha256": "2346eff5f8f303b214042b8dc94cb5d91aaa7e6a9f6c0aff959dd81b3bd11ba7"
   },
   {
     "source": "https://ecobr.ru/doma/baus-2",
     "demo": "site/br/doma--baus-2.html",
     "page_id": "106838516",
     "remaining": 0,
-    "sha256": "c19c34824a558d017b42942457b5bebdf946a610f58d6cc9f824d9938f11e113"
+    "sha256": "7ce15bcea13395b10ccc180daaa6bde877ecd93e08899bf96a06e895fa7bce8d"
   },
   {
     "source": "https://ecobr.ru/doma/baus-3",
     "demo": "site/br/doma--baus-3.html",
     "page_id": "106842516",
     "remaining": 0,
-    "sha256": "68f6131cf5d346d3855d93c5c9ff041ff2a9bcff9c07500a2b947b5e0b1a63c6"
+    "sha256": "130d1d1f514368ee18bd914771aac34e0bb5e748ceeb98bd3aac3cff05dbbaea"
   },
   {
     "source": "https://ecobr.ru/doma/chalet",
     "demo": "site/br/doma--chalet.html",
     "page_id": "106850936",
     "remaining": 0,
-    "sha256": "fa81b9f9369faf5164a43bcddfb457f9a4920daa3aa1264c9c046be6358db01c"
+    "sha256": "e8cf832cbfeabfd87dc571fadeb6801f6f5d695320d069186b1e9b1ca7650b26"
   },
   {
     "source": "https://ecobr.ru/doma/holidayhouse",
     "demo": "site/br/doma--holidayhouse.html",
     "page_id": "107685336",
     "remaining": 0,
-    "sha256": "56a2c6ff2847bea585edb4f2f54224aa49161c6b87c260ea8d0430b62be86060"
+    "sha256": "f0026459647285471fe07cf8d8bf77eeff529a3c3662ea2179e01bd00614fb5e"
   },
   {
     "source": "https://ecobr.ru/doma/house-1",
     "demo": "site/br/doma--house-1.html",
     "page_id": "106706156",
     "remaining": 0,
-    "sha256": "7ad233b954ba31fadfd7021b7f7d33d1f3c06d3a22963a715c1dc8003b0278a5"
+    "sha256": "3515a54735c77e197be978ac657a427e9f6b566262c984319f3074ef2ff23912"
   },
   {
     "source": "https://ecobr.ru/doma/house-2",
     "demo": "site/br/doma--house-2.html",
     "page_id": "106709786",
     "remaining": 0,
-    "sha256": "fb6c14c26ea7bd83769fcdb908d653f5390d293510e34cd0c4ee3e80ec929427"
+    "sha256": "98bffdb27e67e21d473248903a68354763f2c146228216cb13614c21a2f8fff0"
   },
   {
     "source": "https://ecobr.ru/doma/house-3",
     "demo": "site/br/doma--house-3.html",
     "page_id": "106711156",
     "remaining": 0,
-    "sha256": "ea9f0edb36fa65a1d16bc181d4eb1b6c7f9a16507dc1e3bb04d832e52fdd59c9"
+    "sha256": "cb6e1d0a79680c7a9cf86debe4db770f661fe290d9f301ab5477a85fa46cf7f3"
   },
   {
     "source": "https://ecobr.ru/doma/house-4",
     "demo": "site/br/doma--house-4.html",
     "page_id": "106712446",
     "remaining": 0,
-    "sha256": "0e8c9d62784e1b2c60c63f2a377962f6d32f2eaa6eb0617e08c0c1cc08401868"
+    "sha256": "521d02a052da6b0bd05ab9a56e12a2263977e6bf3b87d7b311e756381287002b"
   },
   {
     "source": "https://ecobr.ru/doma/panorama",
     "demo": "site/br/doma--panorama.html",
     "page_id": "106846466",
     "remaining": 0,
-    "sha256": "de242c15be4b934e38af588bdffb96494949ea403a91af0faaf157dd50eea623"
+    "sha256": "e2e1742a1076cf566aa25064e247ce081395dfa36fe9c854442733ad5f84a6d5"
   },
   {
     "source": "https://ecobr.ru/doma/scandi",
     "demo": "site/br/doma--scandi.html",
     "page_id": "106849776",
     "remaining": 0,
-    "sha256": "1bb2388242613551438735467be3d298dd975e6d47c6d137d99bf18751031b7e"
+    "sha256": "0e0507415d5e79edfb0ccbc3210af626e637172d22f680567197af03cf9f834e"
   },
   {
     "source": "https://ecobr.ru/doma/sfera",
     "demo": "site/br/doma--sfera.html",
     "page_id": "106821266",
     "remaining": 0,
-    "sha256": "b984d0f1d1ca629f1ac11ef2028126a58cc481ba9b69ba96cc3c6df358341ce3"
+    "sha256": "15dee88ac8d2acd7bbea024ca33c8079177445167378394d6a04cced1373daf1"
   },
   {
     "source": "https://ecobr.ru/glamping",
     "demo": "site/br/glamping.html",
     "page_id": "118817876",
     "remaining": 0,
-    "sha256": "d80decc759bed3f1cc20de293ed9ebbeae14cd81775087473ce306ce2e053df5"
+    "sha256": "d05285610da25355a67aad048ffa983cb51cee6ef7e3afed8415bf369f2288f9"
   },
   {
     "source": "https://ecobr.ru/kartabr",
     "demo": "site/br/kartabr.html",
     "page_id": "111417716",
     "remaining": 0,
-    "sha256": "dc4e870ec7c57e91b24d3a03c36c40972ffd36a9cf60493aa53a8f5ccbf93831"
+    "sha256": "3c207eb6886392e1cbb821c67b0973949c3cfa491cb82936fe67fd19baaa3cb5"
   },
   {
     "source": "https://ecobr.ru/mayskiye2026",
     "demo": "site/br/mayskiye2026.html",
     "page_id": "134837016",
     "remaining": 0,
-    "sha256": "4eda8f5f8020b19f898eb41dc1899001f4c0c5d92cfe8bf82e0eae602f5aab2d"
+    "sha256": "90e4cf5dbd7c20a0143b8817000f9e42f09f5e3a2aeaa49c6589691af7703657"
   },
   {
     "source": "https://ecobr.ru/new-year",
     "demo": "site/br/new-year.html",
     "page_id": "245775109",
     "remaining": 0,
-    "sha256": "e788b90c2386b5a8e6d10c943f79a86e52cfd9bfcd3a27b89ea51db67390f43d"
+    "sha256": "75c3975173b040ba3d3dbfdcb1b50e2632e0aa7224edd05d9ca036a1ea20f74a"
   },
   {
     "source": "https://ecobr.ru/privacy",
     "demo": "site/br/privacy.html",
     "page_id": "110540426",
     "remaining": 0,
-    "sha256": "7fb4460c9db4bd680f5a5c353065821b76465a9936846d71694e768378532c67"
+    "sha256": "851dedd6cddff348ee313d041217d727df0177cd76cac9edd5a55f70178be4b4"
   },
   {
     "source": "https://ecobr.ru/spa",
     "demo": "site/br/spa.html",
     "page_id": "107688996",
     "remaining": 0,
-    "sha256": "51ac350c06d729a5abc0382b116c23432d78ae0507f1622ce0af13a6cb713a6d"
+    "sha256": "b7dc456dc0a047c42565339f69b4e46cabdea370877428a1f64d61d6276001ec"
   },
   {
     "source": "https://ecobr.ru/special",
     "demo": "br-special.html",
     "page_id": "107747416",
     "remaining": 0,
-    "sha256": "cae77b2fdef14519b650cc791e1fe0593bbec7d4a2fe8c96352976b4ecd3f3db"
+    "sha256": "ec7ba17f93cd74a730d7cb25ee34f45be8dd5a9795a6859f92f14faa2416bb32"
   },
   {
     "source": "https://ecobr.ru/split",
     "demo": "site/br/split.html",
     "page_id": "174723009",
     "remaining": 0,
-    "sha256": "fa51f7b198b6a1fab246117f8aed01f9b1b742b4aab225020ce3c3dcfe2caf70"
+    "sha256": "67133b3c08035b56b9aeae645195e96b92dfef21c068d44ec404d886b66216a5"
   },
   {
     "source": "https://ecobr.ru/tarif",
     "demo": "site/br/tarif.html",
     "page_id": "150254566",
     "remaining": 0,
-    "sha256": "59e147713a8afef91336b751d07676fc83087a084f3774001967cc727ba74c61"
+    "sha256": "cb938a885b7fe777b940ed1f60a67c645769c8eee50a5eec05fa00f6f03f5ad6"
   },
   {
     "source": "https://ecobr.ru/vip-programmy",
     "demo": "site/br/vip-programmy.html",
     "page_id": "107690806",
     "remaining": 0,
-    "sha256": "c53f1100b515001b6d39f2f525bb80a40e91fbdf9a08953e92120cbc547682ce"
+    "sha256": "5b04b482e4d5603d38d4a743e808813dff4ea0f4ff098e308db56e9c434e995c"
   },
   {
     "source": "https://ecobr.ru/vip-programmy/perezagruzka",
     "demo": "site/br/vip-programmy--perezagruzka.html",
     "page_id": "107680846",
     "remaining": 0,
-    "sha256": "779b57242bfe7bc35b1fd10ecd1d75d4bc8d10caad9a3d59148b816736ad9d45"
+    "sha256": "1508f9e67329a98101b37eac0fbf340d01e1b1d4cf7dabad10ac106ce197c1bd"
   },
   {
     "source": "https://ecobr.ru/vip-programmy/svidanie",
     "demo": "site/br/vip-programmy--svidanie.html",
     "page_id": "107402736",
     "remaining": 0,
-    "sha256": "9d0dd84cd94b21bfe13b7ec9aac3bf7942555ce1f01cdc561bcd067c977587ba"
+    "sha256": "e45d9b68691d5935476288a9514afed990014892811e2edd87418351b06cb26b"
   }
 ]

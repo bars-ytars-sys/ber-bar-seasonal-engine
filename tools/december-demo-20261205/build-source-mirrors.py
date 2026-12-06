@@ -12,6 +12,7 @@ enhance_programs=runpy.run_path(str(PARTS/'programs-hub.py'))['enhance_programs'
 enhance_children=runpy.run_path(str(PARTS/'children-page.py'))['enhance_children']
 enhance_newyear=runpy.run_path(str(PARTS/'newyear-house-categories.py'))['enhance_newyear']
 enhance_house_mobile=runpy.run_path(str(PARTS/'house-mobile-flow.py'))['enhance_house_mobile']
+enhance_navigation=runpy.run_path(str(PARTS/'br-navigation-review.py'))['enhance_navigation']
 rows=json.loads((SOURCE/'crawl.json').read_text());routes={};manifest=[]
 known={'https://ecobr.ru/':'br.html','https://ecobr.ru/special':'br-special.html','https://ecobr.ru/doma':'br-catalog.html','https://barskie-polya.ru/':'bp.html','https://barskie-polya.ru/special':'bp-special.html','https://barskie-polya.ru/houses':'bp-catalog.html'}
 for row in rows:
@@ -62,6 +63,7 @@ for row in rows:
   t=t.replace('<head>', '<head>'+h,1).replace('<title>','<title>Демо — ',1)
   t=enhance_house_mobile(t,url)
   t=apply_text(t)
+  if u.hostname=='ecobr.ru':t=enhance_navigation(t)
   p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)
  v=p.read_text();left=len(re.findall('багги|квадро',v,re.I));assert left==0,(url,left)
  manifest.append({'source':url,'demo':target,'page_id':re.search(r'data-tilda-page-id=[\"\'](\d+)',v).group(1),'remaining':left,'sha256':hashlib.sha256(v.encode()).hexdigest()})

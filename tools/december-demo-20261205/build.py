@@ -11,6 +11,7 @@ PARTS=Path(__file__).parent
 remove_retired=runpy.run_path(str(PARTS/'remove-retired-activities.py'))['transform']
 apply_text=runpy.run_path(str(PARTS/'release2-text.py'))['apply_text']
 enhance_bp_arrows=runpy.run_path(str(PARTS/'bp-story-arrows.py'))['enhance_bp_arrows']
+enhance_navigation=runpy.run_path(str(PARTS/'br-navigation-review.py'))['enhance_navigation']
 program_stamp=hashlib.sha256(b''.join((OUT/n).read_bytes() for n in ['br-programs-hub.css','br-programs-hub.js'])+(PARTS/'programs-hub.html').read_bytes()+(PARTS/'programs-hub.py').read_bytes()).hexdigest()[:12]
 BASE=Path(sys.argv[1])
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -191,6 +192,7 @@ for site in ['br','bp']:
   t=remove_retired(t)
   if site=='bp' and not page:t=enhance_bp_arrows(t)
   t=apply_text(t)
+  if site=='br':t=enhance_navigation(t)
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
 w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')

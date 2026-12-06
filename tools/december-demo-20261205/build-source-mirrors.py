@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit,urljoin
 from html.parser import HTMLParser
-import json,re,html,runpy,sys,hashlib
+import json,re,html,runpy,sys,hashlib,os
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2];PARTS=Path(__file__).parent
 OUT=ROOT/'prevyu/lid/december-offers-20261203';SOURCE=Path(sys.argv[1])
@@ -13,6 +13,9 @@ enhance_children=runpy.run_path(str(PARTS/'children-page.py'))['enhance_children
 enhance_newyear=runpy.run_path(str(PARTS/'newyear-house-categories.py'))['enhance_newyear']
 enhance_house_mobile=runpy.run_path(str(PARTS/'house-mobile-flow.py'))['enhance_house_mobile']
 enhance_navigation=runpy.run_path(str(PARTS/'br-navigation-review.py'))['enhance_navigation']
+enhance_bp_menu=runpy.run_path(str(PARTS/'bp-menu-copy.py'))['enhance_bp_menu']
+site_filter=os.environ.get('DEMO_SITE')
+assert site_filter in (None,'br','bp'), 'DEMO_SITE must be br or bp'
 rows=json.loads((SOURCE/'crawl.json').read_text());routes={};manifest=[]
 known={'https://ecobr.ru/':'br.html','https://ecobr.ru/special':'br-special.html','https://ecobr.ru/doma':'br-catalog.html','https://barskie-polya.ru/':'bp.html','https://barskie-polya.ru/special':'bp-special.html','https://barskie-polya.ru/houses':'bp-catalog.html'}
 for row in rows:
@@ -40,7 +43,7 @@ class Attributes(HTMLParser):
 asset='https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/december-offers-20261203/'
 for row in rows:
  url=row['url'];u=urlsplit(url);key=u.scheme+'://'+u.netloc+(u.path.rstrip('/') or '/');target=routes[key];p=OUT/target
- if key not in known:
+ if key not in known and (not site_filter or site_filter==('br' if u.hostname=='ecobr.ru' else 'bp')):
   t=(SOURCE/'source'/row['file']).read_text();t=transform(t)
   if key in ['https://ecobr.ru/banchan','https://ecobr.ru/vip-programmy']:
    rec='rec1796853291' if u.path=='/banchan' else 'rec1750245051';s=Span(t,lambda tag,a:a.get('id')==rec).result;assert s
@@ -66,6 +69,7 @@ for row in rows:
   if u.hostname=='ecobr.ru':t=enhance_navigation(t)
   # The production w.js checks the live hostname and keeps the old menu on GitHub Pages.
   if u.hostname=='ecobr.ru':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',lambda m:m.group(1)+asset+'br-site-runtime.js?v='+hashlib.sha256((OUT/'br-site-runtime.js').read_bytes()).hexdigest()[:10],t)
+  if u.hostname=='barskie-polya.ru':t=enhance_bp_menu(t)
   p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)
  v=p.read_text();left=len(re.findall('багги|квадро',v,re.I));assert left==0,(url,left)
  manifest.append({'source':url,'demo':target,'page_id':re.search(r'data-tilda-page-id=[\"\'](\d+)',v).group(1),'remaining':left,'sha256':hashlib.sha256(v.encode()).hexdigest()})

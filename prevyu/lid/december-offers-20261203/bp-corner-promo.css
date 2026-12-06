@@ -2,16 +2,18 @@
 .bp-corner-promo {
   position:fixed;right:24px;bottom:24px;z-index:99990;
   width:min(420px,calc(100vw - 48px));height:200px;max-height:calc(100vh - 48px);
-  box-sizing:border-box;overflow:hidden;border:1px solid #526b61;border-radius:13px;
+  box-sizing:border-box;overflow:hidden;touch-action:pan-y;border:1px solid #526b61;border-radius:13px;
   background:#233d34;color:#f3ead9;box-shadow:0 6px 26px #14271f35;
   font:400 15px/1.35 BPProductionRubik,Rubik,Arial,sans-serif;
 }
-.bp-corner-promo[hidden],.bp-corner-slide[hidden] {display:none!important}
+.bp-corner-promo[hidden],.bp-corner-promo.bp-corner-suppressed,.bp-corner-slide[hidden] {display:none!important}
 .bp-corner-promo * {box-sizing:border-box}
-.bp-corner-deck {height:166px;overflow-y:auto;overscroll-behavior:contain}
+.bp-corner-deck {height:166px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 .bp-corner-slide {display:grid;grid-template-columns:150px minmax(0,1fr);height:100%;min-height:100%}
 .bp-corner-slide>img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
 .bp-corner-copy {display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px}
+.bp-corner-copy-romantic {gap:4px;padding:14px 16px}
+.bp-corner-badge {display:inline-flex;flex:none;align-items:center;padding:2px 6px;border-radius:999px;background:#9c6037;color:#fff4e3;font:500 12px/1.1 BPProductionRubik,Rubik,Arial,sans-serif;white-space:nowrap}
 .bp-corner-copy h2 {align-self:stretch;max-width:100%;margin:0;padding-right:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3ead9;font:400 22px/1.15 BPProductionSerif,Georgia,serif}
 .bp-corner-copy p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:39px;margin:0;overflow:hidden;color:#e6dece;font-size:14px;line-height:1.35}
 .bp-corner-copy .bp-corner-price,.bp-corner-desktop-copy {display:none}
@@ -34,6 +36,8 @@ html.bp-corner-open body #rec1798395461 .t898__btn * {visibility:hidden!importan
   .bp-corner-slide {grid-template-columns:96px minmax(0,1fr)}
   .bp-corner-slide>img {height:100%;min-height:0;max-height:none}
   .bp-corner-copy {gap:4px;padding:10px 12px 8px}
+  .bp-corner-copy-romantic {gap:2px;padding:4px 12px}
+  .bp-corner-badge {padding:1px 6px;font-size:11px;line-height:1.1}
   .bp-corner-copy h2 {align-self:stretch;max-width:100%;padding-right:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px;line-height:1.15}
   .bp-corner-copy p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:36px;overflow:hidden;font-size:13px;line-height:1.3}
   .bp-corner-copy .bp-corner-price,.bp-corner-desktop-copy {display:none}

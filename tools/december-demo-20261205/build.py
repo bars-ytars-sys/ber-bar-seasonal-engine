@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, urlunsplit
-import re, json, hashlib, sys, html
+import re, json, hashlib, sys, html, os
 import runpy
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
@@ -12,8 +12,11 @@ remove_retired=runpy.run_path(str(PARTS/'remove-retired-activities.py'))['transf
 apply_text=runpy.run_path(str(PARTS/'release2-text.py'))['apply_text']
 enhance_bp_arrows=runpy.run_path(str(PARTS/'bp-story-arrows.py'))['enhance_bp_arrows']
 enhance_navigation=runpy.run_path(str(PARTS/'br-navigation-review.py'))['enhance_navigation']
+enhance_bp_menu=runpy.run_path(str(PARTS/'bp-menu-copy.py'))['enhance_bp_menu']
 program_stamp=hashlib.sha256(b''.join((OUT/n).read_bytes() for n in ['br-programs-hub.css','br-programs-hub.js'])+(PARTS/'programs-hub.html').read_bytes()+(PARTS/'programs-hub.py').read_bytes()).hexdigest()[:12]
 BASE=Path(sys.argv[1])
+site_filter=os.environ.get('DEMO_SITE')
+assert site_filter in (None,'br','bp'), 'DEMO_SITE must be br or bp'
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
 class Span(HTMLParser):
  def __init__(self,text,predicate,start=0):
@@ -56,8 +59,9 @@ class Attributes(HTMLParser):
   for a,b,v in reversed(self.edits):t=t[:a]+v+t[b:]
   return t
 revision=hashlib.sha256(b''.join((OUT/n).read_bytes() for n in ['native-offers.css','mirror-routes.js','december-special.js'])+(BASE/'w.js').read_bytes()).hexdigest()[:10]
-manifest={}
-for site in ['br','bp']:
+manifest_path=ROOT/'.codex-work/december-mirror-20261205/sources.json'
+manifest=json.loads(manifest_path.read_text()) if site_filter and manifest_path.exists() else {}
+for site in ([site_filter] if site_filter else ['br','bp']):
  origin='https://ecobr.ru' if site=='br' else 'https://barskie-polya.ru'
  for page,route in [('', '/'),('-special','/special'),('-catalog','/doma' if site=='br' else '/houses')]:
   name=site+page;t=(BASE/(name+'.html')).read_text();assert 'id="allrecords"' in t
@@ -193,12 +197,13 @@ for site in ['br','bp']:
   if site=='bp' and not page:t=enhance_bp_arrows(t)
   t=apply_text(t)
   if site=='br':t=enhance_navigation(t)
+  if site=='bp':t=enhance_bp_menu(t)
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
 w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')
 w=w.replace('a[href*="/doma/"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^\\/doma\\/|\\/$/g, \'\'), a]));','a[href*="/doma/"], #rec1728108931 a[href*="doma--"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\\/doma\\/|^.*\\/doma--|\\.html$|\\/$/g, \'\'), a]));')
 assert 'a[href*="/doma/"], #rec1728108931 a[href*="doma--"]\');\n    const houses = new Map([...houseLinks].map(a => [new URL(a.href).pathname.replace(/^.*\\/doma\\/|^.*\\/doma--|\\.html$|\\/$/g, \'\'), a]));' in w
-(OUT/'br-site-runtime.js').write_text(w)
+if site_filter!='bp':(OUT/'br-site-runtime.js').write_text(w)
 (ROOT/'.codex-work/december-mirror-20261205').mkdir(parents=True,exist_ok=True)
 (ROOT/'.codex-work/december-mirror-20261205/sources.json').write_text(json.dumps(manifest,indent=2))
-print('Built six demos from fresh source snapshots; production files untouched.')
+print('Built demos for '+(site_filter or 'br,bp')+' from source snapshots; other sites untouched.')

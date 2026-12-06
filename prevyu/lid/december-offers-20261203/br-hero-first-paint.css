@@ -1,0 +1,18 @@
+@media(max-width:639px) {
+  #br-home-start .brx__slides {background:#1c3229}
+  html body #br-home-start.brx::after {
+    background:linear-gradient(180deg,rgba(20,24,27,.91),rgba(20,24,27,.82) 34%,rgba(20,24,27,.72) 42%,rgba(20,24,27,.18) 58%,rgba(20,24,27,.07) 75%,rgba(20,24,27,.18));
+  }
+  html body #br-home-start > :is(.br-hero-snow,.br-page-snow) {
+    mask-image:linear-gradient(180deg,transparent 42%,#000 58%);
+  }
+  #br-home-start .brx__slide[data-k="house"] img {object-position:50% 50%}
+  html.br-hero-loading #br-home-start .brx__slide[data-k="house"] img {
+    opacity:0;
+    transition:opacity 180ms ease-out;
+  }
+  html.br-hero-loading #br-home-start .brx__slide[data-k="house"] img[data-br-hero-ready] {opacity:1}
+}
+@media(max-width:639px) and (prefers-reduced-motion:reduce) {
+  html.br-hero-loading #br-home-start .brx__slide[data-k="house"] img {transition:none}
+}

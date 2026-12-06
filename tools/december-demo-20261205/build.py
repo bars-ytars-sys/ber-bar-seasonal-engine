@@ -3,10 +3,12 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, urlunsplit
 import re, json, hashlib, sys, html
+import runpy
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'prevyu/lid/december-offers-20261203'
 PARTS=Path(__file__).parent
+remove_retired=runpy.run_path(str(PARTS/'remove-retired-activities.py'))['transform']
 BASE=Path(sys.argv[1])
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
 class Span(HTMLParser):
@@ -58,6 +60,15 @@ for site in ['br','bp']:
   manifest[name]={'source':origin+route,'sha256':hashlib.sha256(t.encode()).hexdigest()}
   if not page:
    if site=='br':
+    # Select the mobile photo in parser-visible markup, before the first paint.
+    hero=byid(t,'br-home-start');fragment=t[hero[0]:hero[3]]
+    picture=span(fragment,lambda tag,a:tag=='picture' and a.get('data-k')=='house')
+    source='<source data-br-portrait media="(max-width:639px)" type="image/webp" srcset="media/br-hero-portrait-20261206.webp">'
+    fragment=fragment[:picture[1]]+source+fragment[picture[1]:]
+    fragment=fragment.replace('media="(max-width: 960px)"','media="(min-width:640px) and (max-width:960px)"')
+    t=t[:hero[0]]+fragment+t[hero[3]:]
+    # The old AVIF is still the native tablet image; never preload it on phones.
+    t=re.sub(r'<link\b[^>]*hero-panorama-garland-mobile\.avif[^>]*>',lambda m:m.group().replace('(max-width: 960px)','(min-width:640px) and (max-width:960px)'),t)
     offers=grid(t,'rec3546311701','to-grid')
     t=replace_inner(t,offers,(PARTS/'br-home-offers.html').read_text())
     holiday=span(t,lambda tag,a:tag=='section' and 'br-winter-holiday' in a.get('class','').split())
@@ -86,9 +97,7 @@ for site in ['br','bp']:
     a,b,c,d=byid(t,'rec4153950101');native_record=BeautifulSoup(t[a:d],'html.parser')
     for card in native_record.select('article.to-card'):
      if 'Банный отдых с самоваром' in card.get_text():
-      card['id']='br-samovar-offer'
-      card.select_one('.to-pic')['role']='img'
-      card.select_one('.to-pic')['aria-label']='Комната отдыха с самоваром'
+      card.decompose()
     for container in native_record.select('.to-grid'):
      if not container.select_one('article'):container.decompose()
     t=t[:a]+str(native_record)+t[d:]
@@ -145,8 +154,16 @@ for site in ['br','bp']:
   t=Attributes(t,origin).output()
   if site=='br':t=re.sub(r'(<script\b[^>]*\bsrc=[\'"]?)(?:https:)?//bars-ytars-sys.github.io/ber-bar-seasonal-engine/w\.js',r'\1br-site-runtime.js',t)
   title=f'<meta name="robots" content="noindex,nofollow,noarchive"><script>window.__DecemberSource=new URL({json.dumps(origin+route)});window.DecemberDemoSite={json.dumps(site)};window.BPPreviewRoutes={{home:"bp.html",catalog:"bp-catalog.html",winter:"https://barskie-polya.ru/new-year"}};document.addEventListener("submit",e=>{{e.preventDefault();e.stopImmediatePropagation()}},true);</script><link rel="stylesheet" href="native-offers.css?v=20261205"><script defer src="mirror-routes.js?v=20261205"></script>'
+  source_manifest=OUT/'source-mirrors.json'
+  if source_manifest.exists():
+   routes={r['source'].rstrip('/') or r['source']:r['demo'] for r in json.loads(source_manifest.read_text())}
+   for home in ['https://ecobr.ru','https://barskie-polya.ru']:
+    if home in routes:routes[home+'/']=routes.pop(home)
+   title+='<script>window.DecemberDemoRoutes='+json.dumps(routes)+';</script><script defer src="source-mirror-routes.js?v='+hashlib.sha256((OUT/'source-mirror-routes.js').read_bytes()).hexdigest()[:10]+'"></script>'
   if not page and site=='br':
-   title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261205.webp" fetchpriority="high">'
+   title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261206.webp" fetchpriority="high">'
+   title+='<style id="br-hero-first-paint">'+(OUT/'br-hero-first-paint.css').read_text()+'</style>'
+   title+='<script>'+(OUT/'br-hero-first-paint.js').read_text()+'</script>'
    for filename in ['december-popup.css','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js','br-newyear-gift.css','br-newyear-gift.js']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
@@ -159,12 +176,15 @@ for site in ['br','bp']:
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
   if site=='br':title+='<link rel="stylesheet" href="br-brand-fonts.css?v='+hashlib.sha256((OUT/'br-brand-fonts.css').read_bytes()).hexdigest()[:10]+'">'
+  if site=='br' and page in ('','-catalog'):
+   title+='<style id="br-mobile-house-photos">'+(OUT/'br-mobile-house-photos.css').read_text()+'</style>'
   if page=='-special':title+='<link rel="stylesheet" href="offers.css"><link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="december-special.js"></script>'
   if page=='-special' and site=='br':title+='<link rel="stylesheet" href="br-samovar.css?v='+hashlib.sha256((OUT/'br-samovar.css').read_bytes()).hexdigest()[:10]+'">'
   if page=='-catalog':title+='<link rel="stylesheet" href="december-popup.css?v=20261205"><script defer src="romantic-catalog.js"></script>'
   t=re.sub(r'(<head\b[^>]*>)',lambda m:m.group()+title,t,count=1,flags=re.I)
   t=t.replace('v=20261205','v='+revision).replace('src=br-site-runtime.js','src=br-site-runtime.js?v='+revision).replace('src="december-special.js"','src="december-special.js?v='+revision+'"')
   t=t.replace('<title>','<title>Демо — ',1)
+  t=remove_retired(t)
   (OUT/(name+'.html')).write_text(t)
   manifest[name]['demo_sha256']=hashlib.sha256(t.encode()).hexdigest()
 w=(BASE/'w.js').read_text().replace('location.hostname','__DecemberSource.hostname').replace('location.pathname','__DecemberSource.pathname')

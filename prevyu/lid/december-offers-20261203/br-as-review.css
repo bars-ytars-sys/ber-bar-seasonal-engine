@@ -15,6 +15,4 @@ body.br-as-review #br-house-cards .brh-house :is(.brh-house__button,.brh-house-d
   white-space:normal;
   box-sizing:border-box;
 }
-body.br-as-review #br-house-cards .brh-house__visual figure {aspect-ratio:3/2;background:#e8efea}
-body.br-as-review #br-house-cards .brh-house__visual img {object-fit:contain;transform:none}
 }

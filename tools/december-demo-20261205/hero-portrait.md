@@ -4,6 +4,8 @@
 
 Выбранный кадр сохранён в `prevyu/lid/december-offers-20261203/media/br-hero-portrait-20261205.webp` (910 × 1729, 238 240 байт). PNG также сохранён в рабочей папке `.codex-work/hero-portrait/br-hero-portrait-final.png`. WebP — только сжатая копия выбранного изображения, без изменения композиции.
 
+6 декабря: для первого экрана используется уменьшенная копия того же кадра `media/br-hero-portrait-20261206.webp` (828 × 1573, WebP quality 74, 120 524 байта). Источник выбран в исходном `<picture>` до первой отрисовки, preload старого AVIF ограничен планшетами 640–960 px. JS больше не подменяет источник. До загрузки портрета — родной тёмно-зелёный фон; появление 180 мс, без анимации при reduced-motion. Геометрия hero и источники ПК сохранены.
+
 Первый промпт:
 
 > Edit the reference photograph into one tall portrait architectural photograph for a full-bleed mobile hero. Preserve the same real house identity: asymmetrical rising shed roof, dark stone facade with warm vertical wood, two upper trapezoid windows, glass lower facade, terrace, broad steps and right pergola. Change camera distance and framing so the entire house is visible. Preserve snowy winter, warm inviting windows and delicate golden roofline string lights. Natural sky above for existing text and snowy foreground below for buttons. One continuous edge-to-edge photograph. No graphic backgrounds, borders, blank bands, letterboxing, panels, collage, text, UI, logos or watermark. Do not invent extra floors, roofs, windows or stairs.

@@ -173,7 +173,7 @@ for site in ([site_filter] if site_filter else ['br','bp']):
    title+='<link rel="preload" as="image" type="image/webp" media="(max-width:639px)" href="media/br-hero-portrait-20261206.webp" fetchpriority="high">'
    title+='<style id="br-hero-first-paint">'+(OUT/'br-hero-first-paint.css').read_text()+'</style>'
    title+='<script>'+(OUT/'br-hero-first-paint.js').read_text()+'</script>'
-   for filename in ['december-popup.css','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js','br-newyear-gift.css','br-newyear-gift.js']:
+   for filename in ['december-popup.css','br-home-placement.css','br-home-gift.js','br-as-review.css','br-as-review.js','br-newyear-gift.css','br-newyear-gift.js','br-home-house-photo.js']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'

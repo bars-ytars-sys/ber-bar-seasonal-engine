@@ -16,6 +16,7 @@
 .bp-corner-copy p {margin:0;color:#e6dece}
 .bp-corner-copy .bp-corner-price {color:#f0bf94;font-weight:600;font-size:19px}
 .bp-corner-price span {font-weight:400;font-size:14px}
+.bp-corner-mobile-copy {display:none}
 .bp-corner-action {display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;padding:9px 12px;border:1px solid #9c6037;border-radius:7px;background:#9c6037;color:#fff4e3!important;text-decoration:none!important;font:500 14px/1.2 BPProductionRubik,Rubik,Arial,sans-serif}
 .bp-corner-promo button {display:inline-grid;place-items:center;min-width:40px;min-height:40px;padding:0;border:0;background:transparent;color:#f3ead9;font:400 24px/1 Arial,sans-serif;cursor:pointer}
 .bp-corner-close {position:absolute;top:2px;right:2px;z-index:1;border-radius:7px}
@@ -26,13 +27,19 @@
 .bp-corner-promo :is(a,button):focus-visible {outline:2px solid #f0bf94;outline-offset:-3px}
 @media(max-width:639px) {
   body #allrecords #rec1798395461 .t898 .t898__btn.bp-corner-chat-raised {bottom:var(--bp-corner-chat-bottom)!important}
-  .bp-corner-promo {left:12px;right:12px;bottom:calc(var(--bp-corner-dock,76px) + 12px);width:auto;max-height:40vh;max-height:40dvh}
-  .bp-corner-deck {height:200px;max-height:calc(40vh - 42px);max-height:calc(40dvh - 42px)}
+  .bp-corner-promo {left:12px;right:12px;bottom:calc(var(--bp-corner-dock,76px) + 10px);width:auto;height:150px;max-height:150px;font-size:13px;line-height:1.3}
+  .bp-corner-deck {height:120px;max-height:120px}
   .bp-corner-slide {grid-template-columns:96px minmax(0,1fr)}
-  .bp-corner-slide>img {min-height:168px;max-height:220px}
-  .bp-corner-copy {gap:7px;padding:16px 13px 12px}
-  .bp-corner-copy h2 {font-size:23px}
-  .bp-corner-copy p {font-size:14px;line-height:1.3}
-  .bp-corner-copy .bp-corner-price {font-size:17px}
-  .bp-corner-action {min-height:40px;padding:8px 10px;font-size:14px}
+  .bp-corner-slide>img {height:100%;min-height:0;max-height:none}
+  .bp-corner-copy {gap:4px;padding:10px 12px 8px}
+  .bp-corner-copy h2 {align-self:stretch;max-width:100%;padding-right:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px;line-height:1.15}
+  .bp-corner-copy p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:36px;overflow:hidden;font-size:13px;line-height:1.3}
+  .bp-corner-copy .bp-corner-price,.bp-corner-desktop-copy {display:none}
+  .bp-corner-mobile-copy {display:inline}
+  .bp-corner-mobile-rate {color:#f0bf94;font-size:14px;font-weight:500}
+  .bp-corner-action {height:34px;min-height:34px;flex:none;margin-top:0;padding:0 14px;font-size:13px}
+  .bp-corner-nav {height:28px;min-height:28px}
+  .bp-corner-nav button {height:27px;min-height:27px;min-width:32px;font-size:18px}
+  .bp-corner-dots span {width:6px;height:6px}
+  .bp-corner-promo .bp-corner-close {top:0;right:0;width:32px;min-width:32px;height:32px;min-height:32px;font-size:14px}
 }

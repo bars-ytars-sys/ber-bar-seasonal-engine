@@ -4,7 +4,7 @@
   function mount() {
     const layout = document.getElementById('br-home-layout');
     const hero = document.getElementById('br-home-start');
-    const holiday = layout?.querySelector('.br-winter-holiday');
+    const holiday = layout?.querySelector('.br-gift-slot,.br-winter-holiday');
     const activities = document.getElementById('br-home-activities')?.closest('.brh-wide-bg');
     if (!hero || !holiday || !activities) return false;
     const picture = hero.querySelector('.brx__slide[data-k="house"]');

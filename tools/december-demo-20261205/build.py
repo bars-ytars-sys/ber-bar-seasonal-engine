@@ -60,6 +60,15 @@ for site in ['br','bp']:
    if site=='br':
     offers=grid(t,'rec3546311701','to-grid')
     t=replace_inner(t,offers,(PARTS/'br-home-offers.html').read_text())
+    holiday=span(t,lambda tag,a:tag=='section' and 'br-winter-holiday' in a.get('class','').split())
+    native_holiday=BeautifulSoup(t[holiday[0]:holiday[3]],'html.parser')
+    photo=native_holiday.select_one('img')
+    prototype=(PARTS/'br-newyear-gift.html').read_text()
+    prototype=prototype.replace('REPLACE_WITH_CURRENT_NG_PHOTO',html.escape(photo['src'],quote=True))
+    prototype=re.sub(r'(<img\b[^>]*\balt=")[^"]*',lambda m:m.group(1)+html.escape(photo['alt'],quote=True),prototype,count=1)
+    prototype=prototype.replace('href="/new-year"','href="'+html.escape(native_holiday.select_one('a')['href'],quote=True)+'"')
+    replacement='<div class="br-gift-slot br-winter-route" id="br-home-newyear">'+prototype+'</div>'
+    t=t[:holiday[0]]+replacement+t[holiday[3]:]
     stories=byid(t,'st-row')
     t=t[:stories[2]]+(PARTS/'br-home-gift.html').read_text()+t[stories[2]:]
     t=t.replace("лента.querySelectorAll('.st__c')","лента.querySelectorAll('.st__c[data-s]')",1)
@@ -136,6 +145,8 @@ for site in ['br','bp']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]
     url=f'{filename}?v={token}'
     title+=f'<script defer src="{url}"></script>' if filename.endswith('.js') else f'<link rel="stylesheet" href="{url}">'
+   title+='<style id="br-gift-integration">'+(OUT/'br-newyear-gift-access.css').read_text()+'</style>'
+   title+='<script>document.addEventListener("DOMContentLoaded",()=>{'+(OUT/'br-newyear-gift-access.js').read_text()+'});</script>'
   if not page and site=='bp':
    for filename in ['december-popup.css','home-promo.css','december-popup.js','bp-home-placement.css']:
     token=hashlib.sha256((OUT/filename).read_bytes()).hexdigest()[:10]

@@ -1,0 +1,62 @@
+<section class="brg" id="brg">
+  <div class="brg__snow"></div>
+  <div class="brg__closed">
+    <div class="brg__scene brg__scene--wiggle" aria-hidden="true">
+      <div class="brg__shadow"></div>
+      <!-- корпус -->
+      <svg class="brg__body" viewBox="0 0 280 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="bgBody" x1="0" x2="1"><stop offset="0" stop-color="#25c592"/><stop offset=".5" stop-color="#2cd5a0"/><stop offset="1" stop-color="#1fb987"/></linearGradient>
+          <linearGradient id="bgRib" x1="0" x2="1"><stop offset="0" stop-color="#123f32"/><stop offset=".45" stop-color="#23715a"/><stop offset=".55" stop-color="#2a7f65"/><stop offset="1" stop-color="#123f32"/></linearGradient>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#fff" opacity=".35"/><circle cx="16" cy="16" r="1.4" fill="#fff" opacity=".25"/></pattern>
+        </defs>
+        <rect x="14" y="0" width="252" height="200" rx="8" fill="url(#bgBody)"/>
+        <rect x="14" y="0" width="252" height="200" rx="8" fill="url(#dots)"/>
+        <rect x="14" y="0" width="252" height="16" fill="#000" opacity=".08"/>
+        <rect x="122" y="0" width="36" height="200" fill="url(#bgRib)"/>
+        <rect x="14" y="84" width="252" height="30" fill="url(#bgRib)" opacity=".96"/>
+      </svg>
+      <!-- крышка -->
+      <svg class="brg__lid" viewBox="0 0 280 70" preserveAspectRatio="none">
+        <defs><linearGradient id="bgLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0ae"/><stop offset="1" stop-color="#22bf8d"/></linearGradient></defs>
+        <rect x="0" y="6" width="280" height="62" rx="9" fill="url(#bgLid)"/>
+        <rect x="0" y="6" width="280" height="62" rx="9" fill="url(#dots)"/>
+        <rect x="0" y="58" width="280" height="10" rx="4" fill="#000" opacity=".1"/>
+        <rect x="122" y="6" width="36" height="62" fill="url(#bgRib)"/>
+      </svg>
+      <!-- бант -->
+      <svg class="brg__bow" viewBox="0 0 280 96">
+        <defs>
+          <radialGradient id="bgLoop" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#2f8a6d"/><stop offset=".6" stop-color="#1d5e48"/><stop offset="1" stop-color="#0f3a2d"/></radialGradient>
+        </defs>
+        <!-- хвосты -->
+        <path d="M134 74 C118 92 104 96 92 104 L104 108 L110 120 C122 104 132 92 140 78Z" fill="#17503f"/>
+        <path d="M146 74 C162 92 176 96 188 104 L176 108 L170 120 C158 104 148 92 140 78Z" fill="#17503f"/>
+        <!-- петли -->
+        <path d="M140 70 C112 34 64 20 58 46 C52 72 104 84 140 74Z" fill="url(#bgLoop)"/>
+        <path d="M140 70 C168 34 216 20 222 46 C228 72 176 84 140 74Z" fill="url(#bgLoop)"/>
+        <path d="M134 68 C114 46 82 36 76 50 C88 44 112 52 134 70Z" fill="#fff" opacity=".18"/>
+        <path d="M146 68 C166 46 198 36 204 50 C192 44 168 52 146 70Z" fill="#fff" opacity=".12"/>
+        <!-- узел -->
+        <ellipse cx="140" cy="72" rx="15" ry="12" fill="#23715a"/>
+        <ellipse cx="136" cy="68" rx="6" ry="4" fill="#fff" opacity=".22"/>
+      </svg>
+      <span class="brg__tag">С Новым годом!</span>
+    </div>
+    <div class="brg__copy">
+      <h2 class="brg__title">Новый год<br>и каникулы</h2>
+      <p class="brg__lead">Мы приготовили для вас подарок — откройте, чтобы узнать, что внутри.</p>
+      <button class="brg__btn" type="button" aria-expanded="false" aria-controls="brg-open">Открыть подарок →</button>
+    </div>
+  </div>
+  <div class="brg__conf" aria-hidden="true"></div>
+  <div class="brg__open" id="brg-open">
+    <img src="REPLACE_WITH_CURRENT_NG_PHOTO" data-note="Codex: подставить текущее фото НГ-блока из br.html" alt="Ресторан «Берёзовой рощи» зимой, украшенный гирляндами" loading="lazy" width="600" height="440" onerror="this.style.background='#cfe7dc'">
+    <div class="brg__open-txt">
+      <h2 class="brg__title">Новый год<br>и каникулы</h2>
+      <p>Новогодний заезд с 31 декабря по 3 января. Январские каникулы — с 3 января.</p>
+      <p class="brg__accent">В новогодний заезд — лотерея и подарки в каждом доме.</p>
+      <a class="brg__btn brg__btn--a" href="/new-year">Посмотреть заезды →</a>
+    </div>
+  </div>
+</section>

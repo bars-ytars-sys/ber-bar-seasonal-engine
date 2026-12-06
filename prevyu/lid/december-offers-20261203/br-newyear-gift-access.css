@@ -1,0 +1,2 @@
+/* Fit the prototype's padded 100% buttons inside their original columns. */
+.br-gift-slot .brg__btn {box-sizing:border-box;max-width:100%}

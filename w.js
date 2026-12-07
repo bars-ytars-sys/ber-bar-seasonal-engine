@@ -809,3 +809,42 @@ if (location.hostname === "ecobr.ru") {
   `;
   document.head.append(styles);
 })();
+
+(() => {
+  // 07.12: on a house page the «здесь» after «ПРОВЕРИТЬ ДАТЫ» opens Bnovo with this house only; home house-choice photo opens the house.
+  if (location.hostname !== 'ecobr.ru') return;
+  const rooms = {"baus-1":509613,"aframe-white":385866,"sfera":385875,"bariloche":653512,"panorama":629588,"holidayhouse":438674,"scandi":615528,"aframe-luxe-black":385863,"aframe-luxe-white":385864,"house-1":385867,"chalet":617543,"aframe-black":385865,"aframe-neo":390169,"house-2":385868,"house-3":385869,"house-4":385870,"barn-1":385871,"barn-4":385872,"barn-2":385873,"barn-3":385874,"baus-2":509614,"baus-3":580069};
+  const slug = location.pathname.match(/^\/doma\/([a-z0-9-]+)\/?$/)?.[1];
+  const run = () => {
+    if (rooms[slug]) {
+      // The button already gets onlyrooms from the page's own repair script; give the «здесь» right after it the same target.
+      let button = false;
+      for (const a of document.querySelectorAll('a[href]')) {
+        if (!['ecobr.ru', 'www.ecobr.ru'].includes(a.hostname) || a.pathname.replace(/\/$/, '') !== '/booking') continue;
+        const label = a.textContent.replace(/\s+/g, ' ').trim();
+        if (!button && label === 'ПРОВЕРИТЬ ДАТЫ') button = true;
+        else if (button && label === 'здесь') { a.href = 'https://ecobr.ru/booking?onlyrooms=' + rooms[slug]; break; }
+      }
+    }
+    const rec = location.pathname === '/' && document.getElementById('rec2851363001');
+    if (!rec) return;
+    const pages = {'барилоче': 'bariloche', 'сканди': 'scandi', 'панорама': 'panorama', 'шале': 'chalet', 'сфера': 'sfera', 'холидей хаус': 'holidayhouse'};
+    let current = 'барилоче';
+    rec.addEventListener('click', event => {
+      const tab = event.target.closest('[data-elem-type="button"]');
+      if (tab) {
+        const name = tab.textContent.trim().toLowerCase();
+        if (name && !/посмотреть/.test(name)) current = name;
+        return;
+      }
+      const shape = event.target.closest('[data-elem-type="shape"]');
+      const atom = shape?.querySelector('.tn-atom');
+      if (!atom || shape.getBoundingClientRect().width < 150 || !/url\(/.test(getComputedStyle(atom).backgroundImage)) return;
+      location.href = pages[current] ? '/doma/' + pages[current] : '/doma';
+    });
+    const style = document.createElement('style');
+    style.textContent = '#rec2851363001 [data-elem-type="shape"] .tn-atom{cursor:pointer}';
+    document.head.append(style);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

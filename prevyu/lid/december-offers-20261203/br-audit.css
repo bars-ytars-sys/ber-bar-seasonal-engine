@@ -5,7 +5,7 @@
 #br-home-benefits .aud-trust{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 #br-home-benefits .aud-trust a{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px!important;gap:0!important;border-radius:999px;background:rgba(16,36,29,.55);border:1px solid rgba(255,255,255,.28);color:#fff!important;font:500 13px/1.25 TildaSans,Arial,sans-serif;text-decoration:none;backdrop-filter:blur(6px)}
 #br-home-benefits .aud-trust b{color:#ffd45c;font-weight:700;margin-right:4px}
-#rec1729326481 .demo-ny-link,#br-home-house-options,#rec4153838101,[data-br-slot="rec4153838101"]{display:none!important}
+#rec1729326481 .demo-ny-link,#br-home-house-options,#br-home-spa,#rec4153838101,[data-br-slot="rec4153838101"]{display:none!important}
 .aud-booking-note{margin:6px 0 14px;font:500 15px/1.35 TildaSans,Arial,sans-serif;color:#126550;text-align:center}
 .aud-h2{margin:0 0 18px;font:700 clamp(24px,3.2vw,44px)/1.1 DespairDisplay,TildaSans,Arial,sans-serif;text-transform:uppercase;color:#1a1b19}
 .aud-lead{margin:-8px 0 18px;font:400 16px/1.45 TildaSans,Arial,sans-serif;color:#6c7370}
@@ -41,4 +41,18 @@
   .aud-scen__d{font-size:14px}
   .aud-rev__frame{height:520px}
   .aud-rev__all{display:flex;justify-content:center}
+}
+.aud-hidden{display:none!important}
+.aud-pick{max-width:1280px;margin:0 auto;padding:36px clamp(16px,4.2vw,60px);box-sizing:border-box}
+.aud-pick__card{padding:clamp(24px,4vw,48px);border-radius:16px;background:linear-gradient(135deg,#e6f9f1,#f4f6fb);box-shadow:0 12px 26px -20px rgba(23,37,47,.5)}
+.aud-pick__card .aud-lead{margin:0 0 22px;max-width:620px;color:#4c5551}
+.aud-pick__actions{display:flex;flex-wrap:wrap;gap:12px}
+.aud-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:10px;border:2px solid #2ed8a3;background:#fff;color:#1a1b19!important;font:700 15px/1.2 TildaSans,Arial,sans-serif;text-decoration:none}
+.aud-btn--main{background:#2ed8a3;font:700 15px/1.2 DespairDisplay,TildaSans,Arial,sans-serif;text-transform:uppercase}
+@media (max-width:700px){
+  .aud-pick{padding:28px 16px}
+  .aud-pick__actions{flex-direction:column}
+  #br-home-start .brx__row{display:flex!important;justify-content:center!important;width:100%!important}
+  #br-home-start .brx__cta{flex:1 1 100%!important;width:100%!important;max-width:none!important;display:flex!important;justify-content:center!important;text-align:center!important}
+  #br-home-benefits .aud-trust{justify-content:center}
 }

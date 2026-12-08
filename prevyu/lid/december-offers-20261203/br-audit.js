@@ -87,40 +87,51 @@
     s.id = 'aud-reviews';
     s.innerHTML = `<h2 class="aud-h2">5,0 на Яндекс Картах — больше 1&nbsp;400 оценок гостей</h2>
       <p class="aud-lead">Отзывы показываем с Яндекс Карт как есть, без правок.</p>
-      <div class="aud-rev__frame"><iframe src="https://yandex.ru/maps-reviews-widget/91160063546?comments" title="Отзывы гостей на Яндекс Картах" loading="lazy"></iframe></div>
-      <a class="aud-rev__all" href="${REVIEWS}" target="_blank" rel="noopener">Все отзывы на Яндекс Картах ↗</a>`;
+      <div class="aud-rev__frame"><iframe src="https://yandex.ru/maps-reviews-widget/91160063546?comments" title="Отзывы гостей на Яндекс Картах" loading="lazy"></iframe></div>`;
     after.after(s);
     return s;
   }
 
   function form(after) {
-    const rec = document.getElementById('rec2056178221');
-    if (!rec || !after || rec.dataset.audit) return;
-    rec.dataset.audit = '1';
-    const set = (id, text) => { const a = rec.querySelector(`[data-elem-id="${id}"] .tn-atom`); if (a) a.textContent = text; };
-    set('1765741865672', 'Подберём дом');
-    set('1766949103715000002', 'за вас');
-    set('1765891861001000001', 'Скажите, когда и сколько вас — менеджер предложит свободные дома');
-    after.after(rec);
+    // Tilda's zero-block form breaks between breakpoints once its texts change; a plain card leads to the working callback popup.
+    if (!after || $('#aud-pick')) return;
+    document.getElementById('rec2056178221')?.classList.add('aud-hidden');
+    const s = el('section', 'aud-pick');
+    s.id = 'aud-pick';
+    s.innerHTML = `<div class="aud-pick__card">
+      <h2 class="aud-h2">Не хотите выбирать из 22 домов? Подберём за вас</h2>
+      <p class="aud-lead">Скажите, когда и сколько вас. Отдел бронирования работает с 9:00 до 24:00 и предложит свободные дома с ценами.</p>
+      <div class="aud-pick__actions">
+        <a class="aud-btn aud-btn--main" href="#zayavka" role="button" aria-haspopup="dialog">Подобрать дом</a>
+        <a class="aud-btn" href="https://t.me/ecobazabr" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="aud-btn" href="tel:+74951202008">+7 (495) 120-20-08</a>
+      </div></div>`;
+    after.after(s);
   }
 
   function contacts() {
-    for (const t of document.querySelectorAll('.t396__elem[data-elem-type="text"] .tn-atom')) {
-      const s = t.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
-      if (s === 'ваше личное пространство восстановления') t.textContent = 'Как добраться: 40 минут от Москвы';
-    }
+    const atoms = [...document.querySelectorAll('.t396__elem[data-elem-type="text"] .tn-atom')];
+    const first = atoms.find(t => t.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'ваше личное пространство');
+    const second = atoms.find(t => t.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'восстановления');
+    if (first && second) { first.textContent = '40 минут от Москвы'; second.closest('.t396__elem').style.display = 'none'; }
   }
 
   function run() {
     hero(); header(); booking(); houses(); contacts();
     const layout = $('#br-home-layout');
     if (!layout) return;
-    // Offers keep the owner's place right before «Наши дома»; scenarios go straight after the date search.
+    // Order from the audit: dates → scenarios → houses → reviews → activities → offers → form → map.
     const scen = scenarios();
-    const offers = $('#br-home-offers');
-    if (scen && offers) scen.after(offers, $('[data-br-slot="rec3546311701"], #rec3546311701'));
-    const rev = reviews($('#br-home-houses'));
-    form(layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg') || rev);
+    const houseBlock = $('#br-home-houses');
+    if (scen && houseBlock) scen.after(houseBlock);
+    const rev = reviews(houseBlock);
+    const activities = layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg');
+    if (rev && activities) rev.after(activities);
+    const offers = $('#br-home-offers'), cards = $('[data-br-slot="rec3546311701"], #rec3546311701');
+    const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha');
+    const tail = activities || rev;
+    if (tail && offers && cards) tail.after(offers, cards, ...[ny, programs].filter(Boolean));
+    form(programs || cards);
     document.documentElement.classList.add('aud-on');
   }
   const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks

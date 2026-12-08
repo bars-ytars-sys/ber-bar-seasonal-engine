@@ -695,7 +695,12 @@ if (__DecemberSource.hostname === "ecobr.ru") {
     @media(min-width:700px) {#br-home-layout #programmy-otdyha {padding:28px clamp(20px,4.2vw,60px)} .br-offer-teaser__card>img {object-position:center 18%}}
   `;
   document.head.append(styles);
-  categories.after(programs, offers, offerCards);
+  categories.after(programs);
+  // 08.12: phones first — the offers sit right after «Наши дома», the New Year block before it.
+  const houses = layout.querySelector('#br-home-houses');
+  if (houses) houses.after(offers, offerCards); else programs.after(offers, offerCards);
+  const newYear = layout.querySelector('#br-home-newyear');
+  if (houses && newYear) houses.before(newYear);
 
   const photo = programs.querySelector('img');
   const loadPhoto = () => { photo.src = photo.dataset.src; };

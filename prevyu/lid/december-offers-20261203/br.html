@@ -910,7 +910,7 @@ mo.disconnect();
 var карта = document.querySelector('[data-bb-tip]');
 карта = карта && карта.closest('.r');
 if (!карта) { вернуть(); return; }
-if (карта.id === 'rec2856176101' && window.matchMedia('(max-width: 639px)').matches) { document.addEventListener('bb-karta-otkryta', вернуть); return; }
+if (карта.id === 'rec2856176101' && window.matchMedia('(max-width: 639px)').matches) { document.addEventListener('bb-karta-otkryta', вернуть); карта.addEventListener('pointerdown', вернуть, true); карта.addEventListener('touchstart', вернуть, {capture: true, passive: true}); return; } // 08.12: on /kartabr nobody sends bb-karta-otkryta
 var io = new IntersectionObserver(function (з) { if (з.some(function (x) { return x.isIntersecting; })) { io.disconnect(); вернуть(); } }, { rootMargin: '1000px 0px' });
 io.observe(карта);
 }

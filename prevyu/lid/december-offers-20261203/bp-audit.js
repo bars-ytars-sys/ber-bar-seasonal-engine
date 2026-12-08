@@ -90,9 +90,21 @@
     const grid = wrap.querySelector('.bo-grid');
     // Owner 08.12: the tub card is off; breakfasts · winter fun (centre) · New Year holidays in place of the tub card (20:05).
     if (warm) warm.classList.add('aud-hidden');
-    if (grid) { [food, fun, ny].filter(Boolean).forEach(c => grid.append(c)); }
+    if (grid) { [food, fun].filter(Boolean).forEach(c => grid.append(c)); grid.classList.add('aud-two'); }
     for (const b of wrap.querySelectorAll('.bo-btn')) if (/Выбрать даты/.test(b.textContent)) b.textContent = 'Цены на мои даты';
-    return wrap.closest('.t-rec');
+    const rec = wrap.closest('.t-rec');
+    // Owner 08.12 22:20: only the holidays card goes below the houses; breakfasts and winter fun stay under the first screen.
+    let hol = null;
+    if (rec && ny) {
+      hol = rec.cloneNode(true);
+      hol.id = 'aud-holidays';
+      for (const c of hol.querySelectorAll('.bo-card:not(#bo-new-year)')) c.remove();
+      hol.querySelector('.bo-grid')?.classList.add('aud-one');
+      for (const pic of hol.querySelectorAll('[data-bo-img]')) pic.style.backgroundImage = `url("${pic.dataset.boImg}")`;
+      ny.remove();
+    }
+    offers.holidays = hol;
+    return rec;
   }
 
   function scenarios() {
@@ -181,11 +193,12 @@
     if (document.documentElement.classList.contains('aud-on')) return;
     const heroRec = $('#rec5032272401'), stripRec = $('#rec684880488');
     if (!heroRec || !stripRec) return;
-    // Order: first screen → dates and houses → season offers (owner 08.12 21:36: houses higher, offers below them) →
+    // Order: first screen → breakfasts & winter fun → dates and houses → January holidays card (owner 08.12) →
     // «Как хотите отдохнуть?» → what is included → baths & programs → map → about → «Подберём» → reviews → contacts/FAQ.
     const offersRec = offers();
+    if (offersRec) heroRec.after(offersRec);
     const tiles = scenarios(), inc = included();
-    stripRec.after(...[offersRec, tiles, inc].filter(Boolean));
+    stripRec.after(...[offers.holidays, tiles, inc].filter(Boolean));
     const form = $('#rec1249647481'), p = pick();
     // Owner video 08.12 (2:46–3:00): «Подберём дом» goes up, right before «О базе отдыха».
     const about = $('#rec1185039396');

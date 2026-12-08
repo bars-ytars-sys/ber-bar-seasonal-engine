@@ -60,8 +60,8 @@
     const tiles = [
       ['Вдвоём', 'Романтика на двоих', 'Баусы, А-фреймы и Сфера: панорамные окна, чан у дома по желанию, ужин в ресторане.', 12100, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.couple, 'media/br-romantic-horses-640.webp'],
       ['С детьми', 'Семьёй на выходные', 'Хаусы, Шале, Холидей хаус. Ферма с животными, SPA с бассейном, детям до 14 лет — 50%.', 11000, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.family, 'media/br-scen-family-800.webp'],
-      ['Компанией', 'Друзья, 6–8 человек', 'Барнхаусы, Сканди, Барилоче, Панорама. Большой дом, где хватит места всем.', 14300, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.company, A + 'barn-2-warm.webp'],
-      ['Праздник', 'День рождения, девичник', 'Готовые пакеты «День рождения» и «Девичник». Подберём дом под число гостей.', 9000, 'пакет + проживание', 'site/br/vip-programmy.html', A + 'br-birthday.webp']
+      ['Компанией', 'Друзья, 6–8 человек', 'Барнхаусы, Сканди, Барилоче, Панорама. Большой дом, где хватит места всем.', 14300, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.company, A + 'winter-new-year-holiday-table.webp'],
+      ['Праздник', 'День рождения, девичник', 'Готовые пакеты «День рождения» и «Девичник». Подберём дом под число гостей.', 9000, 'пакет + проживание', 'site/br/vip-programmy.html', A + 'winter-birthday-panoramic.webp']
     ];
     const s = el('section', 'aud-scen');
     s.id = 'aud-scenarios';
@@ -121,7 +121,7 @@
     hero(); header(); booking(); houses(); contacts();
     const layout = $('#br-home-layout');
     if (!layout) return;
-    // Order: dates → scenarios → houses → activities → offers → form → map → reviews (owner 08.12).
+    // Order: dates → scenarios → houses → activities → offers → programs → map → form → Yandex reviews (owner 08.12).
     const scen = scenarios();
     const houseBlock = $('#br-home-houses');
     if (scen && houseBlock) scen.after(houseBlock);
@@ -131,9 +131,11 @@
     const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha');
     const tail = activities || houseBlock;
     if (tail && offers && cards) tail.after(offers, cards, ...[ny, programs].filter(Boolean));
-    form(programs || cards);
-    // Owner 08.12: reviews from Yandex Maps go to the very bottom, after the territory map.
-    reviews($('#br-home-map') || $('#aud-pick'));
+    // Owner 08.12: the territory map stays where it was (right after the programs), Yandex Maps reviews go last.
+    const map = $('#br-home-map');
+    if (map && (programs || cards)) (programs || cards).after(map);
+    form(map || programs || cards);
+    reviews($('#aud-pick') || map);
     document.documentElement.classList.add('aud-on');
   }
   const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks

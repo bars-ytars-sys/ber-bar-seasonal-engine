@@ -121,18 +121,19 @@
     hero(); header(); booking(); houses(); contacts();
     const layout = $('#br-home-layout');
     if (!layout) return;
-    // Order from the audit: dates → scenarios → houses → reviews → activities → offers → form → map.
+    // Order: dates → scenarios → houses → activities → offers → form → map → reviews (owner 08.12).
     const scen = scenarios();
     const houseBlock = $('#br-home-houses');
     if (scen && houseBlock) scen.after(houseBlock);
-    const rev = reviews(houseBlock);
     const activities = layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg');
-    if (rev && activities) rev.after(activities);
+    if (houseBlock && activities) houseBlock.after(activities);
     const offers = $('#br-home-offers'), cards = $('[data-br-slot="rec3546311701"], #rec3546311701');
     const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha');
-    const tail = activities || rev;
+    const tail = activities || houseBlock;
     if (tail && offers && cards) tail.after(offers, cards, ...[ny, programs].filter(Boolean));
     form(programs || cards);
+    // Owner 08.12: reviews from Yandex Maps go to the very bottom, after the territory map.
+    reviews($('#br-home-map') || $('#aud-pick'));
     document.documentElement.classList.add('aud-on');
   }
   const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks

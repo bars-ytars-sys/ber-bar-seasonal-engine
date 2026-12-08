@@ -33,6 +33,9 @@ PATCHES = [
     (TOP30, ''),
     ('<a href="https://barskie-polya.ru/split" class="bp-hero__medal"',
      '<span class="bp-hero__medal aud-cancel"><strong>Отмена</strong><small>бесплатно за 7 дней</small></span><a href="https://barskie-polya.ru/split" class="bp-hero__medal"'),
+    # Owner 08.12: «Хорошее место» three years in a row.
+    ('aria-label="Хорошее место Яндекса, 2026"', 'aria-label="Хорошее место Яндекса 2024, 2025 и 2026"'),
+    ('<strong>Хорошее место</strong><small>2026</small>', '<strong>Хорошее место</strong><small>2024 · 2025 · 2026</small>'),
     # Corner pop-up removed (owner 08.12: «убери попап», most guests are on phones).
     ('<link rel="stylesheet" href="bp-corner-promo.css?v=e316c6ad2b">', ''),
     ('<script defer src="bp-corner-promo.js?v=5ac89b72f9"></script>', ''),

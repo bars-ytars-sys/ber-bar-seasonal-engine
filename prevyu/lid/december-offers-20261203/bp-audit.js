@@ -54,11 +54,10 @@
   }
 
   function header() {
-    for (const a of document.querySelectorAll('#rec1185050691 .demo-ny-link')) a.classList.add('aud-hidden');
+    // Owner 08.12: the New Year button stays in the header (the only place New Year is mentioned).
     for (const t of document.querySelectorAll('#rec1185050691 .tn-atom__button-text, #rec1185050691 .tn-atom')) {
       const s = norm(t.textContent).toUpperCase();
       if (t.children.length) continue;
-      if (s === 'НОВЫЙ ГОД') (t.closest('a') || t).classList.add('aud-hidden');
       if (s === 'ПРОВЕРИТЬ ДАТЫ И ЗАБРОНИРОВАТЬ') t.textContent = 'Цены на мои даты';
     }
     const book = $('#rec1185050691 .demo-ny-mobile-book');
@@ -79,12 +78,13 @@
       food.id = 'aud-breakfast';
       food.querySelector('.bo-t').textContent = 'Уютные завтраки';
       const d = food.querySelectorAll('.bo-d');
-      if (d[0]) d[0].innerHTML = 'До 31 декабря завтрак на двоих включён в стоимость проживания — для всех гостей, в любые дни. Привезём его к дому к удобному часу.';
+      if (d[0]) d[0].innerHTML = 'Весь декабрь завтрак на двоих включён в стоимость проживания — для всех новых заездов, в любые дни. Привезём его к дому к удобному часу.';
       if (d[1]) d[1].remove();
       const pic = food.querySelector('.bo-pic');
       if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.style.backgroundPosition = '50% 72%'; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
       const b = food.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
     }
+    if (warm) { const d = warm.querySelectorAll('.bo-d'); if (d[1]) d[1].innerHTML = '<strong>В декабре при бронировании от 2 ночей в будни — классический чан в подарок.</strong>'; }
     if (ny) ny.classList.add('aud-hidden');
     const grid = wrap.querySelector('.bo-grid');
     if (grid) [food, fun, warm].filter(Boolean).forEach(c => grid.append(c));
@@ -125,7 +125,7 @@
           <li>Народные костюмы для фотосессии</li>
         </ul></div>
         <div class="aud-inc__col aud-inc__col--extra"><h3>По желанию, за доплату</h3><ul>
-          <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}. <b>В будни от 2 суток классический чан в подарок</b> («Согревающие будни»)</li>
+          <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}. <b>В декабре в будни от 2 ночей классический чан в подарок</b> («Согревающие будни»)</li>
           <li>Баня или сауна у дома — от ${rub(6000)} за 4 часа (Шале с купелью — ${rub(7000)})</li>
           <li>Обед и ужин с доставкой к дому, меню по QR-коду</li>
           <li>Программы «Свидание года», «Полная перезагрузка», оформление дома</li>

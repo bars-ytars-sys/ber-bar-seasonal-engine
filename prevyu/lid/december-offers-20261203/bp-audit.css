@@ -1,7 +1,6 @@
 /* БП audit demo (08.12): only for bp-audit.html. Fonts and colours of the live site. */
 .aud-hidden{display:none!important}
 /* Header: no New Year button (sold out); phones get a one-row header, «Забронировать» lives in the bottom bar. */
-#rec1185050691 .demo-ny-link{display:none!important}
 /* First screen */
 #bp-production-hero .bp-calm__title{max-width:13ch}
 #bp-production-hero .bp-calm__lead{max-width:560px}
@@ -46,11 +45,8 @@
 @media (max-width:980px){#rec1798395461{display:none!important}}
 /* Phones: one-row header — the second row (New Year + «Забронировать») goes, booking stays in the bottom bar. */
 /* Phones: iOS Safari stops painting the Tilda header without its second row (checked in the iPhone simulator 08.12),
-   so the row stays, with one full-width «Цены на мои даты» instead of «Новый год» + «Забронировать». */
+   so the row stays: «Новый год» + «Цены на мои даты» (owner 08.12 keeps the New Year button). */
 @media (max-width:639px){
-  #rec1185050691 .demo-ny-mobile a:not(.demo-ny-mobile-book){display:none!important}
-  #rec1185050691 .demo-ny-mobile{grid-template-columns:1fr!important}
-  #rec1185050691 .demo-ny-mobile-book{grid-column:1/-1!important;flex:1 1 100%!important;width:100%!important;max-width:none!important}
 }
 @media (max-width:1023px){.aud-scen__grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){

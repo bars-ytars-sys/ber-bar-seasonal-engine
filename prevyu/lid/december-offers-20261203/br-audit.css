@@ -56,3 +56,4 @@
   #br-home-start .brx__cta{flex:1 1 100%!important;width:100%!important;max-width:none!important;display:flex!important;justify-content:center!important;text-align:center!important}
   #br-home-benefits .aud-trust{justify-content:center}
 }
+#br-home-benefits,#br-home-benefits .aud-trust,#br-home-benefits .aud-trust li{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important;min-height:0!important}

@@ -180,12 +180,11 @@
     if (document.documentElement.classList.contains('aud-on')) return;
     const heroRec = $('#rec5032272401'), stripRec = $('#rec684880488');
     if (!heroRec || !stripRec) return;
-    // Order (audit p.12, kept close to the current page): first screen → season offers → dates and houses →
-    // «Как хотите отдохнуть?» → what is included → guest reviews → baths & programs → map → about → «Подберём» → contacts/FAQ.
+    // Order: first screen → dates and houses → season offers (owner 08.12 21:36: houses higher, offers below them) →
+    // «Как хотите отдохнуть?» → what is included → baths & programs → map → about → «Подберём» → reviews → contacts/FAQ.
     const offersRec = offers();
-    if (offersRec) heroRec.after(offersRec);
     const tiles = scenarios(), inc = included();
-    stripRec.after(...[tiles, inc].filter(Boolean));
+    stripRec.after(...[offersRec, tiles, inc].filter(Boolean));
     const form = $('#rec1249647481'), p = pick();
     if (form && p) { form.classList.add('aud-hidden'); form.after(p); }
     // Owner 08.12: guest reviews go right before the contacts (after «Подберём дом»).

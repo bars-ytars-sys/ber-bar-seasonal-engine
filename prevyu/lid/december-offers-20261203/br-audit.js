@@ -29,7 +29,7 @@
     // The brand keywords stay inside the H1 as a small first line.
     h1.innerHTML = '<span class="aud-eyebrow">База отдыха «Берёзовая роща» · Подмосковье</span><span class="aud-h1">Свой дом в&nbsp;берёзовой роще, в&nbsp;40&nbsp;минутах от&nbsp;Москвы</span>';
     const sub = $('#br-home-start .brx__sub');
-    if (sub) sub.innerHTML = '22 дизайнерских дома, SPA с&nbsp;бассейном, ресторан и&nbsp;ферма. В&nbsp;будни от&nbsp;11&nbsp;000&nbsp;₽ за&nbsp;ночь.';
+    if (sub) sub.innerHTML = '22 дизайнерских дома, SPA с&nbsp;бассейном, ресторан и&nbsp;ферма. В&nbsp;будни от&nbsp;9&nbsp;000&nbsp;₽ за&nbsp;ночь.';
     const cta = $('#br-home-start .brx__cta'); if (cta) cta.textContent = 'Цены на мои даты';
     const ghost = $('#br-home-start .brx__ghost'); if (ghost) ghost.textContent = 'Подобрать дом';
     const aside = $('#br-home-benefits');
@@ -51,7 +51,7 @@
   function booking() {
     const title = $('#br-home-booking-title');
     if (!title || $('.aud-booking-note')) return;
-    title.after(el('p', 'aud-booking-note', 'В&nbsp;будни от&nbsp;11&nbsp;000&nbsp;₽ за&nbsp;ночь · предоплата 50%, можно частями'));
+    title.after(el('p', 'aud-booking-note', 'В&nbsp;будни от&nbsp;9&nbsp;000&nbsp;₽ за&nbsp;ночь · предоплата 50%, можно частями'));
   }
 
   function scenarios() {

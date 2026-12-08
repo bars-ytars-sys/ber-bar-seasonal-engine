@@ -114,7 +114,7 @@
     const atoms = [...document.querySelectorAll('.t396__elem[data-elem-type="text"] .tn-atom')];
     const first = atoms.find(t => t.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'ваше личное пространство');
     const second = atoms.find(t => t.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'восстановления');
-    if (first && second) { first.textContent = '40 минут от Москвы'; second.closest('.t396__elem').style.display = 'none'; }
+    if (first && second) { first.textContent = '40 минут от Москвы'; { const e = second.closest('.t396__elem'); e.classList.add('aud-hidden'); e.style.setProperty('display', 'none', 'important'); } }
   }
 
   function run() {
@@ -122,17 +122,17 @@
     const layout = $('#br-home-layout');
     if (!layout) return;
     // Order as in br.html (owner 08.12): dates → offers → houses → New Year → activities → programs → map;
-    // audit blocks in between: scenarios before houses, Yandex reviews under activities, «Подберём» after the map.
+    // audit blocks in between: scenarios before houses, «Подберём» after the map, then Yandex reviews.
     const offers = $('#br-home-offers'), cards = $('[data-br-slot="rec3546311701"], #rec3546311701');
     const booking = $('#br-home-booking'), houseBlock = $('#br-home-houses');
     const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha'), map = $('#br-home-map');
     const activities = layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg');
     const seq = [offers, cards, scenarios(), houseBlock, ny, activities].filter(Boolean);
     if (booking) booking.after(...seq);
-    const rev = reviews(activities || houseBlock);
-    if (rev && programs) rev.after(programs);
     if (map && programs) programs.after(map);
     form(map || programs);
+    // Owner 08.12: Yandex Maps reviews right after «Подберём за вас», before «40 минут от Москвы».
+    reviews($('#aud-pick') || map || programs);
     document.documentElement.classList.add('aud-on');
   }
   const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks

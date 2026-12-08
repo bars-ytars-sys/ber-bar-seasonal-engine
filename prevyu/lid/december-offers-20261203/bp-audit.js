@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  { const v = new URLSearchParams(location.search).get('hdr'); if (v) document.documentElement.dataset.hdr = v; }
   // БП audit demo (08.12): changes from the site audit, layered over the December home demo (bp.html).
   // Owner 08.12: breakfast for two included all December for new check-ins; the tub is never «included» (tub gift card is off for now).
   const A = '../../../demo/assets/';

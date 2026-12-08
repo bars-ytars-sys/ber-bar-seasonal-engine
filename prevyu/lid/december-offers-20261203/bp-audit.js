@@ -77,7 +77,7 @@
       food.id = 'aud-breakfast';
       food.querySelector('.bo-t').textContent = 'Уютные завтраки';
       const d = food.querySelectorAll('.bo-d');
-      if (d[0]) d[0].innerHTML = 'Весь декабрь завтрак на двоих включён в стоимость проживания — для всех новых заездов, в любые дни. Привезём его к дому к удобному часу.';
+      if (d[0]) d[0].innerHTML = 'Просыпайтесь без спешки, любуйтесь зимним лесом — а завтрак мы доставим прямо в домик!<br><br>До 31 декабря завтрак на двоих включён в стоимость проживания для всех гостей — и в будни, и в выходные.';
       if (d[1]) d[1].remove();
       const pic = food.querySelector('.bo-pic');
       if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.style.backgroundPosition = '50% 72%'; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }

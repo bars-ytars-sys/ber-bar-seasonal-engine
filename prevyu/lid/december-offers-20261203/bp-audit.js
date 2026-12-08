@@ -76,7 +76,7 @@
       if (d[0]) d[0].innerHTML = 'До 31 декабря завтрак на двоих включён в стоимость проживания. Привезём его к дому к удобному часу — вам остаётся выспаться и выйти к зимнему лесу.';
       if (d[1]) d[1].innerHTML = `<strong>Будни от ${rub(MIN)} за ночь, завтрак для двоих уже в цене.</strong> Чан и баня — по желанию, за доплату.`;
       const pic = warm.querySelector('.bo-pic');
-      if (pic) { const u = W + 'veranda-dining-winter.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.setAttribute('aria-label', 'Зимняя веранда «Барских полей» с накрытыми столами'); }
+      if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
       const b = warm.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
     }
     if (ny) {
@@ -184,10 +184,11 @@
     if (offersRec) heroRec.after(offersRec);
     const tiles = scenarios(), inc = included();
     stripRec.after(...[tiles, inc].filter(Boolean));
-    const reviews = ['rec1185039536', 'rec1185039546', 'rec1185039551'].map(id => document.getElementById(id)).filter(Boolean);
-    if (inc && reviews.length) inc.after(...reviews);
     const form = $('#rec1249647481'), p = pick();
     if (form && p) { form.classList.add('aud-hidden'); form.after(p); }
+    // Owner 08.12: guest reviews go right before the contacts (after «Подберём дом»).
+    const reviews = ['rec1185039536', 'rec1185039546', 'rec1185039551'].map(id => document.getElementById(id)).filter(Boolean);
+    if (p && reviews.length) p.after(...reviews);
     // Duplicates (audit p.12): «Здесь отдых становится особенным» carousel.
     for (const id of ['rec1534422731', 'rec1563205811']) document.getElementById(id)?.classList.add('aud-hidden');
     // Running ribbon → «Как хотите отдохнуть?» tiles (audit p.9, p.12).

@@ -34,3 +34,15 @@
 }
 /* The native BR menu label is a decorative sibling over the link hit area. */
 #t-header :is([data-elem-id="1766505019137000006"],[data-elem-id="1718876193999"]),#t-header :is([data-elem-id="1766505019137000006"],[data-elem-id="1718876193999"]) * {pointer-events:none!important}
+#br-home-romantic .dec-romantic-gift {color:#126550}
+#br-home-romantic .br-home-links {display:flex;flex-wrap:wrap;gap:0 18px}
+#offer-romantic .dec-romantic-rate strong {color:var(--accent);font-weight:700}
+#offer-romantic .dec-card-benefit {color:var(--accent)}
+#offer-romantic .dec-romantic-foot {display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:20px}
+@media (min-width:701px) {#offers-december #offer-romantic .dec-romantic-foot {margin-top:auto;padding-top:20px}}
+#offers-december #offer-romantic .dec-romantic-foot > .dec-card-details {margin:0;padding:0}
+#offer-romantic .dec-romantic-foot > .dec-card-details[open] {flex:0 0 100%}
+#offer-romantic .dec-romantic-actions {display:contents}
+#offer-romantic .dec-romantic-help {margin-left:6px}
+#offer-romantic .dec-romantic-check {display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:8px;background:var(--button-bg);color:var(--button-ink);font:600 15px/1.3 DespairDisplay,TildaSans,Arial,sans-serif;text-decoration:none}
+#offer-romantic .dec-romantic-help {color:var(--accent);font-size:15px;text-decoration:underline;text-underline-offset:3px}

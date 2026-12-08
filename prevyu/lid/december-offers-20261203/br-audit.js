@@ -121,21 +121,22 @@
     hero(); header(); booking(); houses(); contacts();
     const layout = $('#br-home-layout');
     if (!layout) return;
-    // Order: dates → scenarios → houses → activities → offers → programs → map → form → Yandex reviews (owner 08.12).
+    // Order: dates → scenarios → houses → activities → Yandex reviews → offers → programs → map → form (owner 08.12).
     const scen = scenarios();
     const houseBlock = $('#br-home-houses');
     if (scen && houseBlock) scen.after(houseBlock);
     const activities = layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg');
     if (houseBlock && activities) houseBlock.after(activities);
+    // Owner 08.12: Yandex Maps reviews right under «Чем заняться».
+    const rev = reviews(activities || houseBlock);
     const offers = $('#br-home-offers'), cards = $('[data-br-slot="rec3546311701"], #rec3546311701');
     const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha');
-    const tail = activities || houseBlock;
+    const tail = rev || activities || houseBlock;
     if (tail && offers && cards) tail.after(offers, cards, ...[ny, programs].filter(Boolean));
     // Owner 08.12: the territory map stays where it was (right after the programs), Yandex Maps reviews go last.
     const map = $('#br-home-map');
     if (map && (programs || cards)) (programs || cards).after(map);
     form(map || programs || cards);
-    reviews($('#aud-pick') || map);
     document.documentElement.classList.add('aud-on');
   }
   const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks

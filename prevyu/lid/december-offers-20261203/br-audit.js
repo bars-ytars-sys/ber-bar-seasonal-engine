@@ -1,0 +1,129 @@
+(() => {
+  'use strict';
+  // Audit demo (08.12): changes from the site audit, layered over the December home demo.
+  const A = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/';
+  const REVIEWS = 'https://yandex.ru/maps/org/beryozovaya_roshcha/91160063546/reviews/';
+  // Weekday prices per night: the same table the live site uses for its price labels.
+  const PRICES = [
+    [/ХОЛИДЕЙ/, 13200], [/НЕО|NEO/, 11000], [/А-ФРЕЙМ.*ЛЮКС|ЛЮКС.*А-ФРЕЙМ/, 14300], [/А-ФРЕЙМ/, 12100],
+    [/БАРИЛОЧЕ/, 22000], [/ПАНОРАМА/, 18000], [/СКАНДИ/, 16500], [/ШАЛЕ/, 16500],
+    [/БАРНХАУС/, 14300], [/БАУС/, 13200], [/СФЕРА/, 12100], [/ХАУС/, 11000]
+  ];
+  const price = name => {
+    const n = (name || '').toUpperCase().replace(/A/g, 'А').replace(/\s+/g, ' ');
+    return (PRICES.find(([re]) => re.test(n)) || [0, 0])[1];
+  };
+  const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const R = {
+    couple: '385866,385865,385863,385864,390169,509613,509614,580069,385875',
+    family: '385867,385868,385869,385870,617543,438674',
+    company: '385871,385873,385874,385872,615528,653512,629588'
+  };
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const $ = (s, r = document) => r.querySelector(s);
+
+  function hero() {
+    const h1 = $('#br-home-title');
+    if (!h1 || h1.dataset.audit) return;
+    h1.dataset.audit = '1';
+    // The brand keywords stay inside the H1 as a small first line.
+    h1.innerHTML = '<span class="aud-eyebrow">База отдыха «Берёзовая роща» · Подмосковье</span><span class="aud-h1">Свой дом в&nbsp;берёзовой роще, в&nbsp;40&nbsp;минутах от&nbsp;Москвы</span>';
+    const sub = $('#br-home-start .brx__sub');
+    if (sub) sub.innerHTML = '22 дизайнерских дома, SPA с&nbsp;бассейном, ресторан и&nbsp;ферма. В&nbsp;будни от&nbsp;11&nbsp;000&nbsp;₽ за&nbsp;ночь.';
+    const cta = $('#br-home-start .brx__cta'); if (cta) cta.textContent = 'Цены на мои даты';
+    const ghost = $('#br-home-start .brx__ghost'); if (ghost) ghost.textContent = 'Подобрать дом';
+    const aside = $('#br-home-benefits');
+    if (aside) aside.innerHTML = `<ul class="aud-trust">
+      <li><a href="${REVIEWS}" target="_blank" rel="noopener"><b>★ 5,0</b> · больше 1&nbsp;400 оценок на&nbsp;Яндекс Картах</a></li>
+      <li><a href="site/br/split.html">Предоплата 50% · можно частями через Сплит</a></li>
+      <li><a href="https://yandex.ru/maps/org/beryozovaya_roshcha/91160063546/" target="_blank" rel="noopener">«Хорошее место» Яндекса 5 лет подряд</a></li>
+    </ul>`;
+  }
+
+  function header() {
+    for (const t of document.querySelectorAll('#rec1729326481 .tn-atom__button-text, #rec1729326481 .tn-atom')) {
+      const s = t.textContent.replace(/\s+/g, ' ').trim().toUpperCase();
+      if (s === 'НОВЫЙ ГОД') (t.closest('.t396__elem') || t).style.display = 'none';
+      if (s === 'ПРОВЕРИТЬ ДАТЫ И ЗАБРОНИРОВАТЬ' && !t.children.length) t.textContent = 'ЦЕНЫ НА МОИ ДАТЫ';
+    }
+  }
+
+  function booking() {
+    const title = $('#br-home-booking-title');
+    if (!title || $('.aud-booking-note')) return;
+    title.after(el('p', 'aud-booking-note', 'В&nbsp;будни от&nbsp;11&nbsp;000&nbsp;₽ за&nbsp;ночь · предоплата 50%, можно частями'));
+  }
+
+  function scenarios() {
+    const after = $('#br-home-booking');
+    if (!after || $('#aud-scenarios')) return null;
+    const tiles = [
+      ['Вдвоём', 'Романтика на двоих', 'Баусы, А-фреймы и Сфера: панорамные окна, чан у дома по желанию, ужин в ресторане.', 12100, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.couple, 'media/br-romantic-horses-640.webp'],
+      ['С детьми', 'Семьёй на выходные', 'Хаусы, Шале, Холидей хаус. Ферма с животными, SPA с бассейном, детям до 14 лет — 50%.', 11000, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.family, A + 'family-farm.webp'],
+      ['Компанией', 'Друзья, 6–8 человек', 'Барнхаусы, Сканди, Барилоче, Панорама. Большой дом, где хватит места всем.', 14300, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.company, A + 'barn-2-warm.webp'],
+      ['Праздник', 'День рождения, девичник', 'Готовые пакеты «День рождения» и «Девичник». Подберём дом под число гостей.', 9000, 'пакет + проживание', 'site/br/vip-programmy.html', A + 'br-birthday.webp']
+    ];
+    const s = el('section', 'aud-scen');
+    s.id = 'aud-scenarios';
+    s.innerHTML = '<h2 class="aud-h2">Как хотите отдохнуть?</h2><div class="aud-scen__grid">' + tiles.map(([k, t, d, p, u, href, img]) =>
+      `<a class="aud-scen__tile" href="${href}"><img src="${img}" alt="" loading="lazy" decoding="async"><span class="aud-scen__body"><span class="aud-scen__k">${k}</span><span class="aud-scen__t">${t}</span><span class="aud-scen__d">${d}</span><span class="aud-scen__p"><b>от&nbsp;${rub(p)}</b> ${u}</span></span></a>`).join('') + '</div>';
+    after.after(s);
+    return s;
+  }
+
+  function houses() {
+    for (const card of document.querySelectorAll('#br-home-houses .brh-house')) {
+      if (card.querySelector('.aud-price')) continue;
+      const name = card.querySelector('.brh-card__name');
+      const p = price(name?.textContent);
+      if (p) name.after(el('p', 'aud-price', `в&nbsp;будни от&nbsp;<b>${rub(p)}</b> за&nbsp;ночь`));
+      const btn = card.querySelector('.brh-house__button'); if (btn) btn.textContent = 'Цены на мои даты';
+    }
+  }
+
+  function reviews(after) {
+    if (!after || $('#aud-reviews')) return null;
+    const s = el('section', 'aud-rev');
+    s.id = 'aud-reviews';
+    s.innerHTML = `<h2 class="aud-h2">5,0 на Яндекс Картах — больше 1&nbsp;400 оценок гостей</h2>
+      <p class="aud-lead">Отзывы показываем с Яндекс Карт как есть, без правок.</p>
+      <div class="aud-rev__frame"><iframe src="https://yandex.ru/maps-reviews-widget/91160063546?comments" title="Отзывы гостей на Яндекс Картах" loading="lazy"></iframe></div>
+      <a class="aud-rev__all" href="${REVIEWS}" target="_blank" rel="noopener">Все отзывы на Яндекс Картах ↗</a>`;
+    after.after(s);
+    return s;
+  }
+
+  function form(after) {
+    const rec = document.getElementById('rec2056178221');
+    if (!rec || !after || rec.dataset.audit) return;
+    rec.dataset.audit = '1';
+    const set = (id, text) => { const a = rec.querySelector(`[data-elem-id="${id}"] .tn-atom`); if (a) a.textContent = text; };
+    set('1765741865672', 'Подберём дом');
+    set('1766949103715000002', 'за вас');
+    set('1765891861001000001', 'Скажите, когда и сколько вас — менеджер предложит свободные дома');
+    after.after(rec);
+  }
+
+  function contacts() {
+    for (const t of document.querySelectorAll('.t396__elem[data-elem-type="text"] .tn-atom')) {
+      const s = t.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (s === 'ваше личное пространство восстановления') t.textContent = 'Как добраться: 40 минут от Москвы';
+    }
+  }
+
+  function run() {
+    hero(); header(); booking(); houses(); contacts();
+    const layout = $('#br-home-layout');
+    if (!layout) return;
+    // Offers keep the owner's place right before «Наши дома»; scenarios go straight after the date search.
+    const scen = scenarios();
+    const offers = $('#br-home-offers');
+    if (scen && offers) scen.after(offers, $('[data-br-slot="rec3546311701"], #rec3546311701'));
+    const rev = reviews($('#br-home-houses'));
+    form(layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg') || rev);
+    document.documentElement.classList.add('aud-on');
+  }
+  const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later, { once: true }); else later();
+  window.addEventListener('load', () => { header(); houses(); contacts(); });
+})();

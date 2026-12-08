@@ -61,7 +61,7 @@
       ['Вдвоём', 'Романтика на двоих', 'Баусы, А-фреймы и Сфера: панорамные окна, чан у дома по желанию, ужин в ресторане.', 12100, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.couple, 'media/br-romantic-horses-640.webp'],
       ['С детьми', 'Семьёй на выходные', 'Хаусы, Шале, Холидей хаус. Ферма с животными, SPA с бассейном, детям до 14 лет — 50%.', 11000, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.family, 'media/br-scen-family-800.webp'],
       ['Компанией', 'Друзья, 6–8 человек', 'Барнхаусы, Сканди, Барилоче, Панорама. Большой дом, где хватит места всем.', 14300, 'за ночь в будни', 'site/br/booking.html?onlyrooms=' + R.company, 'media/scen-company/v1-friends-fire-winter.webp?v=2'],
-      ['Праздник', 'День рождения, девичник', 'Готовые пакеты «День рождения» и «Девичник». Подберём дом под число гостей.', 9000, 'пакет + проживание', 'site/br/vip-programmy.html', 'media/scen-company/party-toast-chan.webp?v=2']
+      ['Праздник', 'День рождения, девичник', 'Готовые пакеты «День рождения» и «Девичник». Подберём дом под число гостей.', 9000, 'пакет + проживание', 'site/br/vip-programmy.html', 'media/scen-company/party-bride.webp']
     ];
     const s = el('section', 'aud-scen');
     s.id = 'aud-scenarios';

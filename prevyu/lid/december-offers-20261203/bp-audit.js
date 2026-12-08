@@ -30,8 +30,9 @@
     const want = 'Свой дом в лесу, <span class="bp-calm__accent bp-calm__accent--lit">в часе от Москвы</span>';
     if (title.dataset.audit !== '1' || !/в часе от Москвы/.test(title.textContent)) { title.innerHTML = want; title.dataset.audit = '1'; }
     const lead = $('#bp-production-hero .bp-calm__lead');
-    if (lead && !/15 домов/.test(lead.textContent)) {
-      lead.innerHTML = `15 домов в лесу, у каждого свой двор с мангалом и чаном. <span class="bp-calm__lead-more">Ферма, горка и каток, завтрак к дому. </span>В будни от ${rub(MIN)} за ночь.`;
+    if (lead && !/15 уютных домов/.test(lead.textContent)) {
+      // Owner 08.12 20:00: text of the first screen, word for word.
+      lead.innerHTML = '15 уютных домов на 2–6 гостей. У каждого — мангал и банный чан<span class="bp-calm__lead-more">, в отдельных — своя баня и закрытая территория</span>. Будни — от 8&nbsp;000&nbsp;₽ за ночь. Баня и чан — за доплату.<span class="bp-calm__lead-more"> Новорижское шоссе.</span>';
     }
     if (lead && !$('#bp-production-hero .aud-hero-rating')) {
       const r = el('a', 'aud-hero-rating', '<b>★ 5,0</b> · 636 оценок на Яндексе');
@@ -83,11 +84,10 @@
       if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.style.backgroundPosition = '50% 72%'; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
       const b = food.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
     }
-    if (ny) ny.classList.add('aud-hidden');
     const grid = wrap.querySelector('.bo-grid');
-    // Owner 08.12 19:52: the tub card is off for now; two cards, the winter-fun one in the centre of the row.
+    // Owner 08.12: the tub card is off; breakfasts · winter fun (centre) · New Year holidays in place of the tub card (20:05).
     if (warm) warm.classList.add('aud-hidden');
-    if (grid) { [food, fun].filter(Boolean).forEach(c => grid.append(c)); grid.classList.add('aud-two'); }
+    if (grid) { [food, fun, ny].filter(Boolean).forEach(c => grid.append(c)); }
     for (const b of wrap.querySelectorAll('.bo-btn')) if (/Выбрать даты/.test(b.textContent)) b.textContent = 'Цены на мои даты';
     return wrap.closest('.t-rec');
   }

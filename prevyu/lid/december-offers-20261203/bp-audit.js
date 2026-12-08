@@ -187,10 +187,13 @@
     const tiles = scenarios(), inc = included();
     stripRec.after(...[offersRec, tiles, inc].filter(Boolean));
     const form = $('#rec1249647481'), p = pick();
-    if (form && p) { form.classList.add('aud-hidden'); form.after(p); }
-    // Owner 08.12: guest reviews go right before the contacts (after «Подберём дом»).
+    // Owner video 08.12 (2:46–3:00): «Подберём дом» goes up, right before «О базе отдыха».
+    const about = $('#rec1185039396');
+    if (p) { if (about) about.before(p); else if (form) form.after(p); }
+    if (form) form.classList.add('aud-hidden');
+    // Owner 08.12: guest reviews go right before the contacts.
     const reviews = ['rec1185039536', 'rec1185039546', 'rec1185039551'].map(id => document.getElementById(id)).filter(Boolean);
-    if (p && reviews.length) p.after(...reviews);
+    if (form && reviews.length) form.after(...reviews);
     // Duplicates (audit p.12): «Здесь отдых становится особенным» carousel.
     for (const id of ['rec1534422731', 'rec1563205811']) document.getElementById(id)?.classList.add('aud-hidden');
     // Running ribbon → «Как хотите отдохнуть?» tiles (audit p.9, p.12).

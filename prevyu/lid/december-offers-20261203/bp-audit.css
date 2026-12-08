@@ -107,3 +107,17 @@
   #bp-production-hero .bp-calm__awards .aud-rating{display:flex!important}
   #bp-production-hero .bp-calm__awards .aud-rating small{white-space:nowrap}
 }
+/* Owner video 08.12 (0:33–0:42): on phones three neat plates under the buttons — ★ 5,0 · Хорошее место 2024–2026 · Сплит. */
+@media (max-width:700px){
+  #bp-production-hero .bp-calm__awards[data-audit]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding-left:12px!important;padding-right:12px!important}
+  #bp-production-hero .bp-calm__awards .aud-good{display:flex!important}
+  #bp-production-hero .bp-calm__awards[data-audit] > .bp-hero__medal{min-width:0!important;justify-content:center;text-align:center;padding:8px 4px!important;border:1px solid rgba(244,236,224,.16);border-radius:12px;background:rgba(255,255,255,.04)}
+  #bp-production-hero .bp-calm__awards[data-audit] > .bp-hero__medal small{white-space:normal!important;font-size:10.5px!important;line-height:1.25!important}
+  #bp-production-hero .bp-calm__awards[data-audit] > .bp-hero__medal strong{font-size:12.5px!important;white-space:nowrap}
+}
+/* Tchaikovsky alley photo */
+.bp-about__history .aud-alley{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 60%;border-radius:14px;margin:0 auto 18px}
+@media (max-width:700px){
+  #bp-production-hero .bp-calm__awards[data-audit] > .aud-cancel{display:none!important}
+  #bp-production-hero .bp-calm__awards[data-audit] > .aud-rating strong{color:#f3c969!important}
+}

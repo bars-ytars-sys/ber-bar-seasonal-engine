@@ -54,6 +54,12 @@ PATCHES = [
     ('<p class="bo-availability">Проверьте наличие домов на эти даты</p> <div class="bo-actions"><a class="bo-btn" href="https://barskie-polya.ru/new-year">Даты заездов и программа</a> <a class="bo-new-year-houses" href="https://barskie-polya.ru/new-year#%D0%B4%D0%BE%D0%BC%D0%B0">Посмотреть все 15 домов →</a></div>',
      '<div class="bo-actions"><a class="bo-btn" href="https://barskie-polya.ru/booking?dfrom=2027-01-05&amp;dto=2027-01-07&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома</a>'
      '<div class="aud-ny-wait"><span>Новый год забронирован</span><a class="aud-btn-ghost bo-btn" href="https://t.me/bazabarskie_polya" target="_blank" rel="noopener">В лист ожидания</a></div></div>'),
+    # Owner video 08.12 (2:41–2:43): two décor photos out of the «Досуг» gallery (Valentine décor and balloons).
+    ('<button type="button" class="bp-media__slide" aria-label="Увеличить фото: Досуг в Барских полях — фото 10"><img src="https://static.tildacdn.com/tild3864-6334-4133-a436-646264306531/photo_2025-02-12_17-.jpg" alt="Досуг в Барских полях — фото 10" width="1280" height="853" loading="lazy"></button><button type="button" class="bp-media__slide" aria-label="Увеличить фото: Досуг в Барских полях — фото 11"><img src="https://static.tildacdn.com/tild6331-6331-4932-a163-393939626335/image_76_1_1.jpg" alt="Досуг в Барских полях — фото 11" width="1280" height="853" loading="lazy"></button></div><div class="bp-media__controls"><button type="button" data-bp-prev aria-label="Предыдущее фото">‹</button><span class="bp-media__counter" aria-live="off">1 / 11',
+     '</div><div class="bp-media__controls"><button type="button" data-bp-prev aria-label="Предыдущее фото">‹</button><span class="bp-media__counter" aria-live="off">1 / 9'),
+    # Owner video 08.12 (2:17): a photo of the lit alley for the Tchaikovsky text.
+    ('<div class="bp-about__history"><h3>',
+     '<div class="bp-about__history"><img class="aud-alley" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261124/holiday-decor-walkway-portrait.webp" alt="Аллея с гирляндами в зимнем лесу Барских полей" width="832" height="1248" loading="lazy" decoding="async"><h3>'),
     ('</head>', f'<link rel="stylesheet" href="bp-audit.css?v={ver("bp-audit.css")}"></head>'),
     ('</body>', f'<script defer src="bp-audit.js?v={ver("bp-audit.js")}"></script></body>'),
 ]

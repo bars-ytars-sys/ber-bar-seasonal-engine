@@ -119,3 +119,14 @@
   #offers-december #offer-hot.dec-hot-wide .dec-hot-media > img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
   #offer-hot .dec-hot-media::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/90px 70px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.35) 0 1px,transparent 1.5px) 0 0/130px 110px;opacity:.6}
 }
+/* 08.12: hot card more compact. */
+#offer-hot h3{font-size:clamp(22px,2vw,30px)!important;margin-bottom:10px!important}
+#offer-hot .dec-card-body{padding:clamp(18px,2.2vw,30px)!important}
+:is(#br-home-hot,#offer-hot) .dec-hot-line .dec-hot-now{font-size:20px}
+#offer-hot .dec-hot-until{font-size:15px;margin-bottom:12px}
+#offer-hot .dec-hot-prices{margin:0 0 8px}
+#offer-hot .dec-hot-prices li{padding:7px 0;gap:1px;font-size:14px;line-height:1.35}
+#offer-hot .dec-hot-rules{font-size:14px;line-height:1.4;margin:2px 0 14px}
+#offer-hot .dec-hot-rules li{margin:0 0 2px}
+#offer-hot .dec-hot-cta{min-height:46px;font-size:14px}
+@media (max-width:700px){#offer-hot h3{font-size:22px!important}#offer-hot .dec-card-body{padding:16px 18px 20px!important}}

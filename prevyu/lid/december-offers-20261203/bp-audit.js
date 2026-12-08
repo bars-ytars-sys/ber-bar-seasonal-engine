@@ -32,7 +32,7 @@
     const lead = $('#bp-production-hero .bp-calm__lead');
     if (lead && !/15 уютных домов/.test(lead.textContent)) {
       // Owner 08.12 20:00: text of the first screen, word for word.
-      lead.innerHTML = '15 уютных домов на 2–6 гостей. У каждого — мангал и банный чан<span class="bp-calm__lead-more">, в отдельных — своя баня и закрытая территория</span>. Будни — от 8&nbsp;000&nbsp;₽ за ночь. Баня и чан — за доплату.<span class="bp-calm__lead-more"> Новорижское шоссе.</span>';
+      lead.innerHTML = '15 уютных домов на 2–6 гостей. У каждого — мангал и банный чан<span class="bp-calm__lead-more">, в отдельных — своя баня и закрытая территория</span>. Будни — от 8&nbsp;000&nbsp;₽ за ночь, <b class="aud-lead-hl">завтраки включены</b>.<span class="bp-calm__lead-more"> Новорижское шоссе.</span>';
     }
     if (lead && !$('#bp-production-hero .aud-hero-rating')) {
       const r = el('a', 'aud-hero-rating', '<b>★ 5,0</b> · 636 оценок на Яндексе');

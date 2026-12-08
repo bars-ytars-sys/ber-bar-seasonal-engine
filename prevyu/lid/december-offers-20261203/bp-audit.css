@@ -94,3 +94,11 @@
 @media (max-width:700px){
   #bp-production-hero .bp-calm,#bp-production-hero .bp-calm__media,#bp-production-hero .bp-calm__content{height:calc(100svh - 100vw * 54 / 390 - 66px)!important}
 }
+/* Owner 08.12 21:39–21:40: «завтраки включены» stands out; on phones ★ 5,0 · 636 оценок takes the place of «Хорошее место» in the strip under the buttons. */
+#bp-production-hero .aud-lead-hl{font-weight:500;color:#f3c969}
+@media (max-width:700px){
+  #bp-production-hero .aud-hero-rating{display:none!important}
+  #bp-production-hero .bp-calm__awards .aud-good{display:none!important}
+  #bp-production-hero .bp-calm__awards .aud-rating{display:flex!important}
+  #bp-production-hero .bp-calm__awards .aud-rating small{white-space:nowrap}
+}

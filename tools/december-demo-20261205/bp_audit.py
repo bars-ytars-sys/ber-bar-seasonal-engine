@@ -23,7 +23,7 @@ PATCHES = [
     ('<p class="bp-calm__title">Зимняя сказка <span class="bp-calm__accent bp-calm__accent--lit">в лесу</span></p>',
      '<p class="bp-calm__title" data-audit="1">Свой дом в лесу, <span class="bp-calm__accent bp-calm__accent--lit">в часе от Москвы</span></p>'),
     ('<p class="bp-calm__lead">Тулупы и валенки бесплатно по запросу при заселении. <span class="bp-calm__lead-more">Около часа от Москвы по Новорижскому шоссе.</span></p>',
-     '<p class="bp-calm__lead">15 уютных домов на 2–6 гостей. У каждого — мангал и банный чан<span class="bp-calm__lead-more">, в отдельных — своя баня и закрытая территория</span>. Будни — от 8\u00a0000\u00a0₽ за ночь. Баня и чан — за доплату.<span class="bp-calm__lead-more"> Новорижское шоссе.</span></p>'
+     '<p class="bp-calm__lead">15 уютных домов на 2–6 гостей. У каждого — мангал и банный чан<span class="bp-calm__lead-more">, в отдельных — своя баня и закрытая территория</span>. Будни — от 8\u00a0000\u00a0₽ за ночь, <b class="aud-lead-hl">завтраки включены</b>.<span class="bp-calm__lead-more"> Новорижское шоссе.</span></p>'
      f'<a class="aud-hero-rating" href="{REVIEWS}" target="_blank" rel="noopener"><b>★ 5,0</b> · 636 оценок на Яндексе</a>'),
     ('<span class="bp-calm__booking-full">Проверить даты и забронировать</span><span class="bp-calm__booking-short">Выбрать даты</span>',
      '<span class="bp-calm__booking-full">Цены на мои даты</span><span class="bp-calm__booking-short">Цены на мои даты</span>'),
@@ -34,7 +34,7 @@ PATCHES = [
     ('<a href="https://barskie-polya.ru/split" class="bp-hero__medal"',
      '<span class="bp-hero__medal aud-cancel"><strong>Отмена</strong><small>бесплатно за 7 дней</small></span><a href="https://barskie-polya.ru/split" class="bp-hero__medal"'),
     # Owner 08.12: «Хорошее место» three years in a row.
-    ('aria-label="Хорошее место Яндекса, 2026"', 'aria-label="Хорошее место Яндекса 2024, 2025 и 2026"'),
+    ('class="bp-hero__medal" aria-label="Хорошее место Яндекса, 2026"', 'class="bp-hero__medal aud-good" aria-label="Хорошее место Яндекса 2024, 2025 и 2026"'),
     ('<strong>Хорошее место</strong><small>2026</small>', '<strong>Хорошее место</strong><small>2024 · 2025 · 2026</small>'),
     # Corner pop-up removed (owner 08.12: «убери попап», most guests are on phones).
     ('<link rel="stylesheet" href="bp-corner-promo.css?v=e316c6ad2b">', ''),

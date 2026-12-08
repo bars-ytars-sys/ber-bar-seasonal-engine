@@ -110,3 +110,10 @@
   #allrecords #rec3546311701 .to-wrap #br-home-hot:only-child{flex:0 0 100%!important}
   :is(#br-home-hot,#offer-hot) .dec-hot-line .dec-hot-now{font-size:22px}
 }
+/* 08.12: the hot photo is only 1248px wide — never stretch it; the tall column gets a blurred copy behind it. */
+#offer-hot .dec-hot-media{position:relative;overflow:hidden;background:#15202a center/cover var(--bg)}
+#offer-hot .dec-hot-media > img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center}
+@media (min-width:701px){
+  #offers-december #offer-hot.dec-hot-wide .dec-hot-media{display:flex;align-items:center}
+  #offer-hot .dec-hot-media::before{content:"";position:absolute;inset:-30px;background:inherit;filter:blur(22px) brightness(.75);transform:scale(1.1)}
+}

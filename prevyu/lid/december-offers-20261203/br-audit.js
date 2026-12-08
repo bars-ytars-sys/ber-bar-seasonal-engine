@@ -127,12 +127,14 @@
     const booking = $('#br-home-booking'), houseBlock = $('#br-home-houses');
     const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha'), map = $('#br-home-map');
     const activities = layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg');
-    const seq = [offers, cards, scenarios(), houseBlock, ny, activities].filter(Boolean);
+    const seq = [offers, cards, houseBlock, scenarios(), ny, activities].filter(Boolean); // owner 08.12: houses, then scenarios, New Year under them
     if (booking) booking.after(...seq);
-    if (map && programs) programs.after(map);
-    form(map || programs);
+    // Owner 08.12: «Программы отдыха» removed; the territory map takes its place after the activities.
+    programs?.classList.add('aud-hidden');
+    if (map && activities) activities.after(map);
+    form(map || activities);
     // Owner 08.12: Yandex Maps reviews right after «Подберём за вас», before «40 минут от Москвы».
-    reviews($('#aud-pick') || map || programs);
+    reviews($('#aud-pick') || map || activities);
     document.documentElement.classList.add('aud-on');
   }
   const later = () => setTimeout(run, 0); // after br-site-runtime has placed the blocks

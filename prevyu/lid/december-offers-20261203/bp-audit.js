@@ -61,6 +61,8 @@
       if (s === 'НОВЫЙ ГОД') (t.closest('a') || t).classList.add('aud-hidden');
       if (s === 'ПРОВЕРИТЬ ДАТЫ И ЗАБРОНИРОВАТЬ') t.textContent = 'Цены на мои даты';
     }
+    const book = $('#rec1185050691 .demo-ny-mobile-book');
+    if (book && book.textContent !== 'Цены на мои даты') book.textContent = 'Цены на мои даты';
     document.documentElement.classList.add('aud-header');
   }
 

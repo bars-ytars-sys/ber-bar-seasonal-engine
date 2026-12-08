@@ -47,6 +47,9 @@ PATCHES = [
      "'Цена за двоих. Чан и баня — по желанию. Бесплатная отмена за 7 дней, даты можно перенести.'"),
     ("'Итоговая стоимость — для вашего состава гостей при бронировании.'",
      "'Итог — для вашего состава гостей. Чан и баня — по желанию. Бесплатная отмена за 7 дней, даты можно перенести.'"),
+    # Valeria 08.12 20:27: New Year itself is sold out — the card is about the January holidays only.
+    ('<h3 class="bo-t">Новый год и каникулы</h3> <p class="bo-d">Новый год в лесу с 31 декабря по 3 января и семейные каникулы с 3 по 11 января.</p>',
+     '<h3 class="bo-t">Новогодние каникулы</h3> <p class="bo-d">С 3 по 11 января.</p>'),
     ('</head>', f'<link rel="stylesheet" href="bp-audit.css?v={ver("bp-audit.css")}"></head>'),
     ('</body>', f'<script defer src="bp-audit.js?v={ver("bp-audit.js")}"></script></body>'),
 ]

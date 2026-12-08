@@ -696,11 +696,9 @@ if (__DecemberSource.hostname === "ecobr.ru") {
   `;
   document.head.append(styles);
   categories.after(programs);
-  // 08.12: phones first — the offers sit right after «Наши дома», the New Year block before it.
+  // 08.12: the offers block goes right before «Наши дома».
   const houses = layout.querySelector('#br-home-houses');
-  if (houses) houses.after(offers, offerCards); else programs.after(offers, offerCards);
-  const newYear = layout.querySelector('#br-home-newyear');
-  if (houses && newYear) houses.before(newYear);
+  if (houses) houses.before(offers, offerCards); else programs.after(offers, offerCards);
 
   const photo = programs.querySelector('img');
   const loadPhoto = () => { photo.src = photo.dataset.src; };

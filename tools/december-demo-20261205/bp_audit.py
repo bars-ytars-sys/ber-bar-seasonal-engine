@@ -50,6 +50,9 @@ PATCHES = [
     # Valeria 08.12 20:27: New Year itself is sold out — the card is about the January holidays only.
     ('<h3 class="bo-t">Новый год и каникулы</h3> <p class="bo-d">Новый год в лесу с 31 декабря по 3 января и семейные каникулы с 3 по 11 января.</p>',
      '<h3 class="bo-t">Новогодние каникулы</h3> <p class="bo-d">С 3 по 11 января.</p>'),
+    # Valeria 08.12 20:29: 3–4 January is full, guests don't see which dates are free → say it and open Bnovo already on 5–7 January.
+    ('<p class="bo-availability">Проверьте наличие домов на эти даты</p> <div class="bo-actions"><a class="bo-btn" href="https://barskie-polya.ru/new-year">Даты заездов и программа</a> <a class="bo-new-year-houses" href="https://barskie-polya.ru/new-year#%D0%B4%D0%BE%D0%BC%D0%B0">Посмотреть все 15 домов →</a></div>',
+     '<p class="bo-availability">3–4 января всё занято</p> <div class="bo-actions"><a class="bo-btn" href="https://reservationsteps.ru/rooms/index/17f7bf8e-d176-4c55-83a8-a1c0cd6187ae?lang=ru&amp;dfrom=05-01-2027&amp;dto=07-01-2027&amp;adults=2">Свободные дома с 5 января</a></div>'),
     ('</head>', f'<link rel="stylesheet" href="bp-audit.css?v={ver("bp-audit.css")}"></head>'),
     ('</body>', f'<script defer src="bp-audit.js?v={ver("bp-audit.js")}"></script></body>'),
 ]

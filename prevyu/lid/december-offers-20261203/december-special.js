@@ -1,5 +1,5 @@
 (() => {
-  const anchors=new Set(['offers-december','offer-contest','offer-romantic']);
+  const anchors=new Set(['offers-december','offer-contest','offer-romantic','offer-hot']);
   const requested=location.hash.slice(1);
   function ready(){
     const section=document.getElementById(anchors.has(requested)?requested:'offers-december');

@@ -15,7 +15,28 @@ def ver(name):
     return hashlib.sha1((D / name).read_bytes()).hexdigest()[:10]
 
 
+REVIEWS = 'https://yandex.ru/maps/org/barskiye_polya/218830724182/reviews/'
+TOP30 = '<div class="bp-hero__medal" title="ТОП-30 отелей по версии Cuva Travel"><strong class="bp-hero__top30">ТОП-30 отелей</strong><small>по версии Cuva Travel</small></div>'
 PATCHES = [
+    # First screen is right in the HTML itself: no text swap after load, nothing jumps on phones (owner 08.12).
+    ("'3': ['Зима', 'в своём домике']", "'3': ['Свой дом в лесу,', 'в часе от Москвы']"),
+    ('<p class="bp-calm__title">Зимняя сказка <span class="bp-calm__accent bp-calm__accent--lit">в лесу</span></p>',
+     '<p class="bp-calm__title" data-audit="1">Свой дом в лесу, <span class="bp-calm__accent bp-calm__accent--lit">в часе от Москвы</span></p>'),
+    ('<p class="bp-calm__lead">Тулупы и валенки бесплатно по запросу при заселении. <span class="bp-calm__lead-more">Около часа от Москвы по Новорижскому шоссе.</span></p>',
+     '<p class="bp-calm__lead">Будни от 9\u00a0900\u00a0₽ за ночь · 15 домов на 2–6 гостей. <span class="bp-calm__lead-more">Мангал и свой банный чан у каждого дома (чан — по желанию, за доплату), у части домов баня и огороженный двор. Новорижское шоссе.</span></p>'
+     f'<a class="aud-hero-rating" href="{REVIEWS}" target="_blank" rel="noopener"><b>★ 5,0</b> · 636 оценок на Яндексе</a>'),
+    ('<span class="bp-calm__booking-full">Проверить даты и забронировать</span><span class="bp-calm__booking-short">Выбрать даты</span>',
+     '<span class="bp-calm__booking-full">Цены на мои даты</span><span class="bp-calm__booking-short">Цены на мои даты</span>'),
+    ('<div class="bp-calm__awards" aria-label="Преимущества и признание">',
+     '<div class="bp-calm__awards" aria-label="Преимущества и признание" data-audit="1">'
+     f'<a class="bp-hero__medal aud-rating" href="{REVIEWS}" target="_blank" rel="noopener"><strong>★ 5,0</strong><small>636 оценок на Яндексе</small></a>'),
+    (TOP30, ''),
+    ('<a href="https://barskie-polya.ru/split" class="bp-hero__medal"',
+     '<span class="bp-hero__medal aud-cancel"><strong>Отмена</strong><small>бесплатно за 7 дней</small></span><a href="https://barskie-polya.ru/split" class="bp-hero__medal"'),
+    # Corner pop-up removed (owner 08.12: «убери попап», most guests are on phones).
+    ('<link rel="stylesheet" href="bp-corner-promo.css?v=e316c6ad2b">', ''),
+    ('<script defer src="bp-corner-promo.js?v=5ac89b72f9"></script>', ''),
+
     ("'Выберите даты, чтобы узнать стоимость'",
      "(window.BPAuditPrice&&window.BPAuditPrice(h))||'Выберите даты, чтобы узнать стоимость'"),
     ("matchMedia('(max-width: 600px)').matches?2:3", "matchMedia('(max-width: 600px)').matches?4:6"),

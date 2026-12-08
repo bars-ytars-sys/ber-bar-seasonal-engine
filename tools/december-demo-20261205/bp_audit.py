@@ -23,7 +23,7 @@ PATCHES = [
     ('<p class="bp-calm__title">Зимняя сказка <span class="bp-calm__accent bp-calm__accent--lit">в лесу</span></p>',
      '<p class="bp-calm__title" data-audit="1">Свой дом в лесу, <span class="bp-calm__accent bp-calm__accent--lit">в часе от Москвы</span></p>'),
     ('<p class="bp-calm__lead">Тулупы и валенки бесплатно по запросу при заселении. <span class="bp-calm__lead-more">Около часа от Москвы по Новорижскому шоссе.</span></p>',
-     '<p class="bp-calm__lead">Будни от 9\u00a0900\u00a0₽ за ночь · 15 домов на 2–6 гостей. <span class="bp-calm__lead-more">Мангал и свой банный чан у каждого дома (чан — по желанию, за доплату), у части домов баня и огороженный двор. Новорижское шоссе.</span></p>'
+     '<p class="bp-calm__lead">15 домов в лесу, у каждого свой двор с мангалом и чаном. <span class="bp-calm__lead-more">Ферма, горка и каток, завтрак к дому. </span>В будни от 9\u00a0900\u00a0₽ за ночь.</p>'
      f'<a class="aud-hero-rating" href="{REVIEWS}" target="_blank" rel="noopener"><b>★ 5,0</b> · 636 оценок на Яндексе</a>'),
     ('<span class="bp-calm__booking-full">Проверить даты и забронировать</span><span class="bp-calm__booking-short">Выбрать даты</span>',
      '<span class="bp-calm__booking-full">Цены на мои даты</span><span class="bp-calm__booking-short">Цены на мои даты</span>'),

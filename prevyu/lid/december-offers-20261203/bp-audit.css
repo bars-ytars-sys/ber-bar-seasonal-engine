@@ -80,3 +80,5 @@
 /* Owner 08.12 «всё прыгает»: Tilda sets body padding for the fixed header only ~2 s after load and the whole page drops by 52–60 px.
    The header artboard is 54 px at 390 px width and scales with the screen, so the same padding is reserved from the first paint. */
 @media (max-width:639px){body{padding-top:calc(100vw * 54 / 390)!important}}
+/* Two season cards (owner 08.12): centred in the row on PC */
+@media (min-width:701px){#bp-winter-offers .bo-grid.aud-two{grid-template-columns:repeat(2,minmax(0,420px))!important;justify-content:center!important}}

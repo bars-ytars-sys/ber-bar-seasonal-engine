@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // БП audit demo (08.12): changes from the site audit, layered over the December home demo (bp.html).
-  // Owner 08.12: breakfast for two included until 31.12 for all guests; tub only in «Согревающие будни» (weekdays, from 2 nights) — never «included» in general.
+  // Owner 08.12: breakfast for two included all December for new check-ins; the tub is never «included» (tub gift card is off for now).
   const A = '../../../demo/assets/';
   const W = A + 'bp-winter-20261124/';
   const REVIEWS = 'https://yandex.ru/maps/org/barskiye_polya/218830724182/reviews/';
@@ -31,7 +31,7 @@
     if (title.dataset.audit !== '1' || !/в часе от Москвы/.test(title.textContent)) { title.innerHTML = want; title.dataset.audit = '1'; }
     const lead = $('#bp-production-hero .bp-calm__lead');
     if (lead && !/15 домов/.test(lead.textContent)) {
-      lead.innerHTML = `Будни от ${rub(MIN)} за ночь · 15 домов на 2–6 гостей. <span class="bp-calm__lead-more">Мангал и свой банный чан у каждого дома (чан — по желанию, за доплату), у части домов баня и огороженный двор. Новорижское шоссе.</span>`;
+      lead.innerHTML = `15 домов в лесу, у каждого свой двор с мангалом и чаном. <span class="bp-calm__lead-more">Ферма, горка и каток, завтрак к дому. </span>В будни от ${rub(MIN)} за ночь.`;
     }
     if (lead && !$('#bp-production-hero .aud-hero-rating')) {
       const r = el('a', 'aud-hero-rating', '<b>★ 5,0</b> · 636 оценок на Яндексе');
@@ -65,8 +65,7 @@
     document.documentElement.classList.add('aud-header');
   }
 
-  // Season cards right under the first screen (owner 08.12): cosy breakfasts · winter fun with the slide · «Согревающие будни».
-  // New Year is sold out — its card is not shown. «Согревающие будни» stays exactly as on the site (tub from 2 nights on weekdays).
+  // Season cards right under the first screen (owner 08.12): cosy breakfasts · winter fun with the slide. No New Year card (sold out), no tub card.
   function offers() {
     const wrap = $('#bp-winter-offers');
     if (!wrap || wrap.dataset.audit) return null;
@@ -84,10 +83,11 @@
       if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.style.backgroundPosition = '50% 72%'; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
       const b = food.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
     }
-    if (warm) { const d = warm.querySelectorAll('.bo-d'); if (d[1]) d[1].innerHTML = '<strong>В декабре при бронировании от 2 ночей в будни — классический чан в подарок.</strong>'; }
     if (ny) ny.classList.add('aud-hidden');
     const grid = wrap.querySelector('.bo-grid');
-    if (grid) [food, fun, warm].filter(Boolean).forEach(c => grid.append(c));
+    // Owner 08.12 19:52: the tub card is off for now; two cards, the winter-fun one in the centre of the row.
+    if (warm) warm.classList.add('aud-hidden');
+    if (grid) { [food, fun].filter(Boolean).forEach(c => grid.append(c)); grid.classList.add('aud-two'); }
     for (const b of wrap.querySelectorAll('.bo-btn')) if (/Выбрать даты/.test(b.textContent)) b.textContent = 'Цены на мои даты';
     return wrap.closest('.t-rec');
   }
@@ -125,7 +125,7 @@
           <li>Народные костюмы для фотосессии</li>
         </ul></div>
         <div class="aud-inc__col aud-inc__col--extra"><h3>По желанию, за доплату</h3><ul>
-          <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}. <b>В декабре в будни от 2 ночей классический чан в подарок</b> («Согревающие будни»)</li>
+          <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}.</li>
           <li>Баня или сауна у дома — от ${rub(6000)} за 4 часа (Шале с купелью — ${rub(7000)})</li>
           <li>Обед и ужин с доставкой к дому, меню по QR-коду</li>
           <li>Программы «Свидание года», «Полная перезагрузка», оформление дома</li>

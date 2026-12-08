@@ -82,3 +82,5 @@
 @media (max-width:639px){body{padding-top:calc(100vw * 54 / 390)!important}}
 /* Two season cards (owner 08.12): centred in the row on PC */
 @media (min-width:701px){#bp-winter-offers .bo-grid.aud-two{grid-template-columns:repeat(2,minmax(0,420px))!important;justify-content:center!important}}
+/* Holidays card: «Новый год забронирован» + waiting list (Valeria 08.12) */
+#bo-new-year .aud-ny-wait{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,236,224,.16);font:400 14.5px/1.4 BPProductionRubik,Rubik,Arial,sans-serif;color:#d5c8b9}

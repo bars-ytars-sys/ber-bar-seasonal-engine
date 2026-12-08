@@ -71,3 +71,12 @@
 #offer-hot .dec-hot-prices a {color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:#cfe3da;text-underline-offset:3px}
 #offer-hot .dec-hot-prices s {color:#6b746f;text-decoration-color:#c0392b;text-decoration-thickness:2px}
 #offer-hot .dec-hot-prices strong {color:var(--accent)}
+/* 08.12 phone: both December cards end the same way: full-width check button, then conditions, then help link. */
+@media (max-width:700px){
+#offers-december :is(#offer-hot,#offer-romantic) .dec-romantic-foot{flex-direction:column;align-items:stretch;gap:12px}
+#offers-december :is(#offer-hot,#offer-romantic) .dec-romantic-actions{display:contents}
+#offers-december :is(#offer-hot,#offer-romantic) .dec-romantic-check{order:-1}
+#offers-december :is(#offer-hot,#offer-romantic) .dec-romantic-check{justify-content:center;min-height:52px;background:#2ed8a3;color:#1a1b19;text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+#offers-december :is(#offer-hot,#offer-romantic) .dec-romantic-help{margin:4px 0 0;align-self:center;order:1}
+#offers-december :is(#offer-hot,#offer-romantic) .dec-romantic-foot > .dec-card-details > summary{justify-content:center;width:100%;box-sizing:border-box}
+}

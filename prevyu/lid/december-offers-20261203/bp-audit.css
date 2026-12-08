@@ -88,12 +88,7 @@
    (booking stays in the bottom bar). The second row is collapsed, not removed: with display:none iOS Safari stops painting the header. */
 #rec1185050691 .demo-ny-link{display:none!important}
 @media (max-width:959px){
-  html:not([data-hdr]) #t-header .demo-ny-mobile:not([hidden]){height:1px!important;padding:0!important;gap:0!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;opacity:0!important;pointer-events:none!important}
-  /* test variants (iOS) */
-  html[data-hdr="1"] #t-header .demo-ny-mobile:not([hidden]){height:1px!important;padding:0!important;gap:0!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;visibility:hidden!important}
-  html[data-hdr="2"] #t-header .demo-ny-mobile{display:none!important}
-  html[data-hdr="2"] #rec1185050691 .t396__artboard{overflow:hidden!important}
-  html[data-hdr="3"] #t-header .demo-ny-mobile:not([hidden]){top:-200px!important;height:47px!important}
+  #t-header .demo-ny-mobile:not([hidden]){height:1px!important;padding:0!important;gap:0!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;opacity:0!important;pointer-events:none!important}
   .demo-ny-spacer{height:0!important}
 }
 @media (max-width:700px){

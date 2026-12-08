@@ -1,9 +1,8 @@
 (() => {
   'use strict';
-  { const v = new URLSearchParams(location.search).get('hdr'); if (v) document.documentElement.dataset.hdr = v; }
   // БП audit demo (08.12): changes from the site audit, layered over the December home demo (bp.html).
   // Owner 08.12: breakfast for two included all December for new check-ins; the tub is never «included» (tub gift card is off for now).
-  const A = '../../../demo/assets/';
+  const A = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/';
   const W = A + 'bp-winter-20261124/';
   const REVIEWS = 'https://yandex.ru/maps/org/barskiye_polya/218830724182/reviews/';
   const TG = 'https://t.me/bazabarskie_polya';
@@ -110,10 +109,10 @@
   function scenarios() {
     if ($('#aud-scenarios')) return null;
     const tiles = [
-      ['Вдвоём', 'Уютный Ривер для двоих', 'Свой дом без соседей за стеной, вечер у чана под звёздами, романтическое оформление по желанию.', `от&nbsp;<b>${rub(9900)}</b> за&nbsp;ночь в&nbsp;будни`, 'site/bp/rivers.html', A + 'storis/bp-svidanie.webp'],
-      ['С детьми', 'Семьёй в лесу', 'Кроватка и стульчик для малыша бесплатно, детская площадка, игровая, горка, каток и ферма с козлятами.', 'дома до&nbsp;6&nbsp;гостей', 'site/bp/programmy--deti.html', W + 'dosug-tubing.webp'],
-      ['Компанией', 'Друзья, до 6 человек', 'Шале, Барнхаусы и Барский дом: огороженный двор, своя баня или сауна, большая кухня-гостиная.', `от&nbsp;<b>${rub(14300)}</b> за&nbsp;ночь в&nbsp;будни`, 'site/bp/barnhauses.html', W + 'folk-winter-company.webp'],
-      ['Праздник', 'День рождения в доме', 'Украсим дом к заезду, подготовим праздничную программу. Веранда для гостей.', 'программа «День рождения»', 'site/bp/programmy--birthday.html', A + 'storis/bp-dr.webp']
+      ['Вдвоём', 'Уютный Ривер для двоих', 'Свой дом без соседей за стеной, вечер у чана под звёздами, романтическое оформление по желанию.', `от&nbsp;<b>${rub(PRICES.river1[0])}</b> за&nbsp;ночь в&nbsp;будни`, 'https://barskie-polya.ru/rivers', A + 'storis/bp-svidanie.webp'],
+      ['С детьми', 'Семьёй в лесу', 'Кроватка и стульчик для малыша бесплатно, детская площадка, игровая, горка, каток и ватрушки.', 'дома до&nbsp;6&nbsp;гостей', 'https://barskie-polya.ru/programmy/deti', W + 'dosug-tubing.webp'],
+      ['Компанией', 'Друзья, до 6 человек', 'Шале, Барнхаусы и Барский дом: огороженный двор, своя баня или сауна, большая кухня-гостиная.', `от&nbsp;<b>${rub(PRICES.barnhause1[0])}</b> за&nbsp;ночь в&nbsp;будни`, 'https://barskie-polya.ru/barnhauses', W + 'folk-winter-company.webp'],
+      ['Праздник', 'День рождения в доме', 'Украсим дом к заезду, подготовим праздничную программу. Веранда для гостей.', 'программа «День рождения»', 'https://barskie-polya.ru/programmy/birthday', A + 'storis/bp-dr.webp']
     ];
     const s = el('section', 'aud-scen');
     s.id = 'aud-scenarios';
@@ -188,8 +187,50 @@
     }
   }
 
+  // Same changes the demo build makes in the HTML; on Tilda they run from the T123 at the bottom of the page, before the first screen is shown.
+  function staticPatches() {
+    const heroRec = $('#bp-production-hero');
+    if (heroRec) {
+      for (const sp of heroRec.querySelectorAll('.bp-calm__booking-full,.bp-calm__booking-short')) if (sp.textContent !== 'Цены на мои даты') sp.textContent = 'Цены на мои даты';
+      const aw = heroRec.querySelector('.bp-calm__awards');
+      if (aw && !aw.dataset.audit) {
+        aw.dataset.audit = '1';
+        aw.querySelector('.bp-hero__top30')?.closest('.bp-hero__medal')?.remove();
+        if (!aw.querySelector('.aud-rating')) {
+          const r = el('a', 'bp-hero__medal aud-rating', '<strong>★ 5,0</strong><small>636 оценок на Яндексе</small>');
+          Object.assign(r, { href: REVIEWS, target: '_blank', rel: 'noopener' });
+          aw.prepend(r);
+        }
+        const split = aw.querySelector('a[href*="/split"]');
+        if (split && !aw.querySelector('.aud-cancel')) split.before(el('span', 'bp-hero__medal aud-cancel', '<strong>Отмена</strong><small>бесплатно за 7 дней</small>'));
+      }
+      const good = heroRec.querySelector('.bp-calm__awards [aria-label^="Хорошее место"]');
+      if (good) {
+        good.classList.add('aud-good');
+        good.setAttribute('aria-label', 'Хорошее место Яндекса 2024, 2025 и 2026');
+        const sm = good.querySelector('small'); if (sm) sm.textContent = '2024 · 2025 · 2026';
+      }
+    }
+    const ny = $('#bo-new-year');
+    if (ny && !ny.dataset.audit) {
+      ny.dataset.audit = '1';
+      const t = ny.querySelector('.bo-t'); if (t) t.textContent = 'Новогодние каникулы';
+      const d = ny.querySelector('.bo-d'); if (d) d.textContent = 'Продлите новогоднюю сказку всей семьёй! Снежные прогулки, лесная горка и уютные вечера в домике — проведите январские каникулы с праздничным настроением с 3 по 11 января. 🎄';
+      ny.querySelector('.bo-availability')?.remove();
+      const act = ny.querySelector('.bo-actions');
+      if (act) act.innerHTML = '<a class="bo-btn" href="https://barskie-polya.ru/booking?dfrom=2027-01-05&amp;dto=2027-01-07&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома</a><div class="aud-ny-wait"><span>Новый год забронирован</span><a class="aud-btn-ghost bo-btn" href="' + TG + '" target="_blank" rel="noopener">В лист ожидания</a></div>';
+    }
+    // «Досуг»: without the two décor photos (owner video 08.12)
+    const g = [...document.querySelectorAll('.bp-media__slide img[alt^="Досуг в Барских полях — фото 1"]')].filter(i => /фото 1[01]$/.test(i.alt));
+    if (g.length) {
+      const box = g[0].closest('.bp-media');
+      g.forEach(i => i.closest('.bp-media__slide').remove());
+      const c = box?.querySelector('.bp-media__counter'); if (c) c.textContent = '1 / ' + box.querySelectorAll('.bp-media__slide').length;
+    }
+  }
+
   function run() {
-    hero(); header(); texts();
+    staticPatches(); hero(); header(); texts();
     if (document.documentElement.classList.contains('aud-on')) return;
     const heroRec = $('#rec5032272401'), stripRec = $('#rec684880488');
     if (!heroRec || !stripRec) return;

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // БП audit demo (08.12): changes from the site audit, layered over the December home demo (bp.html).
-  // Owner 08.12: the tub is NOT included in the price anywhere; «Зимние будни» = breakfast for two included until 31.12.
+  // Owner 08.12: breakfast for two included until 31.12 for all guests; tub only in «Согревающие будни» (weekdays, from 2 nights) — never «included» in general.
   const A = '../../../demo/assets/';
   const W = A + 'bp-winter-20261124/';
   const REVIEWS = 'https://yandex.ru/maps/org/barskiye_polya/218830724182/reviews/';
@@ -66,31 +66,29 @@
     document.documentElement.classList.add('aud-header');
   }
 
-  // Season cards right under the first screen: «Зимние будни» (breakfast), New Year sold out + waitlist, winter fun.
+  // Season cards right under the first screen (owner 08.12): cosy breakfasts · winter fun with the slide · «Согревающие будни».
+  // New Year is sold out — its card is not shown. «Согревающие будни» stays exactly as on the site (tub from 2 nights on weekdays).
   function offers() {
     const wrap = $('#bp-winter-offers');
     if (!wrap || wrap.dataset.audit) return null;
     wrap.dataset.audit = '1';
     const ny = $('#bo-new-year'), warm = $('#bo-warming-weekdays'), fun = $('#tulupy');
+    let food = null;
     if (warm) {
-      warm.querySelector('.bo-t').textContent = 'Зимние будни';
-      const d = warm.querySelectorAll('.bo-d');
-      if (d[0]) d[0].innerHTML = 'До 31 декабря завтрак на двоих включён в стоимость проживания. Привезём его к дому к удобному часу — вам остаётся выспаться и выйти к зимнему лесу.';
-      if (d[1]) d[1].innerHTML = `<strong>Будни от ${rub(MIN)} за ночь, завтрак для двоих уже в цене.</strong> Чан и баня — по желанию, за доплату.`;
-      const pic = warm.querySelector('.bo-pic');
-      if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
-      const b = warm.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
+      food = warm.cloneNode(true);
+      food.id = 'aud-breakfast';
+      food.querySelector('.bo-t').textContent = 'Уютные завтраки';
+      const d = food.querySelectorAll('.bo-d');
+      if (d[0]) d[0].innerHTML = 'До 31 декабря завтрак на двоих включён в стоимость проживания — для всех гостей, в любые дни. Привезём его к дому к удобному часу.';
+      if (d[1]) d[1].remove();
+      const pic = food.querySelector('.bo-pic');
+      if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.style.backgroundPosition = '50% 72%'; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
+      const b = food.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
     }
-    if (ny) {
-      ny.querySelector('.bo-t').textContent = 'Новый год распродан';
-      const body = ny.querySelector('.bo-body');
-      [...body.children].forEach(c => { if (!c.classList.contains('bo-t')) c.remove(); });
-      body.insertAdjacentHTML('beforeend', `<p class="bo-d">На 31 декабря – 3 января свободных домов нет. Свободны последние выходные года, <strong>26–27 декабря</strong>, и почти все дома <strong>с 9 января</strong>.</p>
-        <p class="bo-d">Оставьте телефон: если на Новый год освободится дом, позвоним первыми.</p>
-        <div class="bo-actions"><a class="bo-btn" href="#bb-stay" data-bb-planner>Цены на 26–27 декабря</a><a class="bo-btn aud-btn-ghost" href="#zayavka">В лист ожидания</a></div>`);
-    }
+    if (ny) ny.classList.add('aud-hidden');
     const grid = wrap.querySelector('.bo-grid');
-    if (grid && warm && ny) { grid.prepend(ny); grid.prepend(warm); if (fun) grid.append(fun); }
+    if (grid) [food, fun, warm].filter(Boolean).forEach(c => grid.append(c));
+    for (const b of wrap.querySelectorAll('.bo-btn')) if (/Выбрать даты/.test(b.textContent)) b.textContent = 'Цены на мои даты';
     return wrap.closest('.t-rec');
   }
 
@@ -116,7 +114,7 @@
     s.innerHTML = `<h2 class="aud-h2">Что входит в цену, а что по желанию</h2>
       <div class="aud-inc__grid">
         <div class="aud-inc__col"><h3>Уже в стоимости дома</h3><ul>
-          <li><b>До 31 декабря — завтрак на двоих</b> («Зимние будни»)</li>
+          <li><b>До 31 декабря — завтрак на двоих</b>, для всех гостей</li>
           <li>Мангальная зона у дома, шампуры</li>
           <li>Кухня с посудой — можно готовить самим</li>
           <li>Бельё, полотенца, гель для душа, фен</li>
@@ -127,7 +125,7 @@
           <li>Народные костюмы для фотосессии</li>
         </ul></div>
         <div class="aud-inc__col aud-inc__col--extra"><h3>По желанию, за доплату</h3><ul>
-          <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}</li>
+          <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}. <b>В будни от 2 суток классический чан в подарок</b> («Согревающие будни»)</li>
           <li>Баня или сауна у дома — от ${rub(6000)} за 4 часа (Шале с купелью — ${rub(7000)})</li>
           <li>Обед и ужин с доставкой к дому, меню по QR-коду</li>
           <li>Программы «Свидание года», «Полная перезагрузка», оформление дома</li>

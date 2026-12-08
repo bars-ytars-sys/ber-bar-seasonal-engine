@@ -79,7 +79,7 @@
   #bp-production-hero .bp-calm,#bp-production-hero .bp-calm__media,#bp-production-hero .bp-calm__content{height:calc(100svh - 167px)!important;min-height:520px!important}
   #bp-production-hero .bp-calm__media img{height:100%!important;object-fit:cover!important}
 }
-#bo-warming-weekdays .bo-pic{background-position:50% 72%!important}
+#aud-breakfast .bo-pic{background-position:50% 72%!important}
 #bp-contest-popup,.bp-corner-promo{display:none!important}
 /* Owner 08.12 «всё прыгает»: Tilda sets body padding for the fixed header only ~2 s after load and the whole page drops by 52–60 px.
    The header artboard is 54 px at 390 px width and scales with the screen, so the same padding is reserved from the first paint. */

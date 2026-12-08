@@ -17,6 +17,7 @@
     target.search = url.search; target.hash = url.hash;
     if (anchor.href !== target.href) anchor.href = target.href;
   }
+  const HOT = {'aframe-luxe-white':11000,'baus-2':10000,'house-3':9000,'aframe-luxe-black':9000,'barn-1':11000,'barn-2':11000};
   function marks(root) {
     // 08.12: BR has no «Романтик» offer any more.
     const romantic = slug => site === 'br' ? false : /^(?:river|garden)/.test(slug);
@@ -26,8 +27,11 @@
       const button = card.querySelector('[data-br-book-house]');
       const href = card.querySelector('a[href*="/doma/"],a[href*="/rivers/"],a[href*="/gardens/"]')?.href;
       const slug = button?.dataset.brBookHouse || (href ? new URL(href).pathname.split('/').filter(Boolean).at(-1) : '');
-      if (!romantic(slug) || card.querySelector('.dec-romantic-mark')) continue;
-      const label = document.createElement('span');label.className='dec-romantic-mark';label.textContent='Участвует в «Романтике»';
+      // 08.12: BR «Горячее предложение» — badge on the 6 promo houses (home cards, catalog, planner).
+      const hot = site === 'br' ? HOT[slug] : 0;
+      if ((!romantic(slug) && !hot) || card.querySelector('.dec-romantic-mark')) continue;
+      const label = document.createElement('span');label.className='dec-romantic-mark'+(hot?' dec-hot-mark':'');
+      label.textContent = hot ? 'Горячее предложение · от ' + String(hot).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽' : 'Участвует в «Романтике»';
       (card.querySelector('.brh-house__badges,.brp-photo') || card.querySelector('a')).append(label);
     }
   }

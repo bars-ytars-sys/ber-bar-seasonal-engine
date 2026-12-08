@@ -224,3 +224,4 @@ html:has(.dec-spotlight[open]) { overflow:hidden; }
 @media (max-width:700px) {
   #allrecords #rec4153950101 .to-wrap { width:calc(100% - 32px); }
 }
+.dec-romantic-mark.dec-hot-mark{background:#ff6b2c!important;color:#fff!important;border:0!important;font-size:13px!important;padding:6px 11px!important;box-shadow:0 4px 12px -4px rgba(120,40,0,.5)}

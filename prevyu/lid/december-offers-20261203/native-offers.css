@@ -130,3 +130,5 @@
 #offer-hot .dec-hot-rules li{margin:0 0 2px}
 #offer-hot .dec-hot-cta{min-height:46px;font-size:14px}
 @media (max-width:700px){#offer-hot h3{font-size:22px!important}#offer-hot .dec-card-body{padding:16px 18px 20px!important}}
+
+.dec-romantic-mark.dec-hot-mark{background:#ff6b2c!important;color:#fff!important;border:0!important;font-size:13px!important;padding:6px 11px!important;box-shadow:0 4px 12px -4px rgba(120,40,0,.5)}

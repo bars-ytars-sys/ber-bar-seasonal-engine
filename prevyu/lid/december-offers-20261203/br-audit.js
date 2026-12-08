@@ -76,7 +76,8 @@
       if (card.querySelector('.aud-price')) continue;
       const name = card.querySelector('.brh-card__name');
       const p = price(name?.textContent);
-      if (p) name.after(el('p', 'aud-price', `в&nbsp;будни от&nbsp;<b>${rub(p)}</b> за&nbsp;ночь`));
+      const hot = {'А-фрейм люкс белый':11000,'Баус-2':10000,'Хаус-3':9000,'А-фрейм люкс черный':9000,'Барнхаус-1':11000,'Барнхаус-2':11000}[name?.textContent.trim()];
+      if (p) name.after(el('p', 'aud-price', hot ? `в&nbsp;будни <s>от&nbsp;${rub(p)}</s> от&nbsp;<b>${rub(hot)}</b> за&nbsp;ночь` : `в&nbsp;будни от&nbsp;<b>${rub(p)}</b> за&nbsp;ночь`));
       const btn = card.querySelector('.brh-house__button'); if (btn) btn.textContent = 'Цены на мои даты';
     }
   }

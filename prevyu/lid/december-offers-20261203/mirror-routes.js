@@ -18,7 +18,8 @@
     if (anchor.href !== target.href) anchor.href = target.href;
   }
   function marks(root) {
-    const romantic = slug => site === 'br' ? /^(?:baus-[123]|aframe-)/.test(slug) : /^(?:river|garden)/.test(slug);
+    // 08.12: BR has no «Романтик» offer any more.
+    const romantic = slug => site === 'br' ? false : /^(?:river|garden)/.test(slug);
     const selector='.brh-house,.brp-card,.bph-card';
     const cards=[...(root.matches?.(selector)?[root]:[]),...(root.querySelectorAll?.(selector)||[])];
     for (const card of cards) {

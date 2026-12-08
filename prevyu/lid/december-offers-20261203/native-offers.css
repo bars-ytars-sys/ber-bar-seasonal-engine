@@ -97,7 +97,7 @@
 #offer-hot .dec-hot-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;background:#2ed8a3;color:#1a1b19;font:700 15px/1.2 DespairDisplay,TildaSans,Arial,sans-serif;text-transform:uppercase;text-decoration:none}
 @media (min-width:701px){
   #offers-december .dec-offers-grid:has(> #offer-hot:only-child){grid-template-columns:1fr}
-  #offers-december #offer-hot.dec-hot-wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+  #offers-december #offer-hot.dec-hot-wide{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:stretch}
   #offers-december #offer-hot.dec-hot-wide > img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
   #allrecords #rec3546311701 .to-wrap > .to-grid:has(> #br-home-hot:only-child){grid-template-columns:1fr!important;max-width:1100px;margin:0 auto}
   #allrecords #rec3546311701 .to-wrap #br-home-hot:only-child{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -111,9 +111,11 @@
   :is(#br-home-hot,#offer-hot) .dec-hot-line .dec-hot-now{font-size:22px}
 }
 /* 08.12: the hot photo is only 1248px wide — never stretch it; the tall column gets a blurred copy behind it. */
-#offer-hot .dec-hot-media{position:relative;overflow:hidden;background:#15202a center/cover var(--bg)}
+#offer-hot .dec-hot-media{position:relative;overflow:hidden;background:#14233d}
 #offer-hot .dec-hot-media > img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center}
 @media (min-width:701px){
-  #offers-december #offer-hot.dec-hot-wide .dec-hot-media{display:flex;align-items:center}
-  #offer-hot .dec-hot-media::before{content:"";position:absolute;inset:-30px;background:inherit;filter:blur(22px) brightness(.75);transform:scale(1.1)}
+  /* The photo's night sky continues upwards in its own colour; the photo sits at the bottom, unscaled. */
+  #offers-december #offer-hot.dec-hot-wide .dec-hot-media{display:flex;align-items:flex-end}
+  #offers-december #offer-hot.dec-hot-wide .dec-hot-media > img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+  #offer-hot .dec-hot-media::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/90px 70px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.35) 0 1px,transparent 1.5px) 0 0/130px 110px;opacity:.6}
 }

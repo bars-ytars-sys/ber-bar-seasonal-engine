@@ -122,3 +122,8 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   }[v]; if (!css) return;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 })();
+// Тест прокрутки для iPhone-симулятора: только с ?bpscroll=N (пикселей за шаг), обычных посетителей не касается.
+(function () {
+  const v = +new URLSearchParams(location.search).get('bpscroll'); if (!v) return;
+  addEventListener('load', () => setTimeout(() => { let y = 0; const t = setInterval(() => { y += v; scrollTo(0, y); if (y > 2500) clearInterval(t); }, 16); }, 2500), {once: true});
+})();

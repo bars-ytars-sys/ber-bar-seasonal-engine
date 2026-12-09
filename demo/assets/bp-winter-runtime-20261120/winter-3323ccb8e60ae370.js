@@ -112,18 +112,9 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   addEventListener('load', run, {once: true});
 })();
 
-// Шапка на iPhone: при прокрутке вниз пропадает содержимое фиксированной шапки (остаётся зелёная полоса). Тест: ?hdrfix=1 или ?hdrfix=2, пока только по флагу.
+// Шапка на iPhone (владелец 09.12, давний баг): iOS Safari переставал рисовать содержимое фиксированной шапки, оставалась пустая зелёная полоса. Шапка — на отдельном слое.
 (function () {
-  const v = new URLSearchParams(location.search).get('hdrfix') || sessionStorage.getItem('bp-hdrfix'); if (!v) return;
-  sessionStorage.setItem('bp-hdrfix', v);
-  const css = {
-    '1': '#rec1185050691 .t396__artboard{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}#rec1185050691 .t396__elem{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}',
-    '2': '#rec1185050691 .t396__artboard,#rec1185050691 .t396__carrier,#rec1185050691 .t396__filter{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);will-change:transform}#rec1185050691 .t396__elem{will-change:transform}'
-  }[v]; if (!css) return;
-  const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
-})();
-// Тест прокрутки для iPhone-симулятора: только с ?bpscroll=N (пикселей за шаг), обычных посетителей не касается.
-(function () {
-  const v = +new URLSearchParams(location.search).get('bpscroll'); if (!v) return;
-  addEventListener('load', () => setTimeout(() => { let y = 0; const t = setInterval(() => { y += v; scrollTo(0, y); if (y > 2500) clearInterval(t); }, 16); }, 2500), {once: true});
+  const s = document.createElement('style');
+  s.textContent = '@media (max-width:959px){#rec1185050691 .t396__artboard{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}#rec1185050691 .t396__elem{-webkit-backface-visibility:hidden;backface-visibility:hidden}}';
+  document.head.appendChild(s);
 })();

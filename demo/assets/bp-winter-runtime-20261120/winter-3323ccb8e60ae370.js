@@ -74,3 +74,40 @@
 
 // Пункт меню «Подарочные сертификаты»: где на странице нет попапа #certificate (/split, /booking), ведём на страницу заказа сертификата.
 addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]');if(!a||document.querySelector('[data-tooltip-hook="#certificate"]'))return;e.preventDefault();e.stopImmediatePropagation();location.href='https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/bp-certificate-order/index.html?v=7059609';},true);
+
+// Правки Валерии 09.12: меню (без NEW у Шале, 🎁 у сертификатов), без BBQ-веранды, /special — чан скрыт, завтраки без промокода, три карточки в ряд.
+(function () {
+  const A = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/';
+  const card = (img, alt, t, body, btn, href, ext) => '<article class="bo-card"><div class="bo-pic" role="img" aria-label="' + alt + '" style="background-image:url(\'' + A + img + '\')"></div><div class="bo-body"><h3 class="bo-t">' + t + '</h3>' + body + '<div class="bo-actions"><a class="bo-btn" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + btn + '</a></div><p class="bo-terms"><em>Акции не суммируются.</em></p></div></article>';
+  function texts() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => /BBQ|ШАЛЕ - NEW|^Подарочные сертификаты$/.test(n.nodeValue.trim()) ? 1 : 2});
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(n => {
+      let v = n.nodeValue.replace(/\s+или\s+в\s+BBQ[\s-]веранду/, '').replace(/\s*С\s+меню\s+вы\s+также\s+можете\s+ознакомиться\s+на\s+территории\s+BBQ[\s-]веранды\./, '').replace('ШАЛЕ - NEW', 'ШАЛЕ');
+      if (v.trim() === 'Подарочные сертификаты' && n.parentElement.closest('#rec1185050696')) v = v.replace('сертификаты', 'сертификаты 🎁');
+      if (v !== n.nodeValue) n.nodeValue = v;
+    });
+  }
+  function special() {
+    const grid = location.pathname.replace(/\/$/, '') === '/special' && document.querySelector('#rec4154603401 .bo-grid');
+    if (!grid || grid.dataset.bpv) return;
+    grid.dataset.bpv = '1';
+    document.getElementById('bo-warming-weekdays')?.remove();
+    const z = document.getElementById('bo-zavtrak');
+    if (z) {
+      z.querySelectorAll('.bo-d').forEach(p => { if (/Промокод/.test(p.textContent)) p.remove(); });
+      const b = z.querySelector('.bo-btn'); if (b) { b.textContent = 'Выбрать даты'; b.href = '/booking'; }
+      z.insertAdjacentHTML('beforebegin',
+        card('demo/assets/bp-winter-20261124/split-winter-20261125.webp', 'Отдых зимой с оплатой частями через Яндекс Сплит', 'Отдых сейчас — оплата потом!',
+          '<p class="bo-d">Отдых — это радость, которую не хочется откладывать. Забронируйте его уже сегодня, а стоимость разбейте на удобные платежи через Яндекс Сплит.</p><ul class="bo-list"><li>до 6 месяцев, без переплат</li><li>оформление через менеджера</li></ul>',
+          'Узнать подробнее', 'https://t.me/bazabarskie_polya', true) +
+        card('demo/assets/bp-winter-20261124/certificates/certificate-winter-morning-20261125.webp', 'Подарочный сертификат «Барские поля»', 'Подарочный сертификат',
+          '<p class="bo-d">Подарите отдых в «Барских полях». Выберите оформление и номинал сертификата.</p><p class="bo-d">Действует на проживание и дополнительные услуги при новом бронировании.</p>',
+          'Подробнее про сертификат', A + 'prevyu/lid/bp-certificate-order/index.html?v=7059609'));
+    }
+    const st = document.createElement('style'); st.textContent = '#rec1753397881,#rec1753397891{display:none!important}@media(min-width:900px){#rec4154603401 .bo-grid{grid-template-columns:repeat(3,1fr)!important}}'; document.head.appendChild(st);
+  }
+  function run() { texts(); special(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, {once: true}); else run();
+  addEventListener('load', run, {once: true});
+})();

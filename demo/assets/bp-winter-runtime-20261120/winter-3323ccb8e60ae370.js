@@ -150,3 +150,9 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   s.textContent = v === '2' ? '#rec1185050691 .t396__artboard{-webkit-transform:none!important;transform:none!important}' : '#bp-winter-snow{display:none!important}';
   document.head.appendChild(s);
 })();
+// Тест для iPhone-симулятора: ?hv=4 — без zoom у элементов шапки; ?hv=5 — перерисовка шапки раз в 0,7 с.
+(function () {
+  const v = (location.search.match(/[?&]hv=(\d)/) || [])[1];
+  if (v === '4') { const s = document.createElement('style'); s.textContent = '#rec1185050691 .t396__elem{zoom:1!important}'; document.head.appendChild(s); }
+  if (v === '5') setInterval(() => { const a = document.querySelector('#rec1185050691 .t396__artboard'); if (a) { a.style.opacity = a.style.opacity === '0.999' ? '1' : '0.999'; } }, 700);
+})();

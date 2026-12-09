@@ -129,6 +129,8 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
     if (a) { const cs = getComputedStyle(a); lines.push('art ' + a.className.replace('t396__artboard', '') + ' pos=' + cs.position + ' tf=' + cs.transform.slice(0, 30) + ' r=' + JSON.stringify(a.getBoundingClientRect().toJSON(), (k, v) => typeof v === 'number' ? Math.round(v) : v)); }
     (r ? [...r.querySelectorAll('.t396__elem')].slice(0, 6) : []).forEach(e => { const cs = getComputedStyle(e), b = e.getBoundingClientRect(), at = e.querySelector('.tn-atom'), as = at && getComputedStyle(at);
       lines.push(e.dataset.elemId.slice(-5) + ' ' + Math.round(b.left) + ',' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' op' + cs.opacity + ' ' + cs.visibility[0] + ' ' + cs.display + ' z' + cs.zoom + ' tf' + cs.transform.slice(0, 18) + ' atom op' + (as && as.opacity) + ' ' + (as && as.visibility[0]) + ' ' + (at && Math.round(at.getBoundingClientRect().top))); });
+    [[60, 28], [350, 28], [200, 50]].forEach(([x, y]) => { const st = document.elementsFromPoint(x, y).slice(0, 4).map(e => (e.id || '') + '.' + String(e.className).slice(0, 28) + '(' + getComputedStyle(e).zIndex + ')'); lines.push('pt' + x + ',' + y + ': ' + st.join(' > ')); });
+    lines.push('keep=' + !!document.querySelector('.bp-hdr-keep') + ' hv=' + (location.search.match(/hv=(\d)/) || [])[1]);
     const sn = document.getElementById('bp-winter-snow'); if (sn) { const c = getComputedStyle(sn); lines.push('snow z' + c.zIndex + ' top' + c.top + ' pos' + c.position); }
     box.textContent = lines.join('\n');
   };
@@ -140,4 +142,11 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   const add = () => { const a = document.querySelector('#rec1185050691 .t396__artboard'); if (!a || a.querySelector('.bp-hdr-keep')) return !!a;
     const d = document.createElement('div'); d.className = 'bp-hdr-keep'; d.style.cssText = 'position:absolute;left:0;right:0;top:100%;height:1px;background:#314c44;pointer-events:none;z-index:1'; a.appendChild(d); return true; };
   if (!add()) { const t = setInterval(() => { if (add()) clearInterval(t); }, 200); setTimeout(() => clearInterval(t), 15000); }
+})();
+// Тест для iPhone-симулятора: ?hv=2 — без translate3d у шапки; ?hv=3 — без снежного слоя.
+(function () {
+  const v = (location.search.match(/[?&]hv=(\d)/) || [])[1]; if (v !== '2' && v !== '3') return;
+  const s = document.createElement('style');
+  s.textContent = v === '2' ? '#rec1185050691 .t396__artboard{-webkit-transform:none!important;transform:none!important}' : '#bp-winter-snow{display:none!important}';
+  document.head.appendChild(s);
 })();

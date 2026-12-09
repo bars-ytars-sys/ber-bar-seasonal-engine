@@ -8,5 +8,5 @@
   const pick = rg ? custom.slice(+rg[1], +rg[2] + 1) : part === 'all' ? custom : part === 'a' ? custom.slice(0, half) : part === 'b' ? custom.slice(half) : custom.filter((s, i) => String(i) === part);
   pick.forEach(s => s.remove());
   window.__hxlist = pick.map(s => (s.id || '') + ':' + s.textContent.replace(/\s+/g, ' ').slice(0, 60));
-  window.__hx = 'hx-d ' + part + ' removed ' + pick.length + '/' + custom.length;
+  window.__hx = 'hx-d ' + part + ' removed ' + pick.length + '/' + custom.length + ' :: ' + window.__hxlist.join(' | ').slice(0, 700);
 })();

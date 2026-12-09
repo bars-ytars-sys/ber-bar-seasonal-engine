@@ -112,69 +112,11 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   addEventListener('load', run, {once: true});
 })();
 
-// Шапка на iPhone (владелец 09.12, давний баг): iOS Safari переставал рисовать содержимое фиксированной шапки, оставалась пустая зелёная полоса. Шапка — на отдельном слое.
+// Шапка на iPhone (владелец 09.12, давний баг): на главной iOS Safari не рисовал содержимое шапки — пустая зелёная полоса.
+// Причина — блок Annexx (annexxStyle819) даёт контейнерам шапки z-index:9999; без него шапка рисуется (проверено в симуляторе iPhone 17).
 (function () {
+  if (location.pathname.replace(/\/$/, '') !== '') return;
   const s = document.createElement('style');
-  s.textContent = '@media (max-width:959px){#rec1185050691 .t396__artboard{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}#rec1185050691 .t396__elem{-webkit-backface-visibility:hidden;backface-visibility:hidden}}';
+  s.textContent = '@media (max-width:959px){#t-header.zindex-annexx,#rec1185050691.zindex-annexx{z-index:auto!important}}';
   document.head.appendChild(s);
-})();
-// Диагностика шапки для iPhone-симулятора: только с ?hdiag=1.
-(function () {
-  if (!/[?&]hdiag=/.test(location.search)) return;
-  const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:0;right:0;bottom:120px;z-index:2147483647;background:#fff;color:#000;font:10px/1.25 monospace;margin:0;padding:4px;white-space:pre-wrap;max-height:45vh;overflow:hidden';
-  const tick = () => {
-    if (!box.isConnected && document.body) document.body.appendChild(box);
-    const r = document.getElementById('rec1185050691'), a = r && r.querySelector('.t396__artboard');
-    const lines = ['v=hdr10 hx=' + window.__hx + ' cv=' + (document.getElementById('bp-canvas') ? getComputedStyle(document.getElementById('bp-canvas')).display : 'none-el') + ' hiv=' + document.body.classList.contains('bp-hero-in-view') + ' ' + document.documentElement.className.match(/bp-entry-\w+/g) + ' rec op=' + getComputedStyle(document.querySelector('.t-records')).opacity + ' w=' + document.querySelectorAll('.demo-ny-mobile').length + ' row ' +  + innerWidth + ' y=' + Math.round(scrollY) + ' scal=' + (window.t396_isOnlyScalableBrowser ? t396_isOnlyScalableBrowser() : '?') + ' zoom=' + (r && r.style.getPropertyValue('--zoom'))];
-    if (a) { const cs = getComputedStyle(a); lines.push('art ' + a.className.replace('t396__artboard', '') + ' pos=' + cs.position + ' tf=' + cs.transform.slice(0, 30) + ' r=' + JSON.stringify(a.getBoundingClientRect().toJSON(), (k, v) => typeof v === 'number' ? Math.round(v) : v)); }
-    (r ? [...r.querySelectorAll('.t396__elem')].slice(0, 6) : []).forEach(e => { const cs = getComputedStyle(e), b = e.getBoundingClientRect(), at = e.querySelector('.tn-atom'), as = at && getComputedStyle(at);
-      lines.push(e.dataset.elemId.slice(-5) + ' ' + Math.round(b.left) + ',' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' op' + cs.opacity + ' ' + cs.visibility[0] + ' ' + cs.display + ' z' + cs.zoom + ' tf' + cs.transform.slice(0, 18) + ' atom op' + (as && as.opacity) + ' ' + (as && as.visibility[0]) + ' ' + (at && Math.round(at.getBoundingClientRect().top))); });
-    [[60, 28], [350, 28], [200, 50]].forEach(([x, y]) => { const st = document.elementsFromPoint(x, y).slice(0, 4).map(e => (e.id || '') + '.' + String(e.className).slice(0, 28) + '(' + getComputedStyle(e).zIndex + ')'); lines.push('pt' + x + ',' + y + ': ' + st.join(' > ')); });
-    lines.push('keep=' + !!document.querySelector('.bp-hdr-keep') + ' hv=' + (location.search.match(/hv=(\d)/) || [])[1]);
-    const sn = document.getElementById('bp-winter-snow'); if (sn) { const c = getComputedStyle(sn); lines.push('snow z' + c.zIndex + ' top' + c.top + ' pos' + c.position); }
-    box.textContent = lines.join('\n');
-  };
-  setInterval(tick, 1000);
-})();
-// Тест для iPhone-симулятора: ?hv=1 — видимая 1px-полоса под шапкой (как второй ряд, при котором iOS рисует шапку, находка 08.12).
-(function () {
-  if (!/[?&]hv=1/.test(location.search)) return;
-  const add = () => { const a = document.querySelector('#rec1185050691 .t396__artboard'); if (!a || a.querySelector('.bp-hdr-keep')) return !!a;
-    const d = document.createElement('div'); d.className = 'bp-hdr-keep'; d.style.cssText = 'position:absolute;left:0;right:0;top:100%;height:1px;background:#314c44;pointer-events:none;z-index:1'; a.appendChild(d); return true; };
-  if (!add()) { const t = setInterval(() => { if (add()) clearInterval(t); }, 200); setTimeout(() => clearInterval(t), 15000); }
-})();
-// Тест для iPhone-симулятора: ?hv=2 — без translate3d у шапки; ?hv=3 — без снежного слоя.
-(function () {
-  const v = (location.search.match(/[?&]hv=(\d)/) || [])[1]; if (v !== '2' && v !== '3') return;
-  const s = document.createElement('style');
-  s.textContent = v === '2' ? '#rec1185050691 .t396__artboard{-webkit-transform:none!important;transform:none!important}' : '#bp-winter-snow{display:none!important}';
-  document.head.appendChild(s);
-})();
-// Тест для iPhone-симулятора: ?hv=4 — без zoom у элементов шапки; ?hv=5 — перерисовка шапки раз в 0,7 с.
-(function () {
-  const v = (location.search.match(/[?&]hv=(\d)/) || [])[1];
-  if (v === '4') setInterval(() => document.querySelectorAll('#rec1185050691 .t396__elem').forEach(e => e.style.setProperty('zoom', '1', 'important')), 500);
-  if (v === '5') setInterval(() => { const a = document.querySelector('#rec1185050691 .t396__artboard'); if (a) { a.style.opacity = a.style.opacity === '0.999' ? '1' : '0.999'; } }, 700);
-})();
-// Тест для iPhone-симулятора: ?hv=6 — убрать «второй ряд» .demo-ny-mobile из шапки главной; ?hv=7 — ряд видимый, 1px цвета шапки.
-(function () {
-  const v = (location.search.match(/[?&]hv=(\d)/) || [])[1];
-  if (v === '6') { let n = 0; const t = setInterval(() => { document.querySelectorAll('.demo-ny-mobile').forEach(r => r.remove()); if (++n > 40) clearInterval(t); }, 250); }
-  if (v === '7') { const s = document.createElement('style'); s.textContent = '#t-header .demo-ny-mobile:not([hidden]){opacity:1!important;background:#314c44!important}#t-header .demo-ny-mobile>*{visibility:hidden!important}'; document.head.appendChild(s); }
-})();
-// Тест для iPhone-симулятора: ?hv=8 — без стиля bp-demo-stable-entry; ?hv=9 — .t-records видимы с самого начала.
-(function () {
-  const v = (location.search.match(/[?&]hv=(\d)/) || [])[1];
-  if (v === '8') { const kill = () => document.getElementById('bp-demo-stable-entry')?.remove(); kill(); document.addEventListener('DOMContentLoaded', kill); setTimeout(kill, 500); setTimeout(kill, 1400); }
-  if (v === '9') { const s = document.createElement('style'); s.textContent = '.t-records{opacity:1!important;transition:none!important}'; document.head.appendChild(s); }
-})();
-// Тест для iPhone-симулятора: ?hc=1 — слой листопада #bp-canvas не выключать у первого экрана (только прозрачный).
-(function () {
-  if (!/[?&]hc=1/.test(location.search)) return;
-  const s = document.createElement('style'); s.textContent = 'body.bp-hero-in-view #bp-canvas{display:block!important;opacity:0!important}'; document.head.appendChild(s);
-})();
-// Тест для iPhone-симулятора: ?ho=1 — overflow:hidden у шапки; ?hx=1 — подгрузить demo/tests/hx.js без кеша.
-(function () {
-  if (/[?&]ho=1/.test(location.search)) { const s = document.createElement('style'); s.textContent = '@media (max-width:959px){#rec1185050691 .t396__artboard{overflow:hidden!important}}'; document.head.appendChild(s); }
-  if (/[?&]hx=1/.test(location.search)) { const sc = document.createElement('script'); sc.src = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/tests/hx.js?r=' + Date.now(); document.head.appendChild(sc); }
 })();

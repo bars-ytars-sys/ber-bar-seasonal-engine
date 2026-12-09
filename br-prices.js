@@ -46,7 +46,7 @@
   };
   const bySlugName = Object.fromEntries(Object.entries(DATA).map(([s, d]) => [d[0].toUpperCase().replace(/Ё/g, 'Е'), s]));
   const slugOfName = t => bySlugName[(t || '').trim().replace(/\s+Тиффани$/i, '').toUpperCase().replace(/Ё/g, 'Е').replace(/A/g, 'А')];
-  const set = (el, html) => { if (el && el.dataset.bbp !== html) { el.innerHTML = html; el.dataset.bbp = html; } };
+  const set = (el, html) => { if (!el) return; el.setAttribute('data-hot', ''); /* old T123 plaque script skips [data-hot] */ if (el.dataset.bbpSrc !== html || el.innerHTML !== el.dataset.bbpOut) { el.innerHTML = html; el.dataset.bbpSrc = html; el.dataset.bbpOut = el.innerHTML; } };
   const strike = (o, n, unit) => o > n ? `<s class="bbp-old">от ${rub(o)} ₽</s> от ${rub(n)} ₽${unit}` : `от ${rub(n)} ₽${unit}`;
 
   function housePage() {

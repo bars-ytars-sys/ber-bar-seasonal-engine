@@ -111,3 +111,14 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, {once: true}); else run();
   addEventListener('load', run, {once: true});
 })();
+
+// Шапка на iPhone: при прокрутке вниз пропадает содержимое фиксированной шапки (остаётся зелёная полоса). Тест: ?hdrfix=1 или ?hdrfix=2, пока только по флагу.
+(function () {
+  const v = new URLSearchParams(location.search).get('hdrfix') || sessionStorage.getItem('bp-hdrfix'); if (!v) return;
+  sessionStorage.setItem('bp-hdrfix', v);
+  const css = {
+    '1': '#rec1185050691 .t396__artboard{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}#rec1185050691 .t396__elem{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}',
+    '2': '#rec1185050691 .t396__artboard,#rec1185050691 .t396__carrier,#rec1185050691 .t396__filter{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);will-change:transform}#rec1185050691 .t396__elem{will-change:transform}'
+  }[v]; if (!css) return;
+  const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+})();

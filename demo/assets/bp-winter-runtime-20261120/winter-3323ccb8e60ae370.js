@@ -125,7 +125,7 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   const tick = () => {
     if (!box.isConnected && document.body) document.body.appendChild(box);
     const r = document.getElementById('rec1185050691'), a = r && r.querySelector('.t396__artboard');
-    const lines = ['v=hdr9 cv=' + (document.getElementById('bp-canvas') ? getComputedStyle(document.getElementById('bp-canvas')).display : 'none-el') + ' hiv=' + document.body.classList.contains('bp-hero-in-view') + ' ' + document.documentElement.className.match(/bp-entry-\w+/g) + ' rec op=' + getComputedStyle(document.querySelector('.t-records')).opacity + ' w=' + document.querySelectorAll('.demo-ny-mobile').length + ' row ' +  + innerWidth + ' y=' + Math.round(scrollY) + ' scal=' + (window.t396_isOnlyScalableBrowser ? t396_isOnlyScalableBrowser() : '?') + ' zoom=' + (r && r.style.getPropertyValue('--zoom'))];
+    const lines = ['v=hdr10 hx=' + window.__hx + ' cv=' + (document.getElementById('bp-canvas') ? getComputedStyle(document.getElementById('bp-canvas')).display : 'none-el') + ' hiv=' + document.body.classList.contains('bp-hero-in-view') + ' ' + document.documentElement.className.match(/bp-entry-\w+/g) + ' rec op=' + getComputedStyle(document.querySelector('.t-records')).opacity + ' w=' + document.querySelectorAll('.demo-ny-mobile').length + ' row ' +  + innerWidth + ' y=' + Math.round(scrollY) + ' scal=' + (window.t396_isOnlyScalableBrowser ? t396_isOnlyScalableBrowser() : '?') + ' zoom=' + (r && r.style.getPropertyValue('--zoom'))];
     if (a) { const cs = getComputedStyle(a); lines.push('art ' + a.className.replace('t396__artboard', '') + ' pos=' + cs.position + ' tf=' + cs.transform.slice(0, 30) + ' r=' + JSON.stringify(a.getBoundingClientRect().toJSON(), (k, v) => typeof v === 'number' ? Math.round(v) : v)); }
     (r ? [...r.querySelectorAll('.t396__elem')].slice(0, 6) : []).forEach(e => { const cs = getComputedStyle(e), b = e.getBoundingClientRect(), at = e.querySelector('.tn-atom'), as = at && getComputedStyle(at);
       lines.push(e.dataset.elemId.slice(-5) + ' ' + Math.round(b.left) + ',' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' op' + cs.opacity + ' ' + cs.visibility[0] + ' ' + cs.display + ' z' + cs.zoom + ' tf' + cs.transform.slice(0, 18) + ' atom op' + (as && as.opacity) + ' ' + (as && as.visibility[0]) + ' ' + (at && Math.round(at.getBoundingClientRect().top))); });
@@ -172,4 +172,9 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
 (function () {
   if (!/[?&]hc=1/.test(location.search)) return;
   const s = document.createElement('style'); s.textContent = 'body.bp-hero-in-view #bp-canvas{display:block!important;opacity:0!important}'; document.head.appendChild(s);
+})();
+// Тест для iPhone-симулятора: ?ho=1 — overflow:hidden у шапки; ?hx=1 — подгрузить demo/tests/hx.js без кеша.
+(function () {
+  if (/[?&]ho=1/.test(location.search)) { const s = document.createElement('style'); s.textContent = '@media (max-width:959px){#rec1185050691 .t396__artboard{overflow:hidden!important}}'; document.head.appendChild(s); }
+  if (/[?&]hx=1/.test(location.search)) { const sc = document.createElement('script'); sc.src = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/tests/hx.js?r=' + Date.now(); document.head.appendChild(sc); }
 })();

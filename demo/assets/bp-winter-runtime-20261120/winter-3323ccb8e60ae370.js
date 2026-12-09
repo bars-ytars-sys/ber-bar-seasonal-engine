@@ -134,3 +134,10 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   };
   setInterval(tick, 1000);
 })();
+// Тест для iPhone-симулятора: ?hv=1 — видимая 1px-полоса под шапкой (как второй ряд, при котором iOS рисует шапку, находка 08.12).
+(function () {
+  if (!/[?&]hv=1/.test(location.search)) return;
+  const add = () => { const a = document.querySelector('#rec1185050691 .t396__artboard'); if (!a || a.querySelector('.bp-hdr-keep')) return !!a;
+    const d = document.createElement('div'); d.className = 'bp-hdr-keep'; d.style.cssText = 'position:absolute;left:0;right:0;top:100%;height:1px;background:#314c44;pointer-events:none;z-index:1'; a.appendChild(d); return true; };
+  if (!add()) { const t = setInterval(() => { if (add()) clearInterval(t); }, 200); setTimeout(() => clearInterval(t), 15000); }
+})();

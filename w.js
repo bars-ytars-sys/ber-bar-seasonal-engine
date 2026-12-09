@@ -848,3 +848,6 @@ if (location.hostname === "ecobr.ru") {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+// 09.12: prices, strike-through and house names live in br-prices.js (edit there; cache-busted every 10 min).
+(() => { const s = document.createElement('script'); s.src = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/br-prices.js?v=' + Math.floor(Date.now() / 6e5); s.defer = true; document.head.append(s); })();

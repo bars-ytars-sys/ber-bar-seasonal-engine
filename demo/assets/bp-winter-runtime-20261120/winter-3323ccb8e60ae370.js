@@ -71,3 +71,6 @@
   document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
   reduced.addEventListener('change',()=>reduced.matches?pause():resume());
 })();
+
+// Пункт меню «Подарочные сертификаты»: где на странице нет попапа #certificate (/split, /booking), ведём на страницу заказа сертификата.
+addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]');if(!a||document.querySelector('[data-tooltip-hook="#certificate"]'))return;e.preventDefault();e.stopImmediatePropagation();location.href='https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/bp-certificate-order/index.html?v=7059609';},true);

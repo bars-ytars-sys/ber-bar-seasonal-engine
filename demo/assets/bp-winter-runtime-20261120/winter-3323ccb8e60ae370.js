@@ -118,3 +118,19 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   s.textContent = '@media (max-width:959px){#rec1185050691 .t396__artboard{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}#rec1185050691 .t396__elem{-webkit-backface-visibility:hidden;backface-visibility:hidden}}';
   document.head.appendChild(s);
 })();
+// Диагностика шапки для iPhone-симулятора: только с ?hdiag=1.
+(function () {
+  if (!/[?&]hdiag=/.test(location.search)) return;
+  const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:0;right:0;bottom:120px;z-index:2147483647;background:#fff;color:#000;font:10px/1.25 monospace;margin:0;padding:4px;white-space:pre-wrap;max-height:45vh;overflow:hidden';
+  const tick = () => {
+    if (!box.isConnected && document.body) document.body.appendChild(box);
+    const r = document.getElementById('rec1185050691'), a = r && r.querySelector('.t396__artboard');
+    const lines = ['v=hdr2 w=' + innerWidth + ' y=' + Math.round(scrollY) + ' scal=' + (window.t396_isOnlyScalableBrowser ? t396_isOnlyScalableBrowser() : '?') + ' zoom=' + (r && r.style.getPropertyValue('--zoom'))];
+    if (a) { const cs = getComputedStyle(a); lines.push('art ' + a.className.replace('t396__artboard', '') + ' pos=' + cs.position + ' tf=' + cs.transform.slice(0, 30) + ' r=' + JSON.stringify(a.getBoundingClientRect().toJSON(), (k, v) => typeof v === 'number' ? Math.round(v) : v)); }
+    (r ? [...r.querySelectorAll('.t396__elem')].slice(0, 6) : []).forEach(e => { const cs = getComputedStyle(e), b = e.getBoundingClientRect(), at = e.querySelector('.tn-atom'), as = at && getComputedStyle(at);
+      lines.push(e.dataset.elemId.slice(-5) + ' ' + Math.round(b.left) + ',' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' op' + cs.opacity + ' ' + cs.visibility[0] + ' ' + cs.display + ' z' + cs.zoom + ' tf' + cs.transform.slice(0, 18) + ' atom op' + (as && as.opacity) + ' ' + (as && as.visibility[0]) + ' ' + (at && Math.round(at.getBoundingClientRect().top))); });
+    const sn = document.getElementById('bp-winter-snow'); if (sn) { const c = getComputedStyle(sn); lines.push('snow z' + c.zIndex + ' top' + c.top + ' pos' + c.position); }
+    box.textContent = lines.join('\n');
+  };
+  setInterval(tick, 1000);
+})();

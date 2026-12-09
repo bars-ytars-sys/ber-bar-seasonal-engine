@@ -27,44 +27,45 @@ function writeText(context, text, x, y, size, {family = sans, color = '#233b32',
 }
 
 export function drawCertificate(sheet, photo, logo, {name, nominal, number = '', requiresConfirmation = false}) {
+  // Portrait A4, same look as the preview card on the order page (owner 09.12): photo on top, paper below.
   const context = sheet.getContext('2d', {alpha: false});
   const write = (...parts) => writeText(context, ...parts);
-  context.setTransform(2, 0, 0, 2, 0, 0);
+  context.setTransform(sheet.width / 848, 0, 0, sheet.height / 1200, 0, 0);
   context.fillStyle = '#fff9ee';
-  context.fillRect(0, 0, 1200, 848);
-  cover(context, photo, 24, 24, 510, 800);
+  context.fillRect(0, 0, 848, 1200);
+  cover(context, photo, 24, 24, 800, 500);
 
-  const left = 585;
+  const left = 64, width = 720;
   context.fillStyle = '#233b32';
-  context.fillRect(left, 58, 232, 57);
-  context.drawImage(logo, left + 18, 68, 196, 196 * logo.naturalHeight / logo.naturalWidth);
-  write('Проживание и дополнительные услуги', left, 157, 20, {color: '#506256'});
-  write('Подарочный', left, 242, 65, {family: serif});
-  write('сертификат', left, 313, 65, {family: serif});
+  context.fillRect(left, 556, 232, 57);
+  context.drawImage(logo, left + 18, 566, 196, 196 * logo.naturalHeight / logo.naturalWidth);
+  write('Проживание и дополнительные услуги', left, 660, 20, {color: '#506256', width});
+  write('Подарочный', left, 735, 62, {family: serif, width});
+  write('сертификат', left, 803, 62, {family: serif, width});
 
-  write('Кому', left, 388, 19, {color: '#506256'});
-  write(name || 'Имя получателя', left, 440, 40, {family: serif, width: 555});
+  write('Кому', left, 860, 19, {color: '#506256'});
+  write(name || 'Имя получателя', left, 905, 38, {family: serif, width});
 
   context.fillStyle = '#e0e7d4';
-  context.fillRect(left, 481, 545, 122);
-  write('Номинал', left + 24, 516, 19, {color: '#506256'});
+  context.fillRect(left, 930, width, 108);
+  write('Номинал', left + 24, 963, 19, {color: '#506256'});
   const amount = Number.isSafeInteger(nominal) ? rubles.format(nominal) + ' ₽' : '— ₽';
-  write(amount, left + 24, 578, 48, {family: serif, width: 495});
+  write(amount, left + 24, 1017, 46, {family: serif, width: width - 48});
 
-  write('№ ' + (number || '—'), left, 663, 24, {width: 545});
+  write('№ ' + (number || '—'), left, 1080, 22, {width});
   context.fillStyle = '#cec9b7';
-  context.fillRect(left, 699, 545, 1);
-  write(requiresConfirmation ? 'Действует на новое бронирование после подтверждения оплаты.' : 'Действует на новое бронирование.', left, 746, 19, {color: '#506256'});
-  write('Можно использовать через пять дней после покупки.', left, 775, 19, {color: '#506256'});
+  context.fillRect(left, 1102, width, 1);
+  write(requiresConfirmation ? 'Действует на новое бронирование после подтверждения оплаты.' : 'Действует на новое бронирование.', left, 1138, 18, {color: '#506256', width});
+  write('Можно использовать через пять дней после покупки.', left, 1165, 18, {color: '#506256', width});
 
   sheet.setAttribute('aria-label', 'Сертификат. Получатель: ' + (name || 'не указан') +
     '. Номинал: ' + amount + '. Номер: ' + (number || 'не указан') + '.');
 }
 
 function jpegToPdf(jpeg, width, height) {
-  // A one-page A4 PDF embedding the JPEG preview at full resolution.
-  const pageWidth = 841.89;
-  const pageHeight = 595.28;
+  // A one-page portrait A4 PDF embedding the JPEG preview at full resolution.
+  const pageWidth = 595.28;
+  const pageHeight = 841.89;
   const encoder = new TextEncoder();
   const chunks = [];
   const offsets = [0];

@@ -15,7 +15,7 @@
     .manager-form .primary { justify-self: start; border: 0; }
     .manager-form .form-status { margin: 0; }
     .certificate-preview { margin: 0; min-width: 0; }
-    .certificate-preview canvas { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 10px; }
+    .certificate-preview canvas { display: block; width: 100%; max-width: 470px; height: auto; background: var(--paper); border-radius: 10px; }
     @media (max-width: 780px) { .manager-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -52,7 +52,7 @@
       </form>
       <figure class="certificate-preview">
         <figcaption class="preview-label">Предпросмотр PDF</figcaption>
-        <canvas id="certificate-sheet" width="2400" height="1696" role="img" aria-label="Макет подарочного сертификата"></canvas>
+        <canvas id="certificate-sheet" width="1696" height="2400" role="img" aria-label="Макет подарочного сертификата"></canvas>
       </figure>
     </div>
   </main>

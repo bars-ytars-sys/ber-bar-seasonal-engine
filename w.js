@@ -851,3 +851,12 @@ if (location.hostname === "ecobr.ru") {
 
 // 09.12: prices, strike-through and house names live in br-prices.js (edit there; cache-busted every 10 min).
 (() => { const s = document.createElement('script'); s.src = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/br-prices.js?v=' + Math.floor(Date.now() / 6e5); s.defer = true; document.head.append(s); })();
+
+// Каникулы (10.12): 3–5 января почти всё занято — кнопка на /new-year ведёт на 5–7 января.
+(() => {
+  if (!/^\/new-year\/?$/.test(location.pathname)) return;
+  const fix = () => document.querySelectorAll('a[href*="dfrom=03-01-2027&dto=05-01-2027"]').forEach(a => {
+    a.setAttribute('href', a.getAttribute('href').replace('dfrom=03-01-2027&dto=05-01-2027', 'dfrom=05-01-2027&dto=07-01-2027'));
+  });
+  fix(); addEventListener('DOMContentLoaded', fix); addEventListener('load', fix);
+})();

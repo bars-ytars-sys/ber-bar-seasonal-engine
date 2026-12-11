@@ -133,3 +133,21 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   let n = 0; const iv = setInterval(() => { fix(); if (++n > 50) clearInterval(iv); }, 300);
   addEventListener('load', fix, {once: true});
 })();
+
+// Новогоднее убранство домов (Валерия 11.12): фото с Диска — вторыми и далее слайдами в галерею дома. Выполняется до инициализации галереи Tilda.
+(function () {
+  const N = {barnhause1: [6, 'Барнхаус 1'], barnhause2: [5, 'Барнхаус 2'], garden1: [4, 'Гарден 1'], garden2: [3, 'Гарден 2'], garden3: [3, 'Гарден 3'], river1: [5, 'Ривер 1'], river2: [5, 'Ривер 2'], chalet: [1, 'Шале']};
+  const house = location.pathname.replace(/\/$/, '').split('/').pop(), n = N[house];
+  const el = n && [...document.querySelectorAll('[data-elem-type="gallery"][data-field-imgs-value]')].find(e => !e.closest('#rec1185057516,#rec1185057521'));
+  if (!el || el.querySelector('.t-slds__item')) return;
+  try {
+    const imgs = JSON.parse(el.getAttribute('data-field-imgs-value'));
+    const add = Array.from({length: n[0]}, (_, i) => Object.assign({}, imgs[0], {
+      lid: 'bpny' + house + i, li_imgalt: n[1] + ' — новогоднее украшение дома',
+      li_img: 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-newyear-houses-20261211/' + house + '-' + (i + 1) + '.webp'
+    }));
+    imgs.splice(1, 0, ...add);
+    el.setAttribute('data-field-imgs-value', JSON.stringify(imgs));
+    if (house === 'chalet') document.head.insertAdjacentHTML('beforeend', '<style>@media(min-width:1400px){#rec2224108671 .tn-elem .t-slds__bullet.t-slds__bullet{padding:10px 4.4px!important}}</style>'); // 42 точки в одну строку
+  } catch (e) {}
+})();

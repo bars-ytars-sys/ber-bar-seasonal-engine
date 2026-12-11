@@ -386,7 +386,7 @@ if (location.hostname === "ecobr.ru") {
   const houses = ["150592906", "106850936", "106846466", "106849776"];
   if (location.hostname !== 'ecobr.ru' || !houses.includes(page?.dataset.tildaPageId)) return;
   const load = document.createElement('script');
-  load.src = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-mixed-galleries-20261125.js?v=20261130-warm';
+  load.src = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-mixed-galleries-20261125.js?v=20261211';
   load.addEventListener('load', () => {
     document.dispatchEvent(new Event('br:mixed-gallery-ready'));
   }, { once: true });
@@ -472,22 +472,18 @@ if (location.hostname === "ecobr.ru") {
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.href = assets + 'menu-layout.css?v=3a6f4cfafa';
-    const wideStylesheet = document.createElement('link');
-    wideStylesheet.rel = 'stylesheet';
-    wideStylesheet.media = '(min-width: 1200px)';
-    wideStylesheet.href = assets + 'menu-layout-wide.css?v=81a77667b5';
+    // 11.12 (Валерия): на ПК от 1200px остаётся старое меню, поэтому menu-layout-wide.css не подключаем.
     const script = document.createElement('script');
     script.src = assets + 'menu-layout.js?v=179a774d85';
     const reset = () => {
       desktopMenuAssetsAttached = false;
       stylesheet.remove();
-      wideStylesheet.remove();
       script.remove();
     };
     stylesheet.addEventListener('error', reset, { once: true });
     script.addEventListener('error', reset, { once: true });
     stylesheet.addEventListener('load', () => document.head.append(script), { once: true });
-    document.head.append(stylesheet, wideStylesheet);
+    document.head.append(stylesheet);
   }
 
   loadDesktopMenu();

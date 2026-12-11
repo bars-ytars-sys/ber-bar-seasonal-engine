@@ -151,3 +151,25 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
     if (house === 'chalet') document.head.insertAdjacentHTML('beforeend', '<style>@media(min-width:1400px){#rec2224108671 .tn-elem .t-slds__bullet.t-slds__bullet{padding:10px 4.4px!important}}</style>'); // 42 точки в одну строку
   } catch (e) {}
 })();
+
+// Последние выходные года (Валерия 11.12): полоса под первым экраном главной, снимается сама 26 декабря. Ночь 26–27 отдельно не бронируется, поэтому 25–27.
+// /new-year: фотозона, ёлка и письма Деду Морозу под новогодними фото.
+(function () {
+  const A = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-newyear-houses-20261211/';
+  const css = t => { const s = document.createElement('style'); s.textContent = t; document.head.appendChild(s); };
+  function weekend() {
+    const wrap = document.querySelector('#rec4596018801 .bo-wrap');
+    if (!wrap || document.getElementById('bp-last-weekend') || Date.now() >= Date.parse('2026-12-26T00:00:00+03:00')) return;
+    css('#aud-holidays #bp-last-weekend{display:none!important}#bp-last-weekend{max-width:860px;margin:0 auto 20px;padding:22px 26px;border-radius:10px;background:linear-gradient(120deg,#3a5c50,#243d34);display:flex;align-items:center;justify-content:space-between;gap:16px 28px}#bp-last-weekend p{margin:0}#bp-last-weekend .bplw-t{font:300 25px/1.2 BPProductionSerif,Georgia,serif;color:#ee995d}#bp-last-weekend .bplw-d{margin-top:6px;font-size:15px;line-height:1.45;color:#eee5d5}#bp-last-weekend .bo-btn{margin:0;flex:none;align-self:center}@media(max-width:639px){#bp-last-weekend{flex-direction:column;align-items:stretch;margin-bottom:14px;padding:20px}#bp-last-weekend .bplw-t{font-size:23px}#bp-last-weekend .bo-btn{align-self:stretch;text-align:center}}');
+    wrap.insertAdjacentHTML('afterbegin', '<div id="bp-last-weekend"><div><p class="bplw-t">Последние выходные года в своём доме</p><p class="bplw-d">25–27 декабря, две ночи в зимнем лесу</p></div><a class="bo-btn" href="/booking?dfrom=2026-12-25&dto=2026-12-27&adults=2&scroll_to_rooms=1">Выбрать дом</a></div>');
+  }
+  function territory() {
+    const g = location.pathname.replace(/\/$/, '') === '/new-year' && document.querySelector('#описание .holiday-decor-gallery');
+    if (!g || document.getElementById('bp-territory')) return;
+    css('#bp-territory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}#bp-territory figure{margin:0}#bp-territory img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px}#bp-territory figcaption{margin-top:10px;font-size:15px;line-height:1.4;text-align:center;color:#eee5d5}@media(max-width:639px){#bp-territory{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}#bp-territory figure{flex:0 0 72%;scroll-snap-align:start}}');
+    g.insertAdjacentHTML('afterend', '<div id="bp-territory">' + [['photozone', 'Новогодняя фотозона', 'Фотозона в Барских полях: еловая арка с игрушками, кресло-качалка и столик'], ['tree', 'Наряженная ёлка', 'Заснеженная ёлка с игрушками и фигурками оленей у домика'], ['letters', 'Письма Деду Морозу', 'Бланки писем Деду Морозу, часы и фонарь на столике']].map(x => '<figure><img src="' + A + 'territory-' + x[0] + '.webp" alt="' + x[2] + '" width="900" height="1200" loading="lazy" decoding="async"><figcaption>' + x[1] + '</figcaption></figure>').join('') + '</div>');
+  }
+  // блок предложений страница клонирует в #aud-holidays, копию полосы там убираем
+  const run = () => { if (location.pathname === '/') weekend(); document.querySelectorAll('#aud-holidays #bp-last-weekend').forEach(e => e.remove()); territory(); };
+  run(); addEventListener('DOMContentLoaded', run); addEventListener('load', run);
+})();

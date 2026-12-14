@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Выпуск сертификата — Берёзовая роща</title>
+  <link rel="stylesheet" href="../br-winter-20261120/br-assets/br-controls.css">
+  <link rel="stylesheet" href="../br-winter-20261120/certificate/order.css?v=6">
+  <script type="module" src="manager.js?v=1"></script>
+  <style>
+    .manager-layout { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); align-items: start; gap: 36px; padding-bottom: 40px; }
+    .manager-form { display: grid; gap: 2px; }
+    .manager-form select { width: 100%; min-height: 46px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+    .manager-form .br-winter-primary { justify-self: start; margin-top: 18px; }
+    .manager-form .hint { margin: 6px 0 0; }
+    .paste { margin-bottom: 10px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface); }
+    .certificate-preview { margin: 0; min-width: 0; }
+    .certificate-preview canvas { display: block; width: 100%; max-width: 480px; height: auto; background: #fff; border-radius: 12px; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(0,0,0,.35); }
+    @media (max-width: 780px) { .manager-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="site-nav shell">
+      <span class="brand"><img src="../br-winter-20261120/br-assets/brand-logo.svg" width="178" height="56" alt="Берёзовая роща"></span>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <h1>Выпуск сертификата</h1>
+      <p>После подтверждения оплаты вставьте заявку гостя из Telegram или заполните поля вручную, проверьте макет и скачайте PDF.</p>
+    </section>
+    <div class="manager-layout">
+      <form class="manager-form" id="issue-certificate" autocomplete="off">
+        <div class="paste">
+          <label class="field" for="request">Заявка из Telegram
+            <textarea id="request" rows="4" placeholder="Вставьте текст заявки — поля заполнятся сами"></textarea>
+          </label>
+          <p class="hint" id="request-status" role="status"></p>
+        </div>
+        <label class="field" for="recipient">Кому
+          <input id="recipient" type="text" maxlength="80" required>
+        </label>
+        <label class="field" for="sender">От кого (необязательно)
+          <input id="sender" type="text" maxlength="80">
+        </label>
+        <label class="field" for="overline">Строка над заголовком (необязательно)
+          <input id="overline" type="text" maxlength="40">
+        </label>
+        <label class="field" for="greeting">Поздравление (необязательно)
+          <textarea id="greeting" maxlength="300" rows="3"></textarea>
+        </label>
+        <label class="field" for="denomination">Номинал, ₽
+          <input id="denomination" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required>
+        </label>
+        <label class="field" for="certificate-number">Номер сертификата
+          <input id="certificate-number" type="text" maxlength="36" placeholder="BR-…" required>
+        </label>
+        <label class="field" for="certificate-photo">Фото
+          <select id="certificate-photo" disabled></select>
+        </label>
+        <button class="br-winter-primary" type="submit" id="download-pdf" disabled>Скачать PDF</button>
+        <p class="hint" id="pdf-status" role="status"></p>
+      </form>
+      <figure class="certificate-preview">
+        <figcaption class="preview-label">Предпросмотр PDF</figcaption>
+        <canvas id="certificate-sheet" width="1696" height="2400" role="img" aria-label="Макет подарочного сертификата"></canvas>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

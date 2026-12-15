@@ -164,8 +164,40 @@ html:has(#bp-fast[open]),body:has(#bp-fast[open]){overflow:hidden!important;over
    clearError();form.hidden=done;preview.hidden=!done;
    title.textContent=done?'Ваша заявка':initial;dialog.scrollTop=0;
  }
+ // Only the opt-in preview counts time. No form values are persisted.
+ const timed=new URLSearchParams(location.search).get('form')==='5min';
+ const key='bp-short-form:seen:20261215';
+ let seen=false, timer, start=null, remaining=5*60*1000;
+ if(timed){try{seen=sessionStorage.getItem(key)==='1'}catch{}}
+ function stopPrompt(){
+   seen=true;clearTimeout(timer);
+   document.removeEventListener('visibilitychange',schedule);
+   if(timed){try{sessionStorage.setItem(key,'1')}catch{}}
+ }
+ function schedule(){
+   clearTimeout(timer);
+   if(seen)return;
+   if(start!==null)remaining-=Math.max(0,performance.now()-start);
+   start=null;
+   if(document.hidden)return;
+   if(remaining>0){
+     start=performance.now();
+     timer=setTimeout(schedule,Math.ceil(remaining));
+     return;
+   }
+   const busy=document.querySelector('dialog[open],.t-popup_show,.bpc-calendar-open,.nolimShow1185050696,body.locked,.t-body_popup-showed,.t-body_scroll-locked,.t-zoomer__show');
+   const focused=document.activeElement?.closest('input,textarea,select,form,[contenteditable="true"],#bb-stay');
+   const booking=document.querySelector('#bb-stay')?.getBoundingClientRect();
+   const selecting=booking && booking.height>0 && booking.top<innerHeight && booking.bottom>0;
+   if(busy||focused||selecting||document.fullscreenElement){
+     timer=setTimeout(schedule,5000);
+     return;
+   }
+   open(document.activeElement);
+ }
  function open(trigger){
    if(dialog.open)return;
+   stopPrompt();
    last=trigger;dates();screen(false);dialog.showModal();
  }
  document.addEventListener('click',e=>{
@@ -200,6 +232,10 @@ html:has(#bp-fast[open]),body:has(#bp-fast[open]){overflow:hidden!important;over
    screen(true);q('#sf-edit').focus();
  });
  const direct=location.hash==='#short-form'||(location.protocol==='file:'&&!location.hash);
+ if(timed&&!direct&&!seen){
+   document.addEventListener('visibilitychange',schedule);
+   schedule();
+ }
  if(direct||location.hash==='#aud-pick'){
    const go=()=>{
     const trigger=document.querySelector('#aud-pick [data-bp-fast]');

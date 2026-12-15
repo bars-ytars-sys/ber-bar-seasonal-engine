@@ -6906,7 +6906,7 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
       Object.assign(r, { href: REVIEWS, target: '_blank', rel: 'noopener' });
       lead.after(r);
     }
-    for (const s of document.querySelectorAll('#bp-production-hero .bp-calm__booking-full, #bp-production-hero .bp-calm__booking-short')) s.textContent = 'Цены на мои даты';
+    for (const s of document.querySelectorAll('#bp-production-hero .bp-calm__booking-full, #bp-production-hero .bp-calm__booking-short')) s.textContent = 'Выбрать даты';
     const awards = $('#bp-production-hero .bp-calm__awards');
     if (awards && !awards.dataset.audit) {
       awards.dataset.audit = '1';
@@ -6949,7 +6949,6 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
       if (d[1]) d[1].remove();
       const pic = food.querySelector('.bo-pic');
       if (pic) { const u = A + 'bp-winter-house-retouch-20261124/photo-047.webp'; pic.dataset.boImg = u; pic.style.backgroundImage = `url("${u}")`; pic.style.backgroundPosition = '50% 72%'; pic.setAttribute('aria-label', 'Завтрак на подносе в доме «Барских полей», за окном зимний лес'); }
-      const b = food.querySelector('.bo-btn'); if (b) b.textContent = 'Цены на мои даты';
       // Valeria 08.12 20:33
       food.querySelector('.bo-actions')?.insertAdjacentHTML('beforeend', '<p class="bo-terms"><em>* Действует на новые бронирования с 09.12.26.</em></p>');
     }
@@ -6957,7 +6956,6 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
     // Owner 08.12: the tub card is off; breakfasts · winter fun (centre) · New Year holidays in place of the tub card (20:05).
     if (warm) warm.classList.add('aud-hidden');
     if (grid) { [food, fun].filter(Boolean).forEach(c => grid.append(c)); grid.classList.add('aud-two'); }
-    for (const b of wrap.querySelectorAll('.bo-btn')) if (/Выбрать даты/.test(b.textContent)) b.textContent = 'Цены на мои даты';
     const rec = wrap.closest('.t-rec');
     // Owner 08.12 22:20: only the holidays card goes below the houses; breakfasts and winter fun stay under the first screen.
     let hol = null;
@@ -6976,8 +6974,8 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
   function scenarios() {
     if ($('#aud-scenarios')) return null;
     const tiles = [
-      ['Вдвоём', 'Уютный Ривер для двоих', 'Свой дом без соседей за стеной, вечер у чана под звёздами, романтическое оформление по желанию.', `от&nbsp;<b>${rub(PRICES.river1[0])}</b> за&nbsp;ночь в&nbsp;будни`, 'https://barskie-polya.ru/rivers', A + 'storis/bp-svidanie.webp'],
-      ['С детьми', 'Семьёй в лесу', 'Кроватка и стульчик для малыша бесплатно, детская площадка, игровая, горка, каток и ватрушки.', 'дома до&nbsp;6&nbsp;гостей', 'https://barskie-polya.ru/programmy/deti', W + 'dosug-tubing.webp'],
+      ['Вдвоём', 'Уютный Ривер для двоих', 'Дом без соседей за стеной. Вечером можно отдохнуть в чане под звёздами. По желанию украсим дом.', `от&nbsp;<b>${rub(PRICES.river1[0])}</b> за&nbsp;ночь в&nbsp;будни`, 'https://barskie-polya.ru/rivers', A + 'storis/bp-svidanie.webp'],
+      ['С детьми', 'Отдых всей семьёй', 'Кроватка и стульчик для малыша бесплатно, детская площадка, игровая, горка, каток и ватрушки.', 'дома до&nbsp;6&nbsp;гостей', 'https://barskie-polya.ru/programmy/deti', W + 'dosug-tubing.webp'],
       ['Компанией', 'Друзья, до 6 человек', 'Шале, Барнхаусы и Барский дом: огороженный двор, своя баня или сауна, большая кухня-гостиная.', `от&nbsp;<b>${rub(PRICES.barnhause1[0])}</b> за&nbsp;ночь в&nbsp;будни`, 'https://barskie-polya.ru/barnhauses', W + 'folk-winter-company.webp'],
       ['Праздник', 'День рождения в доме', 'Украсим дом к заезду, подготовим праздничную программу. Веранда для гостей.', 'программа «День рождения»', 'https://barskie-polya.ru/programmy/birthday', A + 'storis/bp-dr.webp']
     ];
@@ -6992,7 +6990,7 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
     if ($('#aud-included')) return null;
     const s = el('section', 'aud-inc');
     s.id = 'aud-included';
-    s.innerHTML = `<h2 class="aud-h2">Что входит в цену, а что по желанию</h2> <div class="aud-inc__grid"> <div class="aud-inc__col"><h3>Уже в стоимости дома</h3><ul> <li><b>До 31 декабря — завтрак на двоих</b>, для всех гостей</li> <li>Мангальная зона у дома, шампуры</li> <li>Кухня с посудой — можно готовить самим</li> <li>Бельё, полотенца, гель для душа, фен</li> <li>Wi‑Fi, ТВ с Кинопоиском</li> <li>Валенки в каждом доме, тулупы и самовар по запросу</li> <li>Кроватка-манеж и стульчик для малыша</li> <li>Детская площадка, игровая комната, горка и каток</li> <li>Народные костюмы для фотосессии</li> </ul></div> <div class="aud-inc__col aud-inc__col--extra"><h3>По желанию, за доплату</h3><ul> <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}.</li> <li>Баня или сауна у дома — от ${rub(6000)} за 4 часа (Шале с купелью — ${rub(7000)})</li> <li>Обед и ужин с доставкой к дому, меню по QR-коду</li> <li>Программы «Свидание года», «Полная перезагрузка», оформление дома</li> </ul> <p class="aud-inc__note">Бесплатная отмена и перенос дат — не позднее чем за 7 дней до заезда.</p></div> </div>`;
+    s.innerHTML = `<h2 class="aud-h2">Что входит в цену, а что по желанию</h2> <div class="aud-inc__grid"> <div class="aud-inc__col"><h3>Уже в стоимости дома</h3><ul> <li><b>До 31 декабря — завтрак на двоих</b>, для всех гостей</li> <li>Мангальная зона у дома, шампуры</li> <li>Кухня с посудой — можно готовить самим</li> <li>Бельё, полотенца, гель для душа, фен</li> <li>Wi‑Fi, ТВ с Кинопоиском</li> <li>Валенки в каждом доме, тулупы и самовар по запросу</li> <li>Кроватка-манеж и стульчик для малыша</li> <li>Детская площадка, игровая комната, горка и каток</li> <li>Народные костюмы для фотосессии</li> </ul></div> <div class="aud-inc__col aud-inc__col--extra"><h3>По желанию, за доплату</h3><ul> <li>Банный чан у дома — от ${rub(5500)}, с наполнением — от ${rub(6500)}.</li> <li>Баня или сауна у дома — от ${rub(6000)} за 4 часа (Шале с купелью — ${rub(7000)})</li> <li>Обед и ужин с доставкой к дому, меню по QR-коду</li> <li>Программы «Свидание года», «Полная перезагрузка», оформление дома</li> </ul> <p class="aud-inc__note">Бесплатно отменить бронь или перенести даты можно не позднее чем за 7&nbsp;дней до заезда.</p></div> </div>`;
     return s;
   }
 
@@ -7000,7 +6998,7 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
     if ($('#aud-pick')) return null;
     const s = el('section', 'aud-pick');
     s.id = 'aud-pick';
-    s.innerHTML = `<div class="aud-pick__card"> <h2 class="aud-h2">Подберём дом и посчитаем цену за 5 минут</h2> <p class="aud-lead">Напишите даты и сколько вас — пришлём 2–3 свободных дома с ценой. Отвечаем с 9:00 до 24:00.</p> <div class="aud-pick__actions"> <button class="aud-btn aud-btn--main" type="button" aria-haspopup="dialog" aria-controls="bp-fast" data-bp-fast>Подобрать дом</button> <a class="aud-btn" href="${TG}" target="_blank" rel="noopener">Написать в Telegram</a> <a class="aud-btn" href="tel:${PHONE}">${PHONE_TXT}</a> </div></div>`;
+    s.innerHTML = `<div class="aud-pick__card"> <h2 class="aud-h2">Подберём дом и посчитаем цену за&nbsp;5&nbsp;минут</h2> <p class="aud-lead">Укажите даты и число гостей. Пришлём цены на 2–3 свободных дома. Отвечаем с 9:00 до 24:00.</p> <div class="aud-pick__actions"> <button class="aud-btn aud-btn--main" type="button" aria-haspopup="dialog" aria-controls="bp-fast" data-bp-fast>Подобрать дом</button> <a class="aud-btn" href="${TG}" target="_blank" rel="noopener">Написать в Telegram</a> <a class="aud-btn" href="tel:${PHONE}">${PHONE_TXT}</a> </div></div>`;
     return s;
   }
 
@@ -7031,7 +7029,7 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
   function staticPatches() {
     const heroRec = $('#bp-production-hero');
     if (heroRec) {
-      for (const sp of heroRec.querySelectorAll('.bp-calm__booking-full,.bp-calm__booking-short')) if (sp.textContent !== 'Цены на мои даты') sp.textContent = 'Цены на мои даты';
+      for (const sp of heroRec.querySelectorAll('.bp-calm__booking-full,.bp-calm__booking-short')) if (sp.textContent !== 'Выбрать даты') sp.textContent = 'Выбрать даты';
       const aw = heroRec.querySelector('.bp-calm__awards');
       if (aw && !aw.dataset.audit) {
         aw.dataset.audit = '1';

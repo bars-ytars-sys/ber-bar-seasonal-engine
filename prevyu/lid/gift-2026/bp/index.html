@@ -7070,10 +7070,10 @@ body.t-body_popupshowed #bp-winter-snow,body:has(.t-popup_show) #bp-winter-snow{
     if (ny && !ny.dataset.audit) {
       ny.dataset.audit = '1';
       const t = ny.querySelector('.bo-t'); if (t) t.textContent = 'Новогодние каникулы';
-      const d = ny.querySelector('.bo-d'); if (d) d.textContent = 'Продлите новогоднюю сказку всей семьёй! Снежные прогулки, лесная горка и уютные вечера в домике — проведите январские каникулы с праздничным настроением с 3 по 11 января. 🎄';
+      const d = ny.querySelector('.bo-d'); if (d) d.textContent = 'С 6 по 11 января вас ждут прогулки по зимнему лесу, катание с горки и уютные вечера в домике. В отдельные дни можно приехать на одну ночь.';
       ny.querySelector('.bo-availability')?.remove();
       const act = ny.querySelector('.bo-actions');
-      if (act) act.innerHTML = '<a class="bo-btn" href="https://barskie-polya.ru/booking?dfrom=2027-01-05&amp;dto=2027-01-07&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома</a><div class="aud-ny-wait"><span>Новый год забронирован</span><a class="aud-btn-ghost bo-btn" href="' + TG + '" target="_blank" rel="noopener">В лист ожидания</a></div>';
+      if (act) act.innerHTML = '<a class="bo-btn" href="https://barskie-polya.ru/booking?dfrom=2027-01-06&amp;dto=2027-01-08&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома с 6 января</a><div class="aud-ny-wait"><span>Новый год забронирован</span><a class="aud-btn-ghost bo-btn" href="' + TG + '" target="_blank" rel="noopener">В лист ожидания</a></div>';
     }
     // «Досуг»: without the two décor photos (owner video 08.12)
     const g = [...document.querySelectorAll('.bp-media__slide img[alt^="Досуг в Барских полях — фото 1"]')].filter(i => /фото 1[01]$/.test(i.alt));

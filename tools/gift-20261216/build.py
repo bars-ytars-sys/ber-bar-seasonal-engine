@@ -70,6 +70,14 @@ def banner(site):
 </section>'''
 
 
+def bp_holidays(h):
+    # The card is cloned after load. Set the destination and label together before cloning.
+    h = one(h, 'Продлите новогоднюю сказку всей семьёй! Снежные прогулки, лесная горка и уютные вечера в домике — проведите январские каникулы с праздничным настроением с 3 по 11 января. 🎄',
+            'С 6 по 11 января вас ждут прогулки по зимнему лесу, катание с горки и уютные вечера в домике. В отдельные дни можно приехать на одну ночь.')
+    return one(h, 'dfrom=2027-01-05&amp;dto=2027-01-07&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома</a>',
+               'dfrom=2027-01-06&amp;dto=2027-01-08&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома с 6 января</a>')
+
+
 def scripts():
     # Keep both production runtimes untouched. The copies see the original route.
     for site, path in [("br", "w.js"), ("bp", WINTER)]:
@@ -79,6 +87,10 @@ def scripts():
             js = one(js, BR_URL, ORDER).replace("'/special', 'Специальные предложения'", "'./special.html', 'Специальные предложения'")
             js = js.replace("[certificate, 'Подарочный сертификат']", "[certificate, 'Сертификат −20%']")
         else:
+            # This demo sets its own dates, so omit the old Jan 8 link rewriter.
+            start = js.index("// Каникулы (Валерия 10.12)")
+            end = js.index("// Новогоднее убранство домов", start)
+            js = js[:start] + js[end:]
             js = one(js, "A + 'prevyu/lid/bp-certificate-order/index.html?v=7059609'", repr(ORDER))
             js = one(js, "Подарите отдых в «Барских полях». Выберите оформление и номинал сертификата.",
                      "Подарите отдых на Новый год. <strong>Сертификат на&nbsp;10&nbsp;000&nbsp;₽ за&nbsp;8&nbsp;000&nbsp;₽.</strong>")
@@ -109,6 +121,7 @@ def mirror(site, route):
         h = one(h, 'href="#certificate"', 'href="./order/"')
         h = one(h, '>Подарочные сертификаты</span>', '>Сертификат −20%</span>')
         if not route:
+            h = bp_holidays(h)
             # Keep the panel outside the record cloned for the separate holiday offer.
             h = one(h, '<div id="rec4596018801"', banner(site) + '<div id="rec4596018801"')
             h = one(h, "if (offersRec) heroRec.after(offersRec);",

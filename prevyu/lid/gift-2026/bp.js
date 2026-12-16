@@ -121,19 +121,6 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   document.head.appendChild(s);
 })();
 
-// Каникулы (Валерия 10.12): 3–7 января всё занято — кнопки ведут на первые свободные даты, 8–10 января.
-(function () {
-  const OLD = /dfrom=2027-01-0[35]&dto=2027-01-0[57]/, NEW = 'dfrom=2027-01-08&dto=2027-01-10';
-  const fix = () => document.querySelectorAll('a[href*="dfrom=2027-01-0"]').forEach(a => {
-    const h = a.getAttribute('href'); if (!OLD.test(h)) return;
-    a.setAttribute('href', h.replace(OLD, NEW));
-    const t = a.textContent.trim();
-    if (t === 'Свободные дома' || t === 'Выбрать даты на каникулы') a.textContent = (t === 'Свободные дома' ? 'Свободные дома' : 'Свободные даты') + ' с 8 января';
-  });
-  let n = 0; const iv = setInterval(() => { fix(); if (++n > 50) clearInterval(iv); }, 300);
-  addEventListener('load', fix, {once: true});
-})();
-
 // Новогоднее убранство домов (Валерия 11.12): фото с Диска — вторыми и далее слайдами в галерею дома. Выполняется до инициализации галереи Tilda.
 (function () {
   const N = {barnhause1: [6, 'Барнхаус 1'], barnhause2: [5, 'Барнхаус 2'], garden1: [4, 'Гарден 1'], garden2: [3, 'Гарден 2'], garden3: [3, 'Гарден 3'], river1: [5, 'Ривер 1'], river2: [5, 'Ривер 2'], chalet: [1, 'Шале']};

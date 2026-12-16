@@ -92,3 +92,25 @@
   }
   #rec1185050696 .tn-atom .tn-atom__button-text {white-space:nowrap!important}
 }
+
+/* BP home only. At 900px the original 420px cards + gap + page gutters
+   already fill the viewport. Beyond that, use the full seasonal grid. */
+@media (min-width:901px) {
+  #rec4596018801 #bp-winter-offers #bp-last-weekend {max-width:1280px}
+  #rec4596018801 #bp-winter-offers .bo-grid.aud-two {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #rec4596018801 #bp-winter-offers .aud-two .bo-pic {
+    width:100%;height:auto;aspect-ratio:7/4;
+  }
+  #rec4596018801 #bp-winter-offers .aud-two .bo-actions {
+    align-items:flex-start;align-content:flex-start;
+  }
+  #rec4596018801 #bp-winter-offers .aud-two .bo-actions .bo-terms {
+    flex-basis:100%;margin-top:4px;line-height:1.4;
+  }
+}
+/* Below the native subgrid breakpoint the longer note takes up to three lines. */
+@media (min-width:901px) and (max-width:1023px) {
+  #rec4596018801 #bp-winter-offers .aud-two .bo-actions .bo-terms {min-height:4.2em!important}
+}

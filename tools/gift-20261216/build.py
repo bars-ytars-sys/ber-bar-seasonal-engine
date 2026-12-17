@@ -225,11 +225,16 @@ def mirror(site, route):
     if site == "br":
         h = one(h, "//" + ASSETS.split("//")[1] + "w.js", "../br.js?v=gift17")
         if not route:
-            start = h.index('<style id="br-newyear-gift-20261206">')
-            end = h.index('<section class="brh brh-section brh-section--offers"', start)
-            h = h[:start] + banner(site) + h[end:]
-            h = one(h, "const ny = $('#br-home-newyear')", "const ny = $('#gift')")
-            h = one(h, "[offers, cards, houseBlock, scenarios(), ny, activities]", "[ny, offers, cards, houseBlock, scenarios(), activities]")
+            # Keep the live holiday reveal intact. The certificate is a separate sibling.
+            marker = '<section class="brh brh-section brh-section--offers"'
+            h = one(h, marker, banner(site) + marker)
+            # The live page also retries positioning cards after the first layout pass.
+            h = one(h, "if (cards.nextElementSibling !== houses) houses.before(offers, cards);",
+                    "if (houses.nextElementSibling !== offers || offers.nextElementSibling !== cards) houses.after(offers, cards);")
+            h = one(h, "[offers, cards, houseBlock, scenarios(), ny, activities]",
+                    "[ny, $('#gift'), houseBlock, offers, cards, scenarios(), activities]")
+            h = one(h, "// owner 08.12: houses, then scenarios, New Year under them",
+                    "// BR demo: holiday reveal, certificate, houses, offers")
         else:
             h = one(h, 'href="' + BR_URL + '" target="_blank" rel="noopener">Выбрать сертификат',
                     'href="./order/">Оформить сертификат')

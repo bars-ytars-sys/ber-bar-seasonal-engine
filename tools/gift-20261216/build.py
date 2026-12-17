@@ -111,6 +111,51 @@ def scripts():
         (OUT / f"{site}.js").write_text(js)
 
 
+def bp_share(h):
+    # This mirror has its own form guard. Only let the local date picker
+    # handle submit. No form destinations, frames or tracking endpoints.
+    calendar = "https://public-api.reservationsteps.ru/v1/api/"
+    h = one(h, "connect-src 'none';", f"connect-src {calendar}closed_dates_with_reasons {calendar}min_prices;")
+    h = one(h, 'if(e.target.id!=="bp-fast-form")e.stopImmediatePropagation()',
+            'if(!e.target.matches("#bp-fast-form, #bb-stay .bpds-form"))e.stopImmediatePropagation()')
+    h = one(h, " const hasLinkedSelection = Boolean(returning || activeHouse);",
+            (TOOLS / 'bp-share.js').read_text() + ' const hasLinkedSelection = Boolean(returning || activeHouse || sharedTrip);')
+    h = one(h, "  tripDialog=section.querySelector('#bpds-trip-calendar');",
+            "  showShare=mountShare();\n  tripDialog=section.querySelector('#bpds-trip-calendar');")
+    # The dated view used to include unresolved calendars in the number of matches.
+    h = one(h, 'list=dated&&!results?[]:selected(),',
+            "list=dated?all.filter(h=>results?.get(h.id)?.status==='available'):all,")
+    h = one(h, "Для части домов доступность и точная цена уточнятся на следующем шаге. Их можно проверить кнопкой «К бронированию».",
+            "Для части домов не удалось проверить наличие. Повторите поиск или откройте «Все варианты и цены на эти даты».")
+    h = one(h, "${list.length===1?'вариант':'вариантов'}",
+            "${list.length===1?'вариант':list.length>=2&&list.length<=4?'варианта':'вариантов'}")
+    h = one(h, "a+' лет').join(', ')", "a+(a===1?' год':a<5?' года':' лет')).join(', ')")
+    h = one(h, "  const general=section.querySelector('.bpds-all-options');",
+            "  showShare(dated && list.length > 0);\n"
+            "  const general=section.querySelector('.bpds-all-options');")
+    h = one(h, "  render();if(mode==='dates'&&hasDates())search();if(['#bb-stay','#houses'].includes(location.hash))section.scrollIntoView();",
+            """  render();
+  if (sharedTrip && !returning) showError('Эти даты или состав гостей уже недоступны. Выберите новые параметры.');
+  if (mode==='dates' && hasDates()) search(false);
+  if (['#bb-stay','#houses'].includes(location.hash)) section.scrollIntoView();""")
+    h = one(h, ' function clearResults(){requestVersion++;',
+            ' function clearResults(){syncSelectionURL(null);requestVersion++;')
+    h = one(h, ' async function search(){', ' async function search(updateAddress=true){')
+    h = one(h, '  searching=true;results=null;limit=6;',
+            '  if (updateAddress) syncSelectionURL(selectionURL());\n  searching=true;results=null;limit=6;')
+    return one(h, '</head>', """<style>
+#bb-stay[data-date-search] [data-share-trip]{gap:7px;line-height:1.28;text-align:center;border-color:#ffc58f80;color:#ffdab1}
+#bb-stay [data-share-trip] svg{flex:none}
+#bb-stay .bpds-copy-fallback{display:block;color:#eee5d5;font:inherit;font-size:14px;margin:0 0 18px}
+#bb-stay .bpds-copy-fallback input{display:block;width:100%;margin-top:7px;border-radius:8px;padding:12px;background:#233b32;color:#fff8eb;border:1px solid #ffdab1;font:inherit;font-size:16px;box-sizing:border-box}
+@media(max-width:600px){
+ #bb-stay[data-date-search] .bpds-results-head:has([data-share-trip]:not([hidden])){flex-wrap:wrap}
+ #bb-stay[data-date-search] .bpds-result-actions:has([data-share-trip]:not([hidden])){width:100%;align-items:stretch}
+ #bb-stay[data-date-search] .bpds-result-actions [data-share-trip]{font-size:14px!important;text-align:center}
+}
+</style></head>""")
+
+
 def mirror(site, route):
     original = HOSTS[site]
     h = source(site, route)
@@ -177,6 +222,8 @@ def mirror(site, route):
     assert 'id="gift"' in h or route
     assert BP_URL not in h and BR_URL not in h
     h = re.sub(r"[ \t]+$", "", h, flags=re.MULTILINE)
+    if site == "bp" and not route:
+        h = bp_share(h)
     (OUT / site / ('special.html' if route else 'index.html')).write_text(h)
 
 

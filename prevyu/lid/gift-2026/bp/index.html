@@ -3998,12 +3998,21 @@ dialog.bpc-date-dialog.bst.bpds-trip-dialog{width:min(440px,calc(100vw - 24px));
   mode='dates';activeHouse='';showError('');const token=++requestVersion,request={...state,children:[...state.children]},candidates=S.visible(houses,{...request,house:activeHouse},null),next=new Map();
   if (updateAddress) syncSelectionURL(selectionURL());
   searching=true;results=null;limit=6;globalMonth=request.arrival.slice(0,7);render();let done=0;
-  await Promise.all(candidates.map(async h=>{
-   let data,r;try{data=await calendar.loadStay(h.roomId,request.arrival,request.departure);r=S.inspect(calendar,data,request.arrival,request.departure);}catch{r={status:'unknown',reason:'Календарь временно не ответил. Проверьте дом в модуле бронирования.'};}
+  const missed=[];
+  async function checkHouse(h, retry=false){
+   let data,r;try{data=await calendar.loadStay(h.roomId,request.arrival,request.departure);r=S.inspect(calendar,data,request.arrival,request.departure);}catch{if(!retry) {missed.push(h);return;} r={status:'unknown',reason:'Календарь временно не ответил. Проверьте дом в модуле бронирования.'};}
    if(token!==requestVersion)return;next.set(h.id,r);done++;
    const v=view(h);v.version++;v.loading=false;v.arrival=request.arrival;v.departure=request.departure;v.month=globalMonth;v.picking='complete';v.error='';v.loadedMonth='';v.data=data||null;v.inventory=data?{closed:{...data.closed},prices:{...data.prices}}:{closed:{},prices:{}};
    section.querySelector('.bpc-count').textContent=`Проверяем даты: ${done} из ${candidates.length} домов`;
-  }));
+  }
+  await Promise.all(candidates.map(h=>checkHouse(h)));
+  if (token!==requestVersion) return;
+  if (missed.length && (done || candidates.length===1)) {
+   section.querySelector('.bpc-count').textContent='Повторно проверяем оставшиеся дома…';
+   await Promise.all(missed.map(h=>checkHouse(h,true)));
+  } else {
+   for (const h of missed) next.set(h.id,{status:'unknown'});
+  }
   if(token!==requestVersion)return;results=next;searching=false;remember();render();
  }
  function showError(text){const el=section.querySelector('.bpds-error');el.textContent=text;el.hidden=!text;}

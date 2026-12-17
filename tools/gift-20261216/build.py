@@ -143,6 +143,22 @@ def bp_share(h):
     h = one(h, ' async function search(){', ' async function search(updateAddress=true){')
     h = one(h, '  searching=true;results=null;limit=6;',
             '  if (updateAddress) syncSelectionURL(selectionURL());\n  searching=true;results=null;limit=6;')
+    # Retry only calendars that failed to load, never unavailable houses.
+    # Do not double the whole batch during an outage.
+    h = one(h, '  await Promise.all(candidates.map(async h=>{',
+            '  const missed=[];\n  async function checkHouse(h, retry=false){')
+    h = one(h, "catch{r={status:'unknown',reason:'Календарь временно не ответил.",
+            "catch{if(!retry) {missed.push(h);return;} r={status:'unknown',reason:'Календарь временно не ответил.")
+    h = one(h, '  }));\n  if(token!==requestVersion)return;results=next;', '''  }
+  await Promise.all(candidates.map(h=>checkHouse(h)));
+  if (token!==requestVersion) return;
+  if (missed.length && (done || candidates.length===1)) {
+   section.querySelector('.bpc-count').textContent='Повторно проверяем оставшиеся дома…';
+   await Promise.all(missed.map(h=>checkHouse(h,true)));
+  } else {
+   for (const h of missed) next.set(h.id,{status:'unknown'});
+  }
+  if(token!==requestVersion)return;results=next;''')
     return one(h, '</head>', """<style>
 #bb-stay[data-date-search] [data-share-trip]{gap:7px;line-height:1.28;text-align:center;border-color:#ffc58f80;color:#ffdab1}
 #bb-stay [data-share-trip] svg{flex:none}

@@ -232,9 +232,9 @@ def mirror(site, route):
             h = one(h, "if (cards.nextElementSibling !== houses) houses.before(offers, cards);",
                     "if (houses.nextElementSibling !== offers || offers.nextElementSibling !== cards) houses.after(offers, cards);")
             h = one(h, "[offers, cards, houseBlock, scenarios(), ny, activities]",
-                    "[ny, $('#gift'), houseBlock, offers, cards, scenarios(), activities]")
+                    "[$('#gift'), houseBlock, offers, cards, scenarios(), ny, activities]")
             h = one(h, "// owner 08.12: houses, then scenarios, New Year under them",
-                    "// BR demo: holiday reveal, certificate, houses, offers")
+                    "// BR demo: certificate, houses, offers, scenarios, holiday reveal")
         else:
             h = one(h, 'href="' + BR_URL + '" target="_blank" rel="noopener">Выбрать сертификат',
                     'href="./order/">Оформить сертификат')

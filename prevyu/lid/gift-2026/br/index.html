@@ -5468,7 +5468,7 @@ show(0);
     const booking = $('#br-home-booking'), houseBlock = $('#br-home-houses');
     const ny = $('#br-home-newyear'), programs = $('#programmy-otdyha'), map = $('#br-home-map');
     const activities = layout.querySelector('#br-home-activities')?.closest('.brh-wide-bg');
-    const seq = [ny, $('#gift'), houseBlock, offers, cards, scenarios(), activities].filter(Boolean); // BR demo: holiday reveal, certificate, houses, offers
+    const seq = [$('#gift'), houseBlock, offers, cards, scenarios(), ny, activities].filter(Boolean); // BR demo: certificate, houses, offers, scenarios, holiday reveal
     if (booking) booking.after(...seq);
     // Owner 08.12: «Программы отдыха» removed; the territory map takes its place after the activities.
     programs?.classList.add('aud-hidden');

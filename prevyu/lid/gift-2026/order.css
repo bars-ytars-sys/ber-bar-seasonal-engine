@@ -9,3 +9,12 @@
 .gc-total.gc-off {font-size:15px}
 #request-fallback {scroll-margin-top:48px}
 body:has(.amount-options) .gc-total {background:#233b32;color:#ffdab1;border:1px solid rgba(255,218,177,.28)}
+
+.gc-rules {text-align:left;font-size:16px;line-height:1.45}
+.gc-rules[hidden] {display:none}
+.gc-rules summary {display:list-item;cursor:pointer;font:inherit;font-weight:500;list-style:revert;padding-block:9px;text-decoration:underline;text-underline-offset:3px}
+.gc-rules ul {font:inherit;margin:4px 0 8px;padding:0 0 0 1.15em}
+.gc-rules li + li {margin-top:8px}
+#order .gc-rules summary {color:var(--outline)}
+#order .gc-total[aria-live] {margin-bottom:4px}
+body:has(.amount-options) #order .gc-rules summary {color:#ffdab1}

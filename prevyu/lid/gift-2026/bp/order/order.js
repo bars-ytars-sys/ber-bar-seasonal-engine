@@ -49,12 +49,20 @@ function refreshOrder() {
   get('custom-field').hidden = !custom;
   const amount = custom ? customAmount.valueAsNumber : Number(order.elements.amount.value);
   const selectedPhoto = order.elements.photo.value;
-  const promo = amount === 10000;
+  const promo = amount === 20000;
+  const rules = order.querySelector('.gc-rules');
+  rules.hidden = !promo;
+  if (!promo) rules.open = false;
+  const kind = get('gc-kind');
+  if (kind) kind.textContent = promo ? 'На отдых' : 'На проживание';
+  get('gc-activation').textContent = promo
+    ? 'Активация через 7 календарных дней после покупки.'
+    : (kind ? 'Срок действия 6 месяцев.' : 'Для нового бронирования. Можно использовать через пять дней после покупки.');
   for (const el of document.querySelectorAll('.gc-total')) {
     el.classList.toggle('gc-off', !promo);
     el.innerHTML = promo
-      ? '<span>К оплате <b>8&nbsp;000&nbsp;₽</b></span><small>Скидка 20% · Выгода 2&nbsp;000&nbsp;₽</small>'
-      : 'Скидка 20% действует на номинал 10 000 ₽. Для других сумм цену уточнит менеджер.';
+      ? '<span>К оплате <b>17&nbsp;000&nbsp;₽</b></span><small>Бонус 3&nbsp;000&nbsp;₽</small>'
+      : 'Стоимость для этого номинала уточнит менеджер.';
   }
   const image = get('preview-photo');
   const source = photoUrl(selectedPhoto).href;
@@ -97,7 +105,7 @@ order.addEventListener('submit', (event) => {
     '[ДЕМО] Заявка на подарочный сертификат «Барские поля»',
     'Номер заявки: ' + number,
     'Номинал: ' + currency.format(amount) + ' ₽' + (custom ? ' (свой номинал)' : ''),
-    amount === 10000 ? 'Сумма к оплате: 8 000 ₽ (скидка 20%).' : 'Сумма к оплате: уточнить у менеджера.',
+    amount === 20000 ? 'Сумма к оплате: 17 000 ₽ (бонус 3 000 ₽).' : 'Сумма к оплате: уточнить у менеджера.',
     'Получатель: ' + name,
     'Фото: ' + photos.get(selectedPhoto),
     photoUrl(selectedPhoto).href,

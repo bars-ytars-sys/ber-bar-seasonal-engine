@@ -102,7 +102,7 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
           '<p class="bo-d">Отдых — это радость, которую не хочется откладывать. Забронируйте его уже сегодня, а стоимость разбейте на удобные платежи через Яндекс Сплит.</p><ul class="bo-list"><li>до 6 месяцев, без переплат</li><li>оформление через менеджера</li></ul>',
           'Узнать подробнее', 'https://t.me/bazabarskie_polya', true) +
         card('demo/assets/bp-winter-20261124/certificates/barskie-polya-winter.webp', 'Подарочный сертификат «Барские поля»', 'Подарочный сертификат',
-          '<p class="bo-d">Подарите отдых на Новый год. <strong>Сертификат на&nbsp;10&nbsp;000&nbsp;₽ за&nbsp;8&nbsp;000&nbsp;₽.</strong></p><p class="bo-d">Действует на проживание и дополнительные услуги при новом бронировании.</p>',
+          '<p class="bo-d">Подарите отдых на Новый год. <strong>Сертификат на&nbsp;20&nbsp;000&nbsp;₽ за&nbsp;17&nbsp;000&nbsp;₽.</strong></p><p class="bo-d">Действует на проживание и дополнительные услуги при новом бронировании.</p>',
           'Оформить сертификат', './order/'));
     }
     const st = document.createElement('style'); st.textContent = '#rec1753397881,#rec1753397891{display:none!important}@media(min-width:900px){#rec4154603401 .bo-grid{grid-template-columns:repeat(3,1fr)!important}}'; document.head.appendChild(st);

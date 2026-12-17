@@ -50,6 +50,18 @@ def source(site, route):
     return raw.decode()
 
 
+RULES = '''<details class="gc-rules">
+  <summary>Условия предложения</summary>
+  <ul>
+    <li>Сертификат активируется через <b>7 календарных дней после покупки</b>. Бронировать с ним можно только после активации.</li>
+    <li>Сертификат действует только на новые бронирования. Оплатить им существующую бронь полностью или частично нельзя.</li>
+    <li>Если отменить бронь и оформить её заново на тех же гостей и те же даты, применить сертификат не получится.</li>
+    <li>Сертификатом можно оплатить проживание и дополнительные услуги. Если заказ дороже номинала, гость доплачивает разницу.</li>
+    <li>Предложение не суммируется с другими акциями и скидками.</li>
+  </ul>
+</details>'''
+
+
 def banner(site):
     ny = '<a class="gc-holiday" href="https://ecobr.ru/new-year">Новогодние заезды →</a>' if site == "br" else ""
     return f'''<section id="gift" class="gc-{site}" aria-labelledby="gc-title">
@@ -57,14 +69,15 @@ def banner(site):
     <div class="gc-art" aria-hidden="true">
       <div class="gc-print">
         <img class="gc-picture" src="{ASSETS + IMAGE[site]}" alt="" width="840" height="480" decoding="async">
-        <div class="gc-foot"><img src="{ASSETS + LOGO[site]}" alt=""><span>10&nbsp;000&nbsp;₽</span></div>
+        <div class="gc-foot"><img src="{ASSETS + LOGO[site]}" alt=""><span>20&nbsp;000&nbsp;₽</span></div>
       </div>
     </div>
     <div class="gc-info">
-      <div class="gc-kicker"><span>−20%</span> Подарочный сертификат</div>
-      <h2 id="gc-title">Подарите отдых<br>на Новый год</h2>
-      <p>Сертификат на&nbsp;10&nbsp;000&nbsp;₽ <strong>за&nbsp;8&nbsp;000&nbsp;₽</strong></p>
+      <div class="gc-kicker"><span>−15%</span> Новогодний сертификат</div>
+      <h2 id="gc-title">Подарите отдых<br>на 20&nbsp;000&nbsp;₽</h2>
+      <p>Вы платите <strong>17&nbsp;000&nbsp;₽</strong>, мы&nbsp;добавляем <strong>3&nbsp;000&nbsp;₽</strong>.</p>
       <div class="gc-links"><a class="gc-buy" href="{ORDER}">Оформить сертификат</a>{ny}</div>
+      {RULES}
     </div>
   </div>
 </section>'''
@@ -85,7 +98,7 @@ def scripts():
         if site == "br":
             js = js.replace("location.hostname", "window.giftRoute.hostname")
             js = one(js, BR_URL, ORDER).replace("'/special', 'Специальные предложения'", "'./special.html', 'Специальные предложения'")
-            js = js.replace("[certificate, 'Подарочный сертификат']", "[certificate, 'Сертификат −20%']")
+            js = js.replace("[certificate, 'Подарочный сертификат']", "[certificate, 'Сертификаты']")
         else:
             # This demo sets its own dates, so omit the old Jan 8 link rewriter.
             start = js.index("// Каникулы (Валерия 10.12)")
@@ -93,7 +106,7 @@ def scripts():
             js = js[:start] + js[end:]
             js = one(js, "A + 'prevyu/lid/bp-certificate-order/index.html?v=7059609'", repr(ORDER))
             js = one(js, "Подарите отдых в «Барских полях». Выберите оформление и номинал сертификата.",
-                     "Подарите отдых на Новый год. <strong>Сертификат на&nbsp;10&nbsp;000&nbsp;₽ за&nbsp;8&nbsp;000&nbsp;₽.</strong>")
+                     "Подарите отдых на Новый год. <strong>Сертификат на&nbsp;20&nbsp;000&nbsp;₽ за&nbsp;17&nbsp;000&nbsp;₽.</strong>")
             js = one(js, "'Подробнее про сертификат'", "'Оформить сертификат'")
             js = js.replace("certificates/certificate-winter-morning-20261125.webp", "certificates/barskie-polya-winter.webp")
         (OUT / f"{site}.js").write_text(js)
@@ -103,7 +116,7 @@ def mirror(site, route):
     original = HOSTS[site]
     h = source(site, route)
     if site == "br":
-        h = one(h, "//" + ASSETS.split("//")[1] + "w.js", "../br.js")
+        h = one(h, "//" + ASSETS.split("//")[1] + "w.js", "../br.js?v=gift17")
         if not route:
             start = h.index('<style id="br-newyear-gift-20261206">')
             end = h.index('<section class="brh brh-section brh-section--offers"', start)
@@ -114,18 +127,32 @@ def mirror(site, route):
             h = one(h, 'href="' + BR_URL + '" target="_blank" rel="noopener">Выбрать сертификат',
                     'href="./order/">Оформить сертификат')
             h = one(h, 'Выберите номинал, оформление под повод и укажите имя получателя.',
-                    'Подарите отдых на Новый год. <strong>Сертификат на&nbsp;10&nbsp;000&nbsp;₽ за&nbsp;8&nbsp;000&nbsp;₽.</strong> Выберите оформление и добавьте поздравление.')
-            h = one(h, 'aria-hidden="true">Сертификат на отдых', 'aria-hidden="true">−20%')
+                    'Подарите отдых на Новый год. <strong>Сертификат на&nbsp;20&nbsp;000&nbsp;₽ за&nbsp;17&nbsp;000&nbsp;₽.</strong> Выберите оформление и добавьте поздравление.')
+            h = one(h, 'aria-hidden="true">Сертификат на отдых', 'aria-hidden="true">−15%')
     else:
-        h = h.replace(ASSETS + WINTER, "../bp.js").replace(BP_URL, ORDER)
+        h = h.replace(ASSETS + WINTER, "../bp.js?v=gift17").replace(BP_URL, ORDER)
+        h = h.replace('Его можно использовать через пять дней после покупки.',
+                      'Сертификат по новогодней акции активируется через 7 календарных дней после покупки.')
         h = one(h, 'href="#certificate"', 'href="./order/"')
-        h = one(h, '>Подарочные сертификаты</span>', '>Сертификат −20%</span>')
+        h = one(h, '>Подарочные сертификаты</span>', '>Сертификаты</span>')
         if not route:
             h = bp_holidays(h)
+            # Skip the initial T270 animation to the old position of this anchor.
+            h = one(h, "var hash=window.location.hash;t_onFuncLoad('t270_scroll',",
+                       "var hash=window.location.hash;if(hash!=='#gift')t_onFuncLoad('t270_scroll',")
             # Keep the panel outside the record cloned for the separate holiday offer.
             h = one(h, '<div id="rec4596018801"', banner(site) + '<div id="rec4596018801"')
             h = one(h, "if (offersRec) heroRec.after(offersRec);",
-                    "if (offersRec) heroRec.after(document.getElementById('gift'), offersRec);")
+                    """if (offersRec) {
+      const gift = document.getElementById('gift');
+      heroRec.after(gift, offersRec);
+      // The browser may have resolved the fragment before the block moved.
+      if (location.hash === '#gift' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        requestAnimationFrame(() => {
+          if (location.hash === '#gift') gift.scrollIntoView({block: 'start', behavior: 'instant'});
+        });
+      }
+    }""")
     h = re.sub(r'<script\b[^>]*>.*?</script>', lambda m: "" if any(k in m[0] for k in ("mc.yandex.ru/metrika/", "tildastatscript", "widget.reservationsteps.ru/js/bnovo.js", "Bnovo_Widget.init(")) else m[0], h, flags=re.I|re.S)
     # The booking frame is not allowed in a demo. Use the existing external fallback.
     h = h.replace('class="brh-booking__panel" data-widget-state="loading"', 'class="brh-booking__panel" data-widget-state="failed"')
@@ -137,7 +164,7 @@ def mirror(site, route):
             h = h.replace('href=' + quote + original + suffix + quote, 'href=' + quote + target + quote)
     # Scope the CSP to these static mirrors. Keep legacy forms, counters and booking frames inert.
     guard = f'''<script>window.giftRoute=new URL("{original}/{route}");</script>
-<link rel="stylesheet" href="../gift.css">
+<link rel="stylesheet" href="../gift.css?v=gift17">
 <script defer src="../routes.js"></script>'''
     if 'http-equiv="Content-Security-Policy"' not in h:
         guard += """<meta name="robots" content="noindex,nofollow,noarchive">
@@ -164,7 +191,7 @@ def order(site):
     # Use original assets and photo options. Never change the live order or the PDF.
     html = one(html, '<title>', '<title>Демо · ')
     html = one(html, 'href="order.css', f'href="{relative}order.css')
-    html = one(html, '</head>', '<link rel="stylesheet" href="../../order.css">\n</head>')
+    html = one(html, '</head>', '<link rel="stylesheet" href="../../order.css?v=gift17">\n</head>')
     html = re.sub(r'(<section class="intro"[^>]*>\s*<h1.*?</h1>)\s*<p>.*?</p>', r'\1\n      <p>Выберите оформление и укажите имя получателя. В демо можно проверить заявку без отправки.</p>', html)
     js = js.replace("from './photos.js", "from '" + relative + "photos.js")
     if site == 'br':
@@ -185,25 +212,50 @@ def order(site):
         html = one(html, '<div class="brand">', '<a href="../" aria-label="Барские поля, главная" class="brand">')
         html = one(html, '</div>\n      <a class="contact"', '</a>\n      <a class="contact"')
         html = html.replace('          <p class="hint">Сумму к оплате подтвердит менеджер.</p>', '')
-    html = html.replace('</fieldset>', '<div class="gc-total" aria-live="polite"></div>\n        </fieldset>', 1)
+    html = one(html, 'name="amount" value="10000" checked', 'name="amount" value="10000"')
+    html = one(html, 'name="amount" value="20000"', 'name="amount" value="20000" checked')
+    html = one(html, 'id="preview-amount">10 000 ₽', 'id="preview-amount">20 000 ₽')
+    html = re.sub(r'src="order.js[^"]*"', 'src="order.js?v=gift17"', html)
+    if site == "br":
+        html = one(html, 'Сертификат на проживание действует 6 месяцев.', 'Новогоднее предложение для номинала 20 000 ₽.')
+        html = one(html, '<p class="preview-kind">На проживание</p>', '<p class="preview-kind" id="gc-kind">На отдых</p>')
+        html = one(html, '<p class="preview-terms">Срок действия — 6 месяцев.</p>', '<p class="preview-terms" id="gc-activation">Активация через 7 календарных дней после покупки.</p>')
+        html = one(html, 'Получатель сможет использовать сертификат на проживание в «Берёзовой роще».',
+                   'По новогоднему сертификату можно оплатить проживание и дополнительные услуги.')
+        html = one(html, '<p>На проживание в «Берёзовой роще».</p>', '<p>На проживание в «Берёзовой роще». Новогодним сертификатом можно оплатить и дополнительные услуги.</p>')
+        html = one(html, 'Срок действия — 6 месяцев. Даты и условия бронирования можно уточнить у менеджера.',
+                   'Срок действия обычного сертификата составляет 6 месяцев. Срок действия новогоднего сертификата уточните у менеджера.')
+    else:
+        html = one(html, '<p class="preview-note">Для нового бронирования. Можно использовать через пять дней после покупки.</p>',
+                   '<p class="preview-note" id="gc-activation">Активация через 7 календарных дней после покупки.</p>')
+    html = html.replace('</fieldset>', '<div class="gc-total" aria-live="polite"></div>' + RULES + '\n        </fieldset>', 1)
     html = re.sub(r'<button ([^>]*id="send-request"[^>]*)>.*?</button>\s*<p class="hint">.*?</p>',
                   r'<div class="gc-total"></div>\n          <button \1>Проверить заявку</button>\n          <p class="hint">Демо. Заявка не отправляется, оплата не списывается.</p>', html)
     html = re.sub(r'\s*<a id="open-chat".*?</a>', '', html)
     js = re.sub(r"const telegram = .*?;\n", "", js)
     js = one(js, 'const selectedPhoto = order.elements.photo.value;', '''const selectedPhoto = order.elements.photo.value;
-  const promo = amount === 10000;
+  const promo = amount === 20000;
+  const rules = order.querySelector('.gc-rules');
+  rules.hidden = !promo;
+  if (!promo) rules.open = false;
+  const kind = get('gc-kind');
+  if (kind) kind.textContent = promo ? 'На отдых' : 'На проживание';
+  get('gc-activation').textContent = promo
+    ? 'Активация через 7 календарных дней после покупки.'
+    : (kind ? 'Срок действия 6 месяцев.' : 'Для нового бронирования. Можно использовать через пять дней после покупки.');
   for (const el of document.querySelectorAll('.gc-total')) {
     el.classList.toggle('gc-off', !promo);
     el.innerHTML = promo
-      ? '<span>К оплате <b>8&nbsp;000&nbsp;₽</b></span><small>Скидка 20% · Выгода 2&nbsp;000&nbsp;₽</small>'
-      : 'Скидка 20% действует на номинал 10 000 ₽. Для других сумм цену уточнит менеджер.';
+      ? '<span>К оплате <b>17&nbsp;000&nbsp;₽</b></span><small>Бонус 3&nbsp;000&nbsp;₽</small>'
+      : 'Стоимость для этого номинала уточнит менеджер.';
   }''')
-    js = js.replace("'Сумма к оплате: уточнить у менеджера.',", "amount === 10000 ? 'Сумма к оплате: 8 000 ₽ (скидка 20%).' : 'Сумма к оплате: уточнить у менеджера.',")
+    js = one(js, "'Сумма к оплате: уточнить у менеджера.',",
+             "amount === 20000 ? 'Сумма к оплате: 17 000 ₽ (бонус 3 000 ₽).' : 'Сумма к оплате: уточнить у менеджера.',")
     js = js.replace("'Заявка на подарочный сертификат", "'[ДЕМО] Заявка на подарочный сертификат")
     js = js[:js.index('  const link = new URL(telegram)')] + """  get('request-fallback').scrollIntoView({block: 'center'});
 """ + js[js.index('\n});', js.index('  chat.click();')):]
     assert html.count('class="gc-total"') == 2 and 'Проверить заявку' in html
-    assert 'open-chat' not in html and 'telegram' not in js and 'Сумма к оплате: 8 000' in js
+    assert 'open-chat' not in html and 'telegram' not in js and 'Сумма к оплате: 17 000' in js
     (dest / "index.html").write_text(html)
     (dest / "order.js").write_text(js)
 

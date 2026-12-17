@@ -85,6 +85,7 @@
 }
 #rec1729227991 .br-mobile-menu nav a[href$="/order/"] {color:#166653!important;font-weight:700}
 @media (max-width:639px) {
+  #gift {scroll-margin-top:60px}
   /* Native zero-block buttons keep their coordinates. Let their labels occupy
      available line width instead of wrapping over the next link in WebKit. */
   #rec1185050696 .t396__elem:not([data-elem-id="1752779495403"]):not([data-elem-id="1753690152472"]) .tn-atom:has(.tn-atom__button-text) {
@@ -114,3 +115,13 @@
 @media (min-width:901px) and (max-width:1023px) {
   #rec4596018801 #bp-winter-offers .aud-two .bo-actions .bo-terms {min-height:4.2em!important}
 }
+
+#gift .gc-rules {text-align:left;font-size:16px;line-height:1.45}
+#gift .gc-rules[hidden] {display:none}
+#gift .gc-rules summary {display:list-item;cursor:pointer;font:inherit;font-weight:500;list-style:revert;padding-block:9px;text-decoration:underline;text-underline-offset:3px}
+#gift .gc-rules ul {font:inherit;margin:4px 0 8px;padding:0 0 0 1.15em}
+#gift .gc-rules li + li {margin-top:8px}
+#gift .gc-info p {text-wrap:balance}
+#gift .gc-rules {margin-top:6px}
+#gift .gc-rules summary {color:var(--accent)}
+@media(max-width:760px){#gift .gc-rules summary{text-align:center}}

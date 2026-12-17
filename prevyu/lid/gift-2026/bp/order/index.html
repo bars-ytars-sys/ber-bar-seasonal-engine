@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#314c44">
   <title>Демо · Подарочный сертификат — Барские поля</title>
   <link rel="stylesheet" href="../../../bp-certificate-order/order.css">
-  <script type="module" src="order.js?v=7"></script>
-<link rel="stylesheet" href="../../order.css">
+  <script type="module" src="order.js?v=gift17"></script>
+<link rel="stylesheet" href="../../order.css?v=gift17">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -33,8 +33,8 @@
         <fieldset>
           <legend>Номинал</legend>
           <div class="amount-options">
-            <label class="amount-option"><input type="radio" name="amount" value="10000" checked><span>10 000 ₽</span></label>
-            <label class="amount-option"><input type="radio" name="amount" value="20000"><span>20 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="10000"><span>10 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="20000" checked><span>20 000 ₽</span></label>
             <label class="amount-option"><input type="radio" name="amount" value="30000"><span>30 000 ₽</span></label>
             <label class="amount-option"><input type="radio" name="amount" value="custom"><span>Свой номинал</span></label>
           </div>
@@ -44,7 +44,16 @@
             </label>
           </div>
 
-        <div class="gc-total" aria-live="polite"></div>
+        <div class="gc-total" aria-live="polite"></div><details class="gc-rules">
+  <summary>Условия предложения</summary>
+  <ul>
+    <li>Сертификат активируется через <b>7 календарных дней после покупки</b>. Бронировать с ним можно только после активации.</li>
+    <li>Сертификат действует только на новые бронирования. Оплатить им существующую бронь полностью или частично нельзя.</li>
+    <li>Если отменить бронь и оформить её заново на тех же гостей и те же даты, применить сертификат не получится.</li>
+    <li>Сертификатом можно оплатить проживание и дополнительные услуги. Если заказ дороже номинала, гость доплачивает разницу.</li>
+    <li>Предложение не суммируется с другими акциями и скидками.</li>
+  </ul>
+</details>
         </fieldset>
 
         <fieldset>
@@ -85,8 +94,8 @@
             <p class="preview-note">Проживание и дополнительные услуги</p>
             <h2>Подарочный сертификат</h2>
             <p id="preview-recipient" class="preview-name" hidden></p>
-            <p class="preview-amount"><span>Номинал</span><strong id="preview-amount">10 000 ₽</strong></p>
-            <p class="preview-note">Для нового бронирования. Можно использовать через пять дней после покупки.</p>
+            <p class="preview-amount"><span>Номинал</span><strong id="preview-amount">20 000 ₽</strong></p>
+            <p class="preview-note" id="gc-activation">Активация через 7 календарных дней после покупки.</p>
           </div>
         </article>
         <p class="hint">Предпросмотр оформления</p>

@@ -407,7 +407,7 @@ if (window.giftRoute.hostname === "ecobr.ru") {
     ['/new-year', 'Новый год и каникулы'], ['/vip-programmy', 'Программы отдыха'],
     ['/vip-programmy#prazdniki', 'Праздники и мероприятия'], ['/spa', 'SPA и релакс'], ['/banchan', 'Бани и банные чаны'],
     ['/aktivnosti-v-beryozovoj-roshhe', 'Чем заняться'], ['/deti', 'Отдых с детьми'],
-    ['./special.html', 'Специальные предложения'], [certificate, 'Сертификат −20%'],
+    ['./special.html', 'Специальные предложения'], [certificate, 'Сертификаты'],
     ['/about', 'О базе'], ['/kartabr', 'Карта территории'], ['/contacts', 'Контакты']
   ];
 
@@ -428,7 +428,7 @@ if (window.giftRoute.hostname === "ecobr.ru") {
       ['/vip-programmy', 'Программы отдыха'], ['/spa', 'SPA и релакс'],
       ['/banchan', 'Банные программы и чаны'], ['/aktivnosti-v-beryozovoj-roshhe', 'Чем заняться'],
       ['/vip-programmy#prazdniki', 'Праздники и мероприятия'], ['./special.html', 'Специальные предложения'],
-      [certificate, 'Сертификат −20%'], ['/about', 'О базе']
+      [certificate, 'Сертификаты'], ['/about', 'О базе']
     ];
     const nav = document.createElement('nav');
     nav.className = 'br-desktop-menu br-nov-menu';

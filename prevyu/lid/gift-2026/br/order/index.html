@@ -12,8 +12,8 @@
   <link rel="preload" href="https://static.tildacdn.com/tild3139-3132-4331-b632-343362316164/DespairDisplay-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../../../br-winter-20261120/br-assets/br-controls.css">
   <link rel="stylesheet" href="../../../br-winter-20261120/certificate/order.css?v=6">
-  <script type="module" src="order.js?v=6"></script>
-<link rel="stylesheet" href="../../order.css">
+  <script type="module" src="order.js?v=gift17"></script>
+<link rel="stylesheet" href="../../order.css?v=gift17">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -38,10 +38,10 @@
       <form id="order" class="order-form">
         <fieldset class="denomination">
           <legend>Номинал</legend>
-          <p class="hint">Сертификат на проживание действует 6 месяцев.</p>
+          <p class="hint">Новогоднее предложение для номинала 20 000 ₽.</p>
           <div class="choices">
-            <label class="amount-option"><input type="radio" name="amount" value="10000" checked><span>10 000 ₽</span></label>
-            <label class="amount-option"><input type="radio" name="amount" value="20000"><span>20 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="10000"><span>10 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="20000" checked><span>20 000 ₽</span></label>
             <label class="amount-option"><input type="radio" name="amount" value="30000"><span>30 000 ₽</span></label>
             <label class="amount-option"><input type="radio" name="amount" value="custom"><span>Свой номинал</span></label>
           </div>
@@ -50,7 +50,16 @@
               <input id="custom-amount" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" placeholder="Введите номинал" required disabled>
             </label>
           </div>
-        <div class="gc-total" aria-live="polite"></div>
+        <div class="gc-total" aria-live="polite"></div><details class="gc-rules">
+  <summary>Условия предложения</summary>
+  <ul>
+    <li>Сертификат активируется через <b>7 календарных дней после покупки</b>. Бронировать с ним можно только после активации.</li>
+    <li>Сертификат действует только на новые бронирования. Оплатить им существующую бронь полностью или частично нельзя.</li>
+    <li>Если отменить бронь и оформить её заново на тех же гостей и те же даты, применить сертификат не получится.</li>
+    <li>Сертификатом можно оплатить проживание и дополнительные услуги. Если заказ дороже номинала, гость доплачивает разницу.</li>
+    <li>Предложение не суммируется с другими акциями и скидками.</li>
+  </ul>
+</details>
         </fieldset>
 
         <fieldset class="artwork">
@@ -131,7 +140,7 @@
           <div class="preview-paper">
             <div class="preview-brand">
               <img src="../../../br-winter-20261120/br-assets/brand-logo.svg" width="178" height="56" alt="Берёзовая роща">
-              <p class="preview-kind">На проживание</p>
+              <p class="preview-kind" id="gc-kind">На отдых</p>
             </div>
             <p id="preview-overline" class="preview-overline" hidden></p>
             <h2>Подарочный сертификат</h2>
@@ -141,8 +150,8 @@
             </dl>
             <p id="preview-greeting" class="preview-greeting" hidden></p>
             <div class="preview-details">
-              <p class="preview-amount"><span>Номинал</span><strong id="preview-amount">10 000 ₽</strong></p>
-              <p class="preview-terms">Срок действия — 6 месяцев.</p>
+              <p class="preview-amount"><span>Номинал</span><strong id="preview-amount">20 000 ₽</strong></p>
+              <p class="preview-terms" id="gc-activation">Активация через 7 календарных дней после покупки.</p>
             </div>
           </div>
           <img id="preview-photo" class="preview-photo" src="../../../br-winter-20261120/br-assets/cert-art-panorama-holiday.webp" width="1200" height="900" alt="Панорама · Новогодние огни" fetchpriority="high">
@@ -157,13 +166,13 @@
         <li><strong>Выберите номинал</strong><p>Укажите предложенную или свою сумму.</p></li>
         <li><strong>Оформите подарок</strong><p>Подберите фото и добавьте поздравление.</p></li>
         <li><strong>Оставьте заявку</strong><p>Отправьте её в Telegram. Менеджер расскажет, как оплатить сертификат.</p></li>
-        <li><strong>Подарите отдых</strong><p>Получатель сможет использовать сертификат на проживание в «Берёзовой роще».</p></li>
+        <li><strong>Подарите отдых</strong><p>По новогоднему сертификату можно оплатить проживание и дополнительные услуги.</p></li>
       </ol>
     </section>
     <section class="details faqs" aria-labelledby="faq-title">
       <h2 id="faq-title">Частые вопросы</h2>
-      <details><summary>На что действует сертификат?</summary><p>На проживание в «Берёзовой роще».</p></details>
-      <details><summary>Как долго действует сертификат?</summary><p>Срок действия — 6 месяцев. Даты и условия бронирования можно уточнить у менеджера.</p></details>
+      <details><summary>На что действует сертификат?</summary><p>На проживание в «Берёзовой роще». Новогодним сертификатом можно оплатить и дополнительные услуги.</p></details>
+      <details><summary>Как долго действует сертификат?</summary><p>Срок действия обычного сертификата составляет 6 месяцев. Срок действия новогоднего сертификата уточните у менеджера.</p></details>
       <details><summary>Как оплатить сертификат?</summary><p>Отправьте заявку в Telegram. Менеджер подтвердит стоимость и объяснит, как оформить покупку.</p></details>
     </section>
   </main>

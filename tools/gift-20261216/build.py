@@ -225,6 +225,9 @@ def mirror(site, route):
     if site == "br":
         h = one(h, "//" + ASSETS.split("//")[1] + "w.js", "../br.js?v=gift17")
         if not route:
+            h = one(h, '<h3 class="brh-card__name">Хаус-4</h3>',
+                    '<h3 class="brh-card__name">Хаус-4 Тиффани '
+                    '<small style="display:block;font-size:.72em;font-weight:500">(цвет 2027 года)</small></h3>')
             # Keep the live holiday reveal intact. The certificate is a separate sibling.
             marker = '<section class="brh brh-section brh-section--offers"'
             h = one(h, marker, banner(site) + marker)

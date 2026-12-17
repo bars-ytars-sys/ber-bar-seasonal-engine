@@ -172,6 +172,53 @@ def bp_share(h):
 </style></head>""")
 
 
+def bp_dates(h):
+    # Both catalogue links and direct house links stay in the demo picker.
+    catalogue = "new URL('./?view=houses#bb-stay',location.href).href"
+    h = one(h, "const catalogueHref='/houses';", f"const catalogueHref={catalogue};")
+    h = one(h, "catalog:'/houses',winter:", f"catalog:{catalogue},winter:")
+    h = one(h, """ /* BP DEFAULT HOUSES 20261120 */
+ let mode='houses',validationAttempted=false;""", """ const browseAll=initialURL.searchParams.get('view')==='houses'||initialURL.hash==='#houses';
+ let mode=activeHouse||browseAll?'houses':'dates',validationAttempted=false;
+ if (browseAll) limit=houses.length;""")
+    h = one(h, "Boolean(returning || activeHouse || sharedTrip)", "Boolean(returning || activeHouse || sharedTrip || browseAll)")
+    h = one(h, "if (!hasLinkedSelection) restoreTrip();", """if (!hasLinkedSelection && restoreTrip() && initialURL.hash==='#bb-stay') {
+  mode='dates'; activeHouse='';
+ }""")
+    h = one(h, "'house','onlyrooms','dfrom','dto'", "'house','onlyrooms','dfrom','dto','view'")
+    h = one(h, " const catalogueHref=", (TOOLS / 'bp-catalogue.js').read_text() + " const catalogueHref=")
+    h = one(h, "  showShare=mountShare();", "  showCatalogue=mountCatalogue();\n  showShare=mountShare();")
+    h = one(h, "  showShare(dated", """  showCatalogue(dated && !results && !searching ? all : null);
+  showShare(dated""")
+    h = one(h, "function setMode(next){\n  mode=next;activeHouse='';",
+            "function setMode(next,house=''){\n  mode=next;activeHouse=house;")
+    h = one(h, "if(close)close.click();const go=()=>section.scrollIntoView(",
+            "if(close)close.click();if(mode!=='dates')setMode('dates');const go=()=>section.scrollIntoView(")
+    h = one(h, "Сначала выбрать дом</button>", "По дому</button>")
+    # Tilda's initial animation is calculated before the offers above the
+    # picker are moved. Resolve the incoming fragment once after reordering.
+    h = one(h, "if(hash!=='#gift')t_onFuncLoad('t270_scroll',",
+            "if(!['#gift','#bb-stay','#houses'].includes(hash))t_onFuncLoad('t270_scroll',")
+    h = one(h, "document.documentElement.classList.add('aud-on');",
+            """document.documentElement.classList.add('aud-on');
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      requestAnimationFrame(() => {
+        if (['#bb-stay','#houses'].includes(location.hash)) {
+          document.getElementById('bb-stay')?.scrollIntoView({block:'start',behavior:'instant'});
+        }
+      });
+    }""")
+    h = one(h, "  section.dataset.searchMode=mode;", """  section.querySelector('.bpc-section-heading h2').textContent=dated?'Свободные даты и цены':'Каталог домов';
+  section.dataset.searchMode=mode;""")
+    h = one(h, "dated?'Когда и с кем хотите отдохнуть?'", "dated?'Даты и гости'")
+    h = one(h, "${all.length} из ${houses.length} домов подходят по гостям и удобствам",
+            "Подходящих домов: ${all.length} из ${houses.length}")
+    h = one(h, ":'Выберите дом';", ":(activeHouse?'Выбранный дом':'Выберите дом');")
+    h = one(h, "  showCatalogue(dated", """  section.querySelector('.bpc-count').hidden=!!activeHouse;
+  showCatalogue(dated""")
+    return one(h, "</head>", "<style>" + (TOOLS / 'bp-catalogue.css').read_text() + "</style></head>")
+
+
 def mirror(site, route):
     original = HOSTS[site]
     h = source(site, route)
@@ -239,7 +286,7 @@ def mirror(site, route):
     assert BP_URL not in h and BR_URL not in h
     h = re.sub(r"[ \t]+$", "", h, flags=re.MULTILINE)
     if site == "bp" and not route:
-        h = bp_share(h)
+        h = bp_dates(bp_share(h))
     (OUT / site / ('special.html' if route else 'index.html')).write_text(h)
 
 

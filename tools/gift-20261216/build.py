@@ -63,7 +63,6 @@ RULES = '''<details class="gc-rules">
 
 
 def banner(site):
-    ny = '<a class="gc-holiday" href="https://ecobr.ru/new-year">Новогодние заезды →</a>' if site == "br" else ""
     return f'''<section id="gift" class="gc-{site}" aria-labelledby="gc-title">
   <div class="gc-inner">
     <div class="gc-art" aria-hidden="true">
@@ -73,10 +72,10 @@ def banner(site):
       </div>
     </div>
     <div class="gc-info">
-      <div class="gc-kicker"><span>−15%</span> Новогодний сертификат</div>
-      <h2 id="gc-title">Подарите отдых<br>на 20&nbsp;000&nbsp;₽</h2>
-      <p>Вы платите <strong>17&nbsp;000&nbsp;₽</strong>, мы&nbsp;добавляем <strong>3&nbsp;000&nbsp;₽</strong>.</p>
-      <div class="gc-links"><a class="gc-buy" href="{ORDER}">Оформить сертификат</a>{ny}</div>
+      <div class="gc-kicker"><span>−15%</span> Подарочный сертификат</div>
+      <h2 id="gc-title">Подарите отдых<br>на Новый год</h2>
+      <p>Сертификат на&nbsp;20&nbsp;000&nbsp;₽ <strong>за&nbsp;17&nbsp;000&nbsp;₽</strong></p>
+      <div class="gc-links"><a class="gc-buy" href="{ORDER}">Оформить сертификат</a></div>
       {RULES}
     </div>
   </div>

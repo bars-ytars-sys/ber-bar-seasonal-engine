@@ -759,35 +759,147 @@ if (location.hostname === "ecobr.ru") {
   const site = document.querySelector('#allrecords[data-tilda-project-id="4027012"]');
   if (!site) return;
   const path = location.pathname.replace(/\/$/, '');
-  const program = site.querySelector('#rec1750245051');
-  if (path === '/vip-programmy' && program && !document.getElementById('prazdniki')) {
-    const section = document.createElement('section');
-    section.id = 'prazdniki';
-    section.setAttribute('aria-labelledby', 'br-events-title');
-    section.innerHTML = `
-      <div class="t-container br-events">
-        <h2 id="br-events-title">Праздники и мероприятия</h2>
-        <nav aria-label="Поводы для праздника">
-          <a href="#popup:dr">День рождения</a>
-          <a href="/deti">Семейный праздник</a>
-          <a href="#popup:romantic">Романтик</a>
-          <a href="#popup:girlparty">Девичник</a>
-          <a href="#popup:fotoden">Фотодень</a>
-          <a href="https://t.me/ecobazabr">Обсудить мероприятие</a>
-        </nav>
-      </div>`;
-    const styles = document.createElement('style');
-    styles.textContent = `
-      #prazdniki {padding:clamp(24px,5vw,64px) 18px;scroll-margin-top:100px}
-      #prazdniki .br-events {box-sizing:border-box;max-width:1160px;margin:auto;padding:clamp(18px,4vw,42px);border-radius:16px;background:#f4f6fb;color:#1a1b19}
-      #prazdniki h2 {margin:0 0 20px;font:700 clamp(20px,3.8vw,36px)/1.12 DespairDisplay,TildaSans,sans-serif;text-transform:uppercase}
-      #prazdniki nav {display:flex;flex-wrap:wrap;gap:8px}
-      #prazdniki nav a {display:inline-flex;min-height:44px;align-items:center;padding:0 13px;border:1px solid #a0d9c7;border-radius:9px;background:#fff;color:#185e4e!important;font:650 16px/1.25 TildaSans,Arial,sans-serif}
-      #prazdniki nav a:focus-visible {outline:2px solid #168769;outline-offset:2px}
-    `;
-    document.head.append(styles);
-    program.after(section);
-    if (location.hash === '#prazdniki') section.scrollIntoView();
+  function sectionStyle(name, anchor) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/december-offers-20261203/' + name + '.css?v=20261218';
+    if (location.hash === '#' + anchor) {
+      link.onload = () => {
+        if (location.hash === '#' + anchor) document.getElementById(anchor)?.scrollIntoView();
+      };
+    }
+    document.head.append(link);
+  }
+  if (path === '/vip-programmy' && site.dataset.tildaPageId === '107690806' && !document.getElementById('prazdniki')) {
+    const program = site.querySelector('#rec1750245051');
+    if (!program) return;
+    sectionStyle('br-programs-hub', 'prazdniki');
+    const photoTitle = site.querySelector('#popuptitle_1764021431');
+    if (photoTitle?.textContent.trim().toLowerCase() === 'индивидуальный фотодень') {
+      photoTitle.textContent = 'Фотосессия от 1 часа';
+      photoTitle.closest('.t-popup')?.setAttribute('aria-label', photoTitle.textContent);
+    }
+    program.insertAdjacentHTML('afterend', `<div id="br-programs-hub">
+    <section id="prazdniki" class="br-programs-panel br-program-events" aria-labelledby="br-program-events-title">
+    <h2 id="br-program-events-title">Праздники и мероприятия</h2>
+    <div class="br-review-offer-grid">
+      <article class="br-review-offer-card"><a class="br-review-offer-link" href="#popup:dr">
+        <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/winter-birthday-panoramic.webp" alt="Дом с праздничным оформлением зимой" width="1448" height="1086" decoding="async">
+        <span class="br-review-offer-name">День рождения</span>
+        <span class="br-review-offer-description">Украшение дома к приезду именинника: фотозона, воздушные шары и праздничная сервировка.</span>
+        <strong class="br-review-offer-price">9 000 ₽</strong>
+        <span class="br-review-offer-action">Подробнее <span aria-hidden="true">→</span></span>
+      </a></article>
+      <article class="br-review-offer-card"><a class="br-review-offer-link" href="/deti#detskiy-prazdnik">
+        <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/kids-party.jpg" alt="Детский праздник с аниматором" width="1500" height="1000" decoding="async">
+        <span class="br-review-offer-name">Детский день рождения</span>
+        <span class="br-review-offer-description">Аниматоры, мастер-классы, детская дискотека и шоу-программы.</span>
+        <span class="br-review-offer-action">Подробнее <span aria-hidden="true">→</span></span>
+      </a></article>
+      <article class="br-review-offer-card"><a class="br-review-offer-link" href="#popup:romantic">
+        <img src="https://static.tildacdn.com/tild6163-6261-4739-b063-356333383862/image_9.webp" alt="Романтическое оформление дома" width="1500" height="1000" decoding="async">
+        <span class="br-review-offer-name">Романтик</span>
+        <span class="br-review-offer-description">Украшение дома, фруктовая тарелка, конфеты, шампанское или вино на выбор.</span>
+        <strong class="br-review-offer-price">9 000 ₽</strong>
+        <span class="br-review-offer-action">Подробнее <span aria-hidden="true">→</span></span>
+      </a></article>
+      <article class="br-review-offer-card"><a class="br-review-offer-link" href="#popup:girlparty">
+        <img src="https://static.tildacdn.com/tild6635-6438-4133-b662-653836306462/23735725-27c9-42de-b.webp" alt="Праздничное оформление для девичника" width="1500" height="1000" loading="lazy" decoding="async">
+        <span class="br-review-offer-name">Девичник</span>
+        <span class="br-review-offer-description">Воздушные шары, фруктовая тарелка и тематическая настольная игра.</span>
+        <strong class="br-review-offer-price">9 500 ₽</strong>
+        <span class="br-review-offer-action">Подробнее <span aria-hidden="true">→</span></span>
+      </a></article>
+      <article class="br-review-offer-card"><a class="br-review-offer-link" href="#popup:fotoden">
+        <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/december-offers-20261203/media/br-december-640.webp" alt="Семья на зимнем отдыхе в Берёзовой роще" width="960" height="640" loading="lazy" decoding="async">
+        <span class="br-review-offer-name">Фотосессия от 1 часа</span>
+        <span class="br-review-offer-description">Фотосессия в домике и на территории. Программа рассчитана на одну семью до 4 человек.</span>
+        <strong class="br-review-offer-price">Стоимость уточняйте у менеджера</strong>
+        <span class="br-review-offer-action">Подробнее <span aria-hidden="true">→</span></span>
+      </a></article>
+      <article class="br-review-offer-card"><a class="br-review-offer-link" href="https://t.me/ecobazabr">
+        <img src="https://static.tildacdn.com/tild3039-6163-4461-a433-653635363263/photo_2026-04-02_18-.jpg" alt="Праздничная сервировка в доме «Панорама»" width="1024" height="1536" loading="lazy" decoding="async" style="object-position:50% 70%">
+        <span class="br-review-offer-name">Обсудить мероприятие</span>
+        <span class="br-review-offer-description">Формат мероприятия, количество гостей и пожелания к программе согласуйте с менеджером заранее.</span>
+        <span class="br-review-offer-action">Написать в Telegram <span aria-hidden="true">→</span></span>
+      </a></article>
+    </div>
+  </section>
+    </div>`);
+  }
+
+  if (path === '/deti' && site.dataset.tildaPageId === '107506256' && !document.getElementById('detskiy-prazdnik')) {
+    const activities = site.querySelector('#rec1750147771');
+    if (!activities) return;
+    sectionStyle('br-children-page', 'detskiy-prazdnik');
+    activities.insertAdjacentHTML('beforebegin', `<section class="br-family-activities br-family-activities--birthday" data-br-children-page="birthday" aria-label="Детские праздники">
+      <article class="br-family-birthday" id="detskiy-prazdnik">
+      <div class="br-family-birthday__media" data-br-family-gallery>
+      <div class="br-family-birthday__photos" id="br-family-gallery-deti" tabindex="0" aria-label="Фотографии детских праздников">
+      <figure role="group" aria-label="Фото 1 из 2">
+      <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/kids-party.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Дети и аниматор на празднике">
+      </figure>
+      <figure role="group" aria-label="Фото 2 из 2">
+      <img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/br-winter-20261120/br-assets/kids-entertainers.jpg" width="1081" height="721" loading="lazy" decoding="async" alt="Аниматоры с воздушными шарами">
+      </figure>
+      </div>
+      <div class="br-family-birthday__navigation">
+      <span data-br-photo-count aria-live="polite">1 / 2</span>
+      <div>
+      <button type="button" data-br-photo-prev aria-controls="br-family-gallery-deti" aria-label="Предыдущее фото">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="m14 6-6 6 6 6"/>
+      </svg>
+      </button>
+      <button type="button" data-br-photo-next aria-controls="br-family-gallery-deti" aria-label="Следующее фото">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="m10 6 6 6-6 6"/>
+      </svg>
+      </button>
+      </div>
+      </div>
+      </div>
+      <div class="br-family-birthday__copy">
+      <h2>Организуем детские дни рождения</h2>
+      <p>Отпразднуйте день рождения ребёнка в «Берёзовой роще» — с друзьями, играми и любимыми развлечениями. Для праздника можно организовать мастер-классы, анимацию, детскую дискотеку и шоу-программы.</p>
+      <a class="br-family-contact br-nov-button" href="https://t.me/ecobazabr">Обсудить детский день рождения</a>
+      <details class="br-family-more">
+      <summary class="br-nov-button">Подробнее</summary>
+      <p>Программа подбирается по предварительному согласованию с учётом возраста детей, количества гостей и пожеланий семьи. Состав, стоимость и возможность проведения обсуждаются индивидуально с менеджером.</p>
+      </details>
+      <a href="#rec1750147771" style="color:#11654e;font:600 16px TildaSans,Arial,sans-serif;text-decoration:underline">Чем заняться с детьми ↓</a>
+      </div>
+      </article>
+      </section>`);
+    /* Original family-gallery.js behavior from the previous approved winter demo. */
+    for (const gallery of document.querySelectorAll('[data-br-children-page="birthday"] [data-br-family-gallery]')) {
+      const rail = gallery.querySelector('.br-family-birthday__photos');
+      const slides = [...rail.children];
+      const previous = gallery.querySelector('[data-br-photo-prev]');
+      const next = gallery.querySelector('[data-br-photo-next]');
+      const counter = gallery.querySelector('[data-br-photo-count]');
+      let index = 0;
+      function update() {
+        if (!rail.clientWidth) return;
+        index = Math.max(0, Math.min(slides.length - 1, Math.round(rail.scrollLeft / rail.clientWidth)));
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+      }
+      function show(target) {
+        rail.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, target)) * rail.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+      previous.addEventListener('click', () => show(index - 1));
+      next.addEventListener('click', () => show(index + 1));
+      rail.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(index + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+      rail.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(rail);
+      update();
+    }
   }
 
   if (!/^\/doma\/[^/]+$/.test(path)) return;

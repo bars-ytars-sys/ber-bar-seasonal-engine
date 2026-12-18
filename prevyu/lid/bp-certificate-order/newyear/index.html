@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Выберите фото и номинал подарочного сертификата «Барских Полей».">
+  <meta name="theme-color" content="#314c44">
+  <title>Подарочный сертификат — Барские поля</title>
+  <link rel="stylesheet" href="../order.css">
+  <script type="module" src="order.js?v=gift17"></script>
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="site-nav shell">
+      <a href="https://barskie-polya.ru/" aria-label="Барские поля, главная" class="brand">
+        <img src="../../../../demo/assets/bp-winter-20261124/certificates/barskie-polya-logo.svg" width="178" height="33" alt="Барские поля">
+      </a>
+      <a class="contact" href="tel:+74951503908">+7 (495) 150-39-08</a>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <h1>Подарочный сертификат</h1>
+      <p>Выберите оформление и укажите имя получателя.</p>
+    </section>
+
+    <div class="order-layout">
+      <form id="order" class="order-form">
+        <fieldset>
+          <legend>Номинал</legend>
+          <div class="amount-options">
+            <label class="amount-option"><input type="radio" name="amount" value="10000"><span>10 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="20000" checked><span>20 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="30000"><span>30 000 ₽</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="custom"><span>Свой номинал</span></label>
+          </div>
+          <div id="custom-field" hidden>
+            <label class="field" for="custom-amount">Сумма, ₽
+              <input id="custom-amount" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required disabled>
+            </label>
+          </div>
+
+        <div class="gc-total" aria-live="polite"></div><details class="gc-rules">
+  <summary>Условия предложения</summary>
+  <ul>
+    <li>Сертификат активируется через <b>7 календарных дней после покупки</b>. Бронировать с ним можно только после активации.</li>
+    <li>Сертификат действует только на новые бронирования. Оплатить им существующую бронь полностью или частично нельзя.</li>
+    <li>Если отменить бронь и оформить её заново на тех же гостей и те же даты, применить сертификат не получится.</li>
+    <li>Сертификатом можно оплатить проживание и дополнительные услуги. Если заказ дороже номинала, гость доплачивает разницу.</li>
+    <li>Предложение не суммируется с другими акциями и скидками.</li>
+  </ul>
+</details>
+        </fieldset>
+
+        <fieldset>
+          <legend>Фото для сертификата</legend>
+          <div class="gallery-actions">
+            <button type="button" class="gallery-arrow" id="photo-back" aria-label="Предыдущие фото" disabled>‹</button>
+            <button type="button" class="gallery-arrow" id="photo-next" aria-label="Следующие фото" disabled>›</button>
+          </div>
+          <div class="gallery" id="photos"></div>
+        </fieldset>
+
+        <fieldset class="request order-contact">
+          <legend>Данные для заявки</legend>
+          <label class="field" for="recipient">Имя получателя
+            <input id="recipient" type="text" maxlength="80" required>
+          </label>
+          <label class="field" for="phone">Телефон для связи <span class="hint">(необязательно)</span>
+            <input id="phone" type="tel" autocomplete="tel" maxlength="30">
+          </label>
+          <div class="gc-total"></div>
+          <button class="primary" type="submit" id="send-request" disabled>Оставить заявку</button>
+          <p class="hint">Откроется черновик в Telegram. Отправьте его менеджеру для оформления сертификата.</p>
+          <div id="request-fallback" hidden>
+            <p>Номер заявки <strong id="order-reference"></strong></p>
+            <label class="field" for="draft">Текст заявки
+              <textarea id="draft" rows="6" readonly></textarea>
+            </label>
+            <button type="button" class="secondary" id="copy">Скопировать заявку</button>
+            <a id="open-chat" href="https://t.me/bazabarskie_polya" target="_blank" rel="noopener noreferrer">Открыть чат</a>
+            <p class="hint" id="copy-status" role="status"></p>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="order-preview" aria-label="Предпросмотр сертификата">
+        <article class="preview-card">
+          <img id="preview-photo" class="preview-photo" src="../../../../demo/assets/bp-winter-20261124/certificates/barskie-polya-winter.webp" width="1080" height="720" alt="Шале · Новый год">
+          <div class="preview-paper">
+            <p class="preview-note">Проживание и дополнительные услуги</p>
+            <h2>Подарочный сертификат</h2>
+            <p id="preview-recipient" class="preview-name" hidden></p>
+            <p class="preview-amount"><span>Номинал</span><strong id="preview-amount">20 000 ₽</strong></p>
+            <p class="preview-note" id="gc-activation">Активация через 7 календарных дней после покупки.</p>
+          </div>
+        </article>
+        <p class="hint">Предпросмотр оформления</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

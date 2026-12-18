@@ -175,11 +175,24 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
 })();
 
 ;(() => {
-  if (location.hostname !== 'barskie-polya.ru' || !/^\/special\/?$/.test(location.pathname)) return;
-  function showLoyaltyOffers() {
-    const row = document.querySelector('#allrecords[data-tilda-page-id="74584865"] #rec1753397921');
-    if (!row || document.getElementById('gift')) return;
-    row.insertAdjacentHTML('afterbegin', `<style>#gift, #gift * {box-sizing:border-box}
+  if (location.hostname !== 'barskie-polya.ru' || location.pathname !== '/') return;
+  function mount() {
+    const home = document.querySelector('#allrecords[data-tilda-page-id="41434555"]');
+    if (!home) return;
+    // The homepage moves the offers and clones the January card after DOMContentLoaded.
+    function apply() {
+      const offers = home.querySelector('#rec5032272401 + #rec4596018801');
+      const holiday = home.querySelector('#aud-holidays #bo-new-year');
+      if (!offers || !holiday) return false;
+      const link = holiday.querySelector('.bo-actions a.bo-btn');
+      const description = holiday.querySelector('.bo-d');
+      if (link && description && link.href.includes('dfrom=2027-01-05')) {
+        description.textContent = 'С 6 по 11 января вас ждут прогулки по зимнему лесу, катание с горки и уютные вечера в домике. В отдельные дни можно приехать на одну ночь.';
+        link.href = 'https://barskie-polya.ru/booking?dfrom=2027-01-06&dto=2027-01-08&adults=2&scroll_to_rooms=1';
+        link.textContent = 'Свободные дома с 6 января';
+      }
+      if (!document.getElementById('gift')) {
+        offers.insertAdjacentHTML('beforebegin', `<style>#gift, #gift * {box-sizing:border-box}
 #gift {
   --ink:#162c26; --accent:#166653; --background:#eaf3ee; --paper:#fff;
   --buy:#2cd5a0; --btn-ink:#162c26; --title:700 clamp(29px,3.05vw,44px)/1.04 DespairDisplay,TildaSans,sans-serif;
@@ -267,16 +280,6 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
 #gift .gc-rules {margin-top:6px}
 #gift .gc-rules summary {color:var(--accent)}
 @media(max-width:760px){#gift .gc-rules summary{text-align:center}}
-#rec1753397921.t1281__off #gift {display:none}
-#gift.gc-bp {max-width:1200px;background:#314c44;padding-bottom:24px}
-#gift .gc-inner + .gc-inner {margin-top:22px;background-image:none}
-#gift .ny-house {width:100%;height:100%;min-height:260px;object-fit:cover}
-#gift .ny-info {padding:clamp(20px,3vw,40px)}
-#gift .ny-info h2 {font:var(--title);color:var(--accent);margin-bottom:14px}
-#gift .ny-info p {font-size:18px}
-#gift .ny-info .ny-wait {margin-top:20px;padding-top:14px;border-top:1px solid #eee5d535;font-size:16px}
-#gift .ny-wait a {display:inline-block;color:var(--accent)!important;text-decoration:underline}
-@media(max-width:760px){#gift .ny-house{min-height:0;aspect-ratio:2/1}#gift .ny-info h2{font-size:34px}#gift .ny-info p{font-size:16px}}
 </style><section id="gift" class="gc-bp" aria-labelledby="gc-title">
   <div class="gc-inner">
     <div class="gc-art" aria-hidden="true">
@@ -302,13 +305,16 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
 </details>
     </div>
   </div>
-<article class="gc-inner">
-<img class="ny-house" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261124/holiday-decor-barnhouse.webp" alt="Дом с гирляндами у костровой чаши">
-<div class="gc-info ny-info"><h2>Новогодние каникулы</h2>
-<p>С 6 по 11 января вас ждут прогулки по зимнему лесу, катание с горки и уютные вечера в домике. В отдельные дни можно приехать на одну ночь.</p>
-<div class="gc-links"><a class="gc-buy" href="https://barskie-polya.ru/booking?dfrom=2027-01-06&amp;dto=2027-01-08&amp;adults=2&amp;scroll_to_rooms=1">Свободные дома с 6 января</a></div>
-<p class="ny-wait">Новый год забронирован · <a href="https://t.me/bazabarskie_polya">В лист ожидания</a></p></div></article></section>`);
+</section>`);
+        if (location.hash === '#gift') document.getElementById('gift').scrollIntoView();
+      }
+      return true;
+    }
+    if (apply()) return;
+    const observer = new MutationObserver(() => { if (apply()) observer.disconnect(); });
+    observer.observe(home, {childList:true});
+    setTimeout(() => observer.disconnect(), 15000);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showLoyaltyOffers, {once:true});
-  else showLoyaltyOffers();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
 })();

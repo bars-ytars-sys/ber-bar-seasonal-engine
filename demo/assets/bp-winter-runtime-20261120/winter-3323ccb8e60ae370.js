@@ -181,9 +181,8 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
     if (!home) return;
     // The homepage moves the offers and clones the January card after DOMContentLoaded.
     function apply() {
-      const offers = home.querySelector('#rec5032272401 + #rec4596018801');
       const holiday = home.querySelector('#aud-holidays #bo-new-year');
-      if (!offers || !holiday) return false;
+      if (!holiday) return false;
       const link = holiday.querySelector('.bo-actions a.bo-btn');
       const description = holiday.querySelector('.bo-d');
       if (link && description && link.href.includes('dfrom=2027-01-05')) {
@@ -192,107 +191,42 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
         link.textContent = 'Свободные дома с 6 января';
       }
       if (!document.getElementById('gift')) {
-        offers.insertAdjacentHTML('beforebegin', `<style>#gift, #gift * {box-sizing:border-box}
-#gift {
-  --ink:#162c26; --accent:#166653; --background:#eaf3ee; --paper:#fff;
-  --buy:#2cd5a0; --btn-ink:#162c26; --title:700 clamp(29px,3.05vw,44px)/1.04 DespairDisplay,TildaSans,sans-serif;
-  --radius:22px; --button-radius:10px;
-  max-width:1200px;margin:0 auto;width:100%;padding:20px;scroll-margin-top:94px;
-  font:400 18px/1.35 TildaSans,Arial,sans-serif;color:var(--ink);text-align:left;
-}
-#gift.gc-bp {
-  --ink:#f4ece0; --accent:#ffc58f; --background:#243d34; --paper:#243d34;
-  --buy:#995d2f; --btn-ink:#fff8eb; --title:300 clamp(38px,4vw,60px)/1 BPProductionSerif,Lora,Georgia,serif;
-  --radius:12px; --button-radius:5px;
-  max-width:1320px;padding-top:34px;padding-bottom:0;font-family:Rubik,Arial,sans-serif
-}
-#gift .gc-inner {
-  isolation:isolate;overflow:hidden;position:relative;
-  display:grid;grid-template-columns:47% minmax(0,1fr);align-items:center;
-  border-radius:var(--radius);background:var(--background);
-  background-image:radial-gradient(ellipse at 9% 25%,rgba(44,213,160,.17),transparent 61%)
-}
-#gift.gc-bp .gc-inner {
-  border:1px solid rgba(238,229,213,.16);
-  background-image:radial-gradient(ellipse at 12% 27%,rgba(238,153,93,.19),transparent 58%)
-}
-#gift .gc-info {padding:clamp(24px,3vw,42px) 25px clamp(24px,3vw,42px) 10px}
-#gift .gc-kicker {display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--accent)}
-#gift.gc-bp .gc-kicker {font:400 16px/1.2 Rubik,Arial,sans-serif}
-#gift .gc-kicker span {padding:5px 11px;background:var(--accent);border-radius:24px;color:var(--paper);font:600 16px/1.2 TildaSans,Arial,sans-serif}
-#gift #gc-title {font:var(--title);color:var(--ink);letter-spacing:-.02em;margin:19px 0 12px}
-#gift.gc-br #gc-title {text-transform:uppercase}
-#gift .gc-info p {font:inherit;font-size:clamp(18px,1.56vw,23px);line-height:1.35;color:inherit;margin:0}
-#gift .gc-info strong {color:var(--accent);font-weight:700;white-space:nowrap}
-#gift .gc-links {display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
-#gift .gc-buy {display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 25px;
-  background:var(--buy);color:var(--btn-ink)!important;font-size:17px;text-align:center;border-radius:var(--button-radius);
-  text-decoration:none;transition:filter .15s}
-#gift.gc-br .gc-buy {text-transform:uppercase;font:700 15px/1.25 DespairDisplay,TildaSans,sans-serif}
-#gift .gc-buy:hover {filter:brightness(1.06)}
-#gift .gc-holiday {font-size:16px;font-weight:600;color:var(--accent)!important;text-decoration:underline;text-underline-offset:4px}
-#gift .gc-art {position:relative;width:100%;padding:11% 15% 11% 12%;align-self:center}
-#gift .gc-art::before,#gift .gc-art::after {
-  content:"";position:absolute;background:var(--accent);opacity:.64;
-  width:7.7%;aspect-ratio:1;top:10%;left:5%;
-  clip-path:polygon(50% 0,54% 37%,81% 19%,63% 46%,100% 50%,63% 54%,81% 81%,54% 63%,50% 100%,46% 63%,19% 81%,37% 54%,0 50%,37% 46%,19% 19%,46% 37%)
-}
-#gift .gc-art::after {width:5.5%;left:auto;top:auto;bottom:15%;right:5%}
-#gift .gc-print {
-  transform:rotate(-4deg);background:var(--paper);padding:6px;border-radius:13px;
-  box-shadow:0 12px 24px rgba(13,40,33,.2),0 1px 3px rgba(13,40,33,.15)
-}
-#gift.gc-bp .gc-print {border:1px solid rgba(255,197,143,.55)}
-#gift .gc-picture {display:block;width:100%;height:auto;aspect-ratio:1.985;object-fit:cover;object-position:50% 46%;border-radius:8px 8px 0 0}
-#gift .gc-foot {display:flex;align-items:center;justify-content:space-between;padding:3.1% 4% 2%;
-  font:700 clamp(19px,1.8vw,27px)/1.1 DespairDisplay,TildaSans,Arial,sans-serif}
-#gift .gc-foot img {width:31%;height:auto}
-#gift.gc-bp .gc-foot {padding:4%;font:300 clamp(22px,2.4vw,34px)/1 BPProductionSerif,Georgia,serif}
-#gift.gc-bp .gc-foot img {width:44%}
-@media(min-width:761px) and (max-width:980px){
-  #gift .gc-art {padding:10%}
-  #gift .gc-art::before,#gift .gc-art::after {display:none}
-}
-@media(max-width:760px){
-  #gift,#gift.gc-bp {padding:14px 14px 0}
-  #gift.gc-br {padding:8px 16px 14px}
-  #gift .gc-inner {grid-template-columns:1fr}
-  #gift .gc-art {max-width:420px;padding:30px 11% 25px;margin:auto}
-  #gift .gc-art::before {left:4%;top:9%}
-  #gift .gc-art::after {right:3%}
-  #gift .gc-info {text-align:center;padding:8px 14px 22px}
-  #gift .gc-kicker,#gift.gc-bp .gc-kicker {gap:8px;justify-content:center;font-size:15px}
-  #gift .gc-kicker span {font-size:14px;padding:4px 9px}
-  #gift #gc-title {margin:14px 0 10px;font-size:clamp(21px,6.45vw,32px)}
-  #gift.gc-bp #gc-title {font-size:clamp(32px,9vw,44px)}
-  #gift .gc-info p {font-size:clamp(16px,4.55vw,20px)}
-  #gift .gc-links {justify-content:center;margin-top:17px;gap:14px}
-  #gift .gc-buy {width:100%;max-width:360px;min-height:50px;padding:11px 8px}
-  #gift.gc-br .gc-buy {font-size:14px}
-  #gift .gc-holiday {width:100%}
-}
-#gift .gc-rules {text-align:left;font-size:16px;line-height:1.45}
-#gift .gc-rules[hidden] {display:none}
-#gift .gc-rules summary {display:list-item;cursor:pointer;font:inherit;font-weight:500;list-style:revert;padding-block:9px;text-decoration:underline;text-underline-offset:3px}
-#gift .gc-rules ul {font:inherit;margin:4px 0 8px;padding:0 0 0 1.15em}
+        const grid = holiday.closest('.bo-grid');
+        grid.classList.remove('aud-one');
+        holiday.insertAdjacentHTML('afterend', `<article id="gift" class="bo-card" aria-labelledby="gc-title">
+<style>
+#gift {scroll-margin-top:94px}
+#gift .gc-art {display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 32% 30%,#70563b,#29443b 74%)}
+#gift .gc-print {width:min(74%,290px);transform:rotate(-4deg);background:#243d34;color:#fff4e5;overflow:hidden;border:1px solid #ffc58f88;border-radius:9px;box-shadow:0 10px 24px #10231e80}
+#gift .gc-picture {display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover}
+#gift .gc-foot {display:flex;align-items:center;justify-content:space-between;padding:4%;font:300 21px/1 BPProductionSerif,Georgia,serif}
+#gift .gc-foot img {width:44%;height:auto}
+#gift .bo-d strong,#gift summary {color:#ffc58f}
+#gift .gc-rules {flex:1 0 100%;margin-top:16px;padding-top:14px;border-top:1px solid #f4ece029;font:400 15px/1.45 BPProductionRubik,Rubik,Arial,sans-serif;color:#f4ece0}
+#gift summary {cursor:pointer;padding:9px 0;text-decoration:underline;text-underline-offset:3px}
+#gift .gc-rules ul {margin:5px 0;padding-left:1.2em}
 #gift .gc-rules li + li {margin-top:8px}
-#gift .gc-info p {text-wrap:balance}
-#gift .gc-rules {margin-top:6px}
-#gift .gc-rules summary {color:var(--accent)}
-@media(max-width:760px){#gift .gc-rules summary{text-align:center}}
-</style><section id="gift" class="gc-bp" aria-labelledby="gc-title">
-  <div class="gc-inner">
-    <div class="gc-art" aria-hidden="true">
+@media(min-width:701px) and (max-width:1023px){
+  @supports(grid-template-rows:subgrid){
+    #aud-holidays .bo-grid{row-gap:0}
+    #aud-holidays .bo-card{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+    #aud-holidays .bo-body{display:grid;grid-row:2/span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+    #aud-holidays .bo-body .bo-actions{margin-top:0;align-content:start}
+  }
+}
+@media(max-width:700px){#gift .gc-print{max-width:245px}#aud-holidays .bo-grid.aud-two{grid-template-columns:1fr!important}}
+</style>
+    <div class="bo-pic gc-art" aria-hidden="true">
       <div class="gc-print">
         <img class="gc-picture" src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261124/certificates/barskie-polya-winter.webp" alt="" width="840" height="480" decoding="async">
         <div class="gc-foot"><img src="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261124/certificates/barskie-polya-logo.svg" alt=""><span>20&nbsp;000&nbsp;₽</span></div>
       </div>
     </div>
-    <div class="gc-info">
-      <div class="gc-kicker"><span>−15%</span> Подарочный сертификат</div>
-      <h2 id="gc-title">Подарите отдых<br>на Новый год</h2>
-      <p>Сертификат на&nbsp;20&nbsp;000&nbsp;₽ <strong>за&nbsp;17&nbsp;000&nbsp;₽</strong></p>
-      <div class="gc-links"><a class="gc-buy" href="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/bp-certificate-order/newyear/">Оформить сертификат</a></div>
+    <div class="bo-body">
+      <h3 id="gc-title" class="bo-t">Подарите отдых на&nbsp;Новый&nbsp;год</h3>
+      <p class="bo-d">Подарочный сертификат на&nbsp;20&nbsp;000&nbsp;₽ <strong>за&nbsp;17&nbsp;000&nbsp;₽</strong>. Скидка 15%.</p>
+      <div class="bo-actions">
+      <a class="bo-btn gc-buy" href="https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/bp-certificate-order/newyear/">Оформить сертификат</a>
       <details class="gc-rules">
   <summary>Условия предложения</summary>
   <ul>
@@ -303,9 +237,9 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
     <li>Предложение не суммируется с другими акциями и скидками.</li>
   </ul>
 </details>
+      </div>
     </div>
-  </div>
-</section>`);
+</article>`);
         if (location.hash === '#gift') document.getElementById('gift').scrollIntoView();
       }
       return true;

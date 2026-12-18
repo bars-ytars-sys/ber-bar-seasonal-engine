@@ -203,7 +203,11 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
 #gift .gc-foot img {width:44%;height:auto}
 #gift .bo-d strong,#gift summary {color:#ffc58f}
 #gift .gc-rules {flex:1 0 100%;margin-top:16px;padding-top:14px;border-top:1px solid #f4ece029;font:400 15px/1.45 BPProductionRubik,Rubik,Arial,sans-serif;color:#f4ece0}
-#gift summary {cursor:pointer;padding:9px 0;text-decoration:underline;text-underline-offset:3px}
+#gift summary::-webkit-details-marker {display:none}
+#gift summary::marker {content:""}
+#gift summary::before {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
+#gift details[open] summary::before {transform:rotate(45deg)}
+#gift summary {display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:9px 0;text-decoration:underline;text-underline-offset:3px}
 #gift .gc-rules ul {margin:5px 0;padding-left:1.2em}
 #gift .gc-rules li + li {margin-top:8px}
 @media(min-width:701px) and (max-width:1023px){

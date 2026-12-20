@@ -16,9 +16,9 @@ replace("if(mode==='dates')search();});", """if(mode!=='dates')return;
     // Only an explicit, valid submit moves the viewport. The heading stays
     // mounted during loading, when no rooms match and after results arrive.
     if(searching && matchMedia('(max-width: 760px)').matches){
-      section.querySelector('.bpds-results-head').scrollIntoView({
+      requestAnimationFrame(()=>section.querySelector('.bpds-results-head').scrollIntoView({
         block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
-      });
+      }));
     }
   });""")
 replace('</head>', '''<style>@media(max-width:760px){

@@ -256,3 +256,57 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
   else mount();
 })();
+
+// BP homepage: mobile "Найти дом". The existing form owns validation and availability.
+;(() => {
+  if (location.hostname !== 'barskie-polya.ru' || location.pathname !== '/') return;
+  const section = document.querySelector('#allrecords[data-tilda-page-id="41434555"] #bb-stay');
+  if (!section) return;
+  const mobile = matchMedia('(max-width: 760px)');
+  const isDateForm = form => mobile.matches && section.dataset.searchMode === 'dates' && form.matches('.bpds-form');
+
+  function pickMissingDates(event) {
+    const form = event.target;
+    if (!isDateForm(form)) return;
+    const arrival = form.querySelector('[data-arrival]');
+    const departure = form.querySelector('[data-departure]');
+    if (!arrival || !departure || (arrival.value && departure.value)) return;
+    const field = arrival.value ? 'departure' : 'arrival';
+    const opener = form.querySelector('[data-open-trip="' + field + '"]');
+    const calendar = section.querySelector('#bpds-trip-calendar');
+    const button = form.querySelector('[data-search]');
+    if (!opener || !calendar || calendar.open || !button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    opener.click();
+    if (!calendar.open) return;
+    // The calendar only commits dates on Apply. Dismissing it leaves the fields empty.
+    calendar.addEventListener('close', () => {
+      if (!calendar.open && isDateForm(form) && arrival.value && departure.value && !button.disabled) {
+        button.click();
+      }
+    }, {once: true});
+  }
+
+  function showResults(event) {
+    // The form's submit handler sets aria-busy synchronously only for valid searches.
+    if (!isDateForm(event.target) || !section.querySelector('#bpds-house-results[aria-busy="true"]')) return;
+    requestAnimationFrame(() => {
+      if (!isDateForm(event.target)) return;
+      const head = section.querySelector('.bpds-results-head');
+      if (!head) return;
+      const margin = head.style.scrollMarginTop;
+      head.style.scrollMarginTop = 'calc(76px + env(safe-area-inset-top, 0px))';
+      head.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      head.style.scrollMarginTop = margin;
+    });
+  }
+
+  function bind() {
+    const method = mobile.matches ? 'addEventListener' : 'removeEventListener';
+    section[method]('submit', pickMissingDates, true);
+    section[method]('submit', showResults);
+  }
+  bind();
+  mobile.addEventListener('change', bind);
+})();

@@ -3810,14 +3810,12 @@ dialog.bpc-date-dialog.bst.bpds-trip-dialog{width:min(440px,calc(100vw - 24px));
   tripDialog.addEventListener('click',e=>{if(e.target!==tripDialog)return;const r=tripDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)tripDialog.close();});
   tripDialog.addEventListener('keydown',tripKeys);
   section.querySelector('.bpds-form').addEventListener('submit',e=>{e.preventDefault();if(mode!=='dates')return;
-    search();
-    // Only an explicit, valid submit moves the viewport. The heading stays
-    // mounted during loading, when no rooms match and after results arrive.
-    if(searching && matchMedia('(max-width: 760px)').matches){
-      requestAnimationFrame(()=>section.querySelector('.bpds-results-head').scrollIntoView({
-        block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
-      }));
+    if(!hasDates() && matchMedia('(max-width: 760px)').matches){
+      showError('');
+      openTrip(state.arrival?'departure':'arrival',section.querySelector('[data-search]'));
+      return;
     }
+    submitSearch();
   });
   syncControls();
 
@@ -3862,7 +3860,10 @@ dialog.bpc-date-dialog.bst.bpds-trip-dialog{width:min(440px,calc(100vw - 24px));
   if(!removing&&(!tripDraft.arrival||!tripDraft.departure||S.dateError(tripDraft,today,bookingEnd)))return;
   state.arrival=tripDraft.arrival;state.departure=tripDraft.departure;globalMonth=state.arrival?state.arrival.slice(0,7):firstMonth;clearResults();showError('');
   for(const v of views.values()){v.version++;v.loading=false;v.month=globalMonth;v.arrival='';v.departure='';v.picking='arrival';v.loadedMonth='';v.error='';}
-  syncControls();render();if(removing){try{sessionStorage.removeItem(storageKey);}catch{}}else if(partyValid())remember();tripDialog.close();
+  syncControls();render();if(removing){try{sessionStorage.removeItem(storageKey);}catch{}}else if(partyValid())remember();
+  const fromSearch=tripReturnFocus===section.querySelector('[data-search]');
+  tripDialog.close();
+  if(fromSearch && !removing)submitSearch();
  }
  function updateFilters(){
   section.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(!!state[b.dataset.filter])));
@@ -3905,6 +3906,14 @@ dialog.bpc-date-dialog.bst.bpds-trip-dialog{width:min(440px,calc(100vw - 24px));
   mode=next;activeHouse='';validationAttempted=false;clearResults();showError('');syncControls();render();if(mode==='dates'&&hasDates()&&partyValid())search();
  }
  function clearResults(){requestVersion++;searching=false;results=null;limit=mode==='dates'?6:homeListLimit();section.querySelector('.bpc-apply-note').textContent='';}
+ function submitSearch(){
+    search();
+    if(searching && matchMedia('(max-width: 760px)').matches){
+      requestAnimationFrame(()=>section.querySelector('.bpds-results-head').scrollIntoView({
+        block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+      }));
+    }
+ }
  async function search(){
   validationAttempted=true;const error=S.dateError(state,today,bookingEnd);try{core.validateParty(state);}catch(e){showError(e.message);return;}
   if(error||!hasDates()){showError(error||'Выберите даты заезда и выезда.');return;}

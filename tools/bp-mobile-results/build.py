@@ -12,15 +12,27 @@ def replace(old, new):
     h=h.replace(old,new)
 
 replace("if(mode==='dates')search();});", """if(mode!=='dates')return;
+    if(!hasDates() && matchMedia('(max-width: 760px)').matches){
+      showError('');
+      openTrip(state.arrival?'departure':'arrival',section.querySelector('[data-search]'));
+      return;
+    }
+    submitSearch();
+  });""")
+replace(" async function search(){", """ function submitSearch(){
     search();
-    // Only an explicit, valid submit moves the viewport. The heading stays
-    // mounted during loading, when no rooms match and after results arrive.
     if(searching && matchMedia('(max-width: 760px)').matches){
       requestAnimationFrame(()=>section.querySelector('.bpds-results-head').scrollIntoView({
         block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
       }));
     }
-  });""")
+ }
+ async function search(){""")
+# Only the calendar opened by the search button should continue the search.
+replace("else if(partyValid())remember();tripDialog.close();", """else if(partyValid())remember();
+  const fromSearch=tripReturnFocus===section.querySelector('[data-search]');
+  tripDialog.close();
+  if(fromSearch && !removing)submitSearch();""")
 replace('</head>', '''<style>@media(max-width:760px){
 #bb-stay[data-date-search] .bpds-results-head{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
 }</style></head>''')

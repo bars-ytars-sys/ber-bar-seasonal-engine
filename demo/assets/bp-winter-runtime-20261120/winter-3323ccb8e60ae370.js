@@ -295,10 +295,23 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]'
       if (!isDateForm(event.target)) return;
       const head = section.querySelector('.bpds-results-head');
       if (!head) return;
+      const before = head.getBoundingClientRect().top;
+      const start = scrollY;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const margin = head.style.scrollMarginTop;
       head.style.scrollMarginTop = 'calc(76px + env(safe-area-inset-top, 0px))';
-      head.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      const offset = parseFloat(getComputedStyle(head).scrollMarginTop) || 76;
+      head.scrollIntoView({block: 'start', behavior: reduced ? 'instant' : 'smooth'});
       head.style.scrollMarginTop = margin;
+      // WebKit can restore the old scroll position when a modal closes.
+      // Retry once only if neither the page nor the results moved.
+      setTimeout(() => {
+        if (!isDateForm(event.target) || !head.isConnected || section.querySelector('dialog[open]')) return;
+        const top = head.getBoundingClientRect().top;
+        if (top > offset + 8 && Math.abs(top - before) < 2 && Math.abs(scrollY - start) < 2) {
+          window.scrollBy({top: top - offset, behavior: 'instant'});
+        }
+      }, reduced ? 100 : 250);
     });
   }
 

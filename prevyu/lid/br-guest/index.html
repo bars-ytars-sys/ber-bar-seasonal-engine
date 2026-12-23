@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-starting>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,14 +11,46 @@
   <link rel="preload" href="assets/Manrope-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/DespairDisplay-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=20261026-menu">
-  <script type="module" src="app.js?v=20261031-clarity"></script>
+  <script type="module" src="app.js?v=20261223-guest"></script>
  <link rel="stylesheet" href="interactive-map.css?v=20261026-menu">
  <link rel="stylesheet" href="guest-updates.css?v=20261026-menu">
  <link rel="stylesheet" href="menus.css?v=20261026-menu">
  <link rel="stylesheet" href="clarity.css?v=20261031-clarity">
  <script src="connection.js?v=20261029-light" defer></script>
+ <link rel="modulepreload" href="./data.js?v=20261223-guest">
+ <link rel="modulepreload" href="./babin-dvor.js?v=20261026-menu">
+ <link rel="modulepreload" href="./guest-rules.js?v=20261028-stay-hours">
+ <link rel="modulepreload" href="./house-photo.js">
+ <link rel="modulepreload" href="./interactive-map.js?v=20261029-light">
+ <link rel="modulepreload" href="./map-data.js?v=20261026-menu">
+ <style>
+  html[data-starting] body{overflow:hidden;background:#f5f8f6}
+  html[data-starting] body>:not(#guide-boot){visibility:hidden!important;pointer-events:none!important}
+  #guide-boot{position:fixed;inset:0;z-index:2147483646;display:grid;align-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#f5f8f6;color:#106e52;font:16px/1.5 Manrope,Rubik,Arial,sans-serif}
+  #guide-boot img{width:175px;height:60px;object-fit:contain;}
+  #guide-boot a{display:block;padding:12px;color:inherit;text-decoration:underline}
+  #guide-boot details{max-width:320px}
+  #guide-boot summary{cursor:pointer;padding:12px}
+ </style>
 </head>
 <body>
+ <div id="guide-boot">
+  <img src="assets/brand-logo.svg" alt="Берёзовая роща">
+  <div role="status">Загружаем путеводитель…</div>
+  <details><summary>Не открывается?</summary>
+   <a href="">Попробовать ещё раз</a>
+   <a href="tel:+79911691253">Позвонить администратору</a>
+  </details>
+  <noscript>Включите JavaScript в браузере, чтобы открыть путеводитель.</noscript>
+ </div>
+ <script>
+  setTimeout(function(){
+   var start=document.getElementById('guide-boot');
+   if(!start)return;
+   start.querySelector('[role=status]').textContent='Загрузка занимает больше времени, чем обычно. Проверьте подключение к интернету.';
+   start.querySelector('details').open=true;
+  },8000);
+ </script>
   <a class="skip" href="#main">К содержимому</a>
   <div class="app">
     <header class="header">
@@ -32,6 +64,5 @@
   <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-grip" aria-hidden="true"></div><header class="sheet-head"><div><p class="eyebrow" id="sheet-label"></p><h2 id="sheet-title"></h2></div><button class="icon-button" id="sheet-close" aria-label="Закрыть"><span data-icon="close"></span></button></header><div id="sheet-body"></div></dialog>
   <dialog id="story" class="story" aria-labelledby="story-title"><div id="story-progress" class="story-progress"></div><div class="story-top"><img src="assets/brand-logo.svg" width="130" height="48" alt="Берёзовая роща"><button class="icon-button" data-action="close-story" aria-label="Закрыть памятку"><span data-icon="close"></span></button></div><div id="story-content"></div><div class="story-controls"><button class="icon-button" data-action="story-prev" aria-label="Предыдущая история"><span data-icon="left"></span></button><span id="story-counter"></span><button class="icon-button" data-action="story-next" aria-label="Следующая история"><span data-icon="right"></span></button></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><div class="noscript">Для путеводителя включите JavaScript. Связаться с базой: <a href="tel:+74951202008">+7 (495) 120-20-08</a> · <a href="https://ecobr.ru/">Открыть сайт</a>.</div></noscript>
 </body>
 </html>

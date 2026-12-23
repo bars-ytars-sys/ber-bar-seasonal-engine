@@ -1,10 +1,10 @@
-import D from './data.js?v=20261028-stay-hours';
+import D from './data.js?v=20261223-guest';
 import BABIN from './babin-dvor.js?v=20261026-menu';
 import {availableForHouse,supplySelection,eligibleSelection,assertRequestAllowed,stayForHouse} from './guest-rules.js?v=20261028-stay-hours';
 import {createHousePhoto} from './house-photo.js';
 import {createInteractiveMap} from './interactive-map.js?v=20261029-light';
 import territoryMap from './map-data.js?v=20261026-menu';
-let mapController=null,pendingHouseAction='',babinGroup='Все',documentView=null;
+let mapController=null,babinGroup='Все',documentView=null;
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -64,7 +64,7 @@ function phaseTabs(){return `<div class="phase" role="tablist" aria-label="Эт�
 
 function stayQuick() {
   const stay=stayForHouse(H());
-  const quick=phase==='in'?[['wifi','Wi-Fi','Сеть и пароль','wifi'],['clock','Заезд',stay.arrivalLabel,'arrival'],['home','Выезд',stay.departureLabel,'departure']]:[['map','Дорога','Маршрут к базе','route'],['clock','Заезд',H()?.checkin?stay.arrivalLabel:'Как заселиться','arrival'],['chat','Связь','Мы рядом','contact']];
+  const quick=phase==='in'?[['wifi','Wi-Fi','Как подключиться','wifi'],['clock','Заезд',stay.arrivalLabel,'arrival'],['home','Выезд',stay.departureLabel,'departure']]:[['map','Дорога','Маршрут к базе','route'],['clock','Заезд',H()?.checkin?stay.arrivalLabel:'Как заселиться','arrival'],['chat','Связь','Мы рядом','contact']];
   return quick.map(([ic,name,sub,action])=>`<button data-action="${action}">${icon(ic)}<b>${name}</b><small>${esc(sub)}</small></button>`).join('');
 }
 function home() {
@@ -147,7 +147,7 @@ function setHouse(id) {
     document.querySelector('.mini-house').innerHTML=icon('home')+(H()?esc(H().name):'Выберите свой дом')+icon('down');
     mapController.setSelected(house);
   }else render();
-  updateRequestBar();const next=pendingHouseAction;pendingHouseAction='';closeSheet().then(()=>{if(next==='wifi')actions.wifi();});toast(before>selected.length?'Убрали услуги, недоступные для выбранного дома':H()?`Ваш дом — ${H().name}`:'Выбрана общая информация');
+  updateRequestBar();closeSheet();toast(before>selected.length?'Убрали услуги, недоступные для выбранного дома':H()?`Ваш дом — ${H().name}`:'Выбрана общая информация');
 }
 const sheet=$('sheet');
 function showSheet(title,html,label='С заботой о вашем отдыхе') {
@@ -170,8 +170,21 @@ document.addEventListener('guest:photo-error',()=>toast('Фото дома не 
 let toastTimer;function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.add('visible');toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3400);}
 async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Текст скопирован. Вставьте его в сообщение базе.');}catch{toast('Выделите текст запроса ниже и скопируйте его.');}}
 function houseChoices(query='') {return D.houses.filter(h=>normalize(h.name).includes(normalize(query))).map(h=>`<button class="house-choice" data-house="${esc(h.id)}" aria-pressed="${h.id===house}"><img src="${esc(h.image)}" width="64" height="54" loading="lazy" alt=""><span><b>${esc(h.name)}</b><small>${h.capacity?'До '+esc(h.capacity)+' гостей':'Ваш дом в лесу'}</small></span>${icon(h.id===house?'check':'right')}</button>`).join('')||'<p class="empty">Не нашли дом. Попробуйте другое название.</p>';}
-function houses(next='') {pendingHouseAction=next;showSheet('Какой у вас дом?',`<p class="sheet-body-copy">Выберите дом — сохраним его для ваших вопросов и пожеланий. Его можно поменять в любой момент.</p><label class="search">${icon('search')}<input id="house-search" type="search" placeholder="Название дома" aria-label="Поиск дома" autocomplete="off"></label><div class="house-list" id="house-list">${houseChoices()}</div>`,'Ваш уголок в лесу');}
+function houses() {showSheet('Какой у вас дом?',`<p class="sheet-body-copy">Выберите дом — сохраним его для ваших вопросов и пожеланий. Его можно поменять в любой момент.</p><label class="search">${icon('search')}<input id="house-search" type="search" placeholder="Название дома" aria-label="Поиск дома" autocomplete="off"></label><div class="house-list" id="house-list">${houseChoices()}</div>`,'Ваш уголок в лесу');}
 const channels = () => D.contacts.socials.filter(s=>['telegram','max','whatsapp'].includes(s.id));
+
+function showWifi() {
+  const admin=D.contacts.administrator;
+  const houseName=H()?.name;
+  const note=houseName
+    ? 'Назовите дом при звонке. Администратор подскажет сеть и пароль.'
+    : 'Название сети и пароль подскажет администратор. При звонке назовите свой дом.';
+  showSheet('Как подключиться к Wi-Fi',`<section class="contact-group">
+    ${houseName?`<h3>Ваш дом · ${esc(houseName)}</h3>`:''}
+    <p class="sheet-body-copy">${note}</p>
+    <a class="primary full" href="${esc(admin.phone_url)}">Позвонить администратору <span class="contact-number">${esc(admin.phone)}</span></a>
+  </section>`,'Берёзовая роща');
+}
 
 function contact(kind='all') {
  const a=D.contacts.administrator;
@@ -249,10 +262,13 @@ const actions={
   contact,houses,assistant,'map-large':mapLarge,request:()=>requestForm(),'booking-contact':()=>contact('booking'),'admin-contact':()=>contact('administrator'),'house-photo':()=>showHousePhoto(),supplies:()=>orderSupplies(),'copy-coupon':()=>copyText(D.afterstay.code),
   arrival:()=>openGuide('arrival'),departure:()=>openGuide('departure'),
   route:()=>{if(sheet.open)closeSheet();location.hash='map';},
-  wifi:()=>{if(!H())return houses('wifi');simpleRequest('Подскажите, пожалуйста, название сети и пароль Wi-Fi для нашего дома.');},
+  wifi:showWifi,
   restaurant:()=>simpleRequest('Хотели бы согласовать посещение ресторана «БабинДвор». Подскажите часы работы, наличие столика и условия для нашей брони.'),
   breakfast:()=>simpleRequest('Хотели бы записаться на завтрак. Подскажите время, наличие мест и стоимость для нашей брони.'),
   'close-story':closeStory,'story-prev':()=>showStory(storyIndex-1),'story-next':()=>showStory(storyIndex+1)
 };
 window.addEventListener('hashchange',()=>{if(sheet.open)closeSheet();if(['#home','#pre','#after'].includes(location.hash)){phase=location.hash==='#home'?'in':location.hash.slice(1);save('phase',phase);}else if(phase==='after'){phase='in';save('phase',phase);}render();window.scrollTo({top:0,behavior:'instant'});});
 render();
+
+document.documentElement.removeAttribute('data-starting');
+document.getElementById('guide-boot')?.remove();

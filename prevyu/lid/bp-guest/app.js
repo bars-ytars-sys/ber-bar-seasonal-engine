@@ -1,4 +1,4 @@
-import D from './data.js?v=20261027-contact';
+import D from './data.js?v=20261223-guest';
 import {availableForHouse,requestTarget,supplySelection} from './guest-rules.js?v=20261026-menu';
 import {createHousePhoto} from './house-photo.js';
 import {createInteractiveMap} from './interactive-map.js?v=20261029-light';
@@ -57,7 +57,7 @@ function selectHouse(id){
 function houses(next=''){pendingHouseAction=next;show('Какой у вас дом?',`<p class="note" style="margin-bottom:16px">Выберите дом — покажем время заезда, выезда, Wi-Fi и услуги именно для него.</p><div class="house-choices"><button class="house-choice" data-house-choice="" aria-pressed="${!house}"><b>Вся территория</b><small>Общая информация о базе</small></button>${D.houses.map(h=>`<button class="house-choice" data-house-choice="${h.id}" aria-pressed="${house===h.id}"><b>${esc(h.name)}</b><small>До ${h.capacity} гостей · ${esc(h.bath)}</small></button>`).join('')}</div>`,'Ваш дом');}
 function showHousePhoto(id=house){const h=D.houses.find(item=>item.id===id);if(!h)return houses();show(h.name,`<img class="house-full-photo" src="${esc(h.image)}" alt="${esc(h.name)} — фото дома"><p class="note">До ${h.capacity} гостей · ${esc(h.bath)}</p><a class="outline-button" href="${esc(h.url)}" target="_blank" rel="noopener">Страница дома ↗</a>`,'Фото вашего дома');popup.classList.add('house-photo-sheet');}
 function renderAfterStay(){
- $('after-stay').innerHTML=`<div class="after-intro"><p class="eyebrow">До новых встреч</p><h2>Спасибо, что выбрали нас</h2><p>Надеемся, вы увезли с собой тепло, тишину и хорошие воспоминания. Будем рады видеть вас снова в «Барских полях».</p></div><article class="return-coupon"><img loading="lazy" decoding="async" src="assets/guest-coupon.png" alt="Купон на 3 000 рублей на дополнительные услуги при следующем приезде" width="1080" height="1350"><div><h3>Для вашего следующего отдыха</h3><p>${esc(D.afterstay.scope)}. ${esc(D.afterstay.terms)}</p><div class="coupon-code"><small>Ваш купон</small><strong>${esc(D.afterstay.code)}</strong><button class="text-button" data-copy-coupon>Скопировать код</button></div><div class="form-actions"><a class="primary-button" href="assets/guest-coupon.png" download="Барские-поля-купон-3000.png">Сохранить купон ↓</a><button class="outline-button" data-booking-contact>Обсудить следующий приезд</button></div></div></article><article class="winter-card"><span class="service-icon">${icon('gift')}</span><div><p class="eyebrow">Впереди — зима</p><h3>Новый год по-барски</h3><p>Готовим зимнюю горку и каток. Об открытии расскажем отдельно, а новогодний отдых уже можно спланировать.</p><a class="text-button" href="https://barskie-polya.ru/new-year" target="_blank" rel="noopener">Посмотреть Новый год ↗</a></div></article><div class="after-reviews"><h3>Как прошёл ваш отдых?</h3><p>Будем благодарны за несколько слов о вашем приезде.</p>${D.reviews.map(r=>`<a class="outline-button" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>`).join('')}</div>`;
+ $('after-stay').innerHTML=`<div class="after-intro"><p class="eyebrow">До новых встреч</p><h2>Спасибо, что выбрали нас</h2><p>Надеемся, вы увезли с собой тепло, тишину и хорошие воспоминания. Будем рады видеть вас снова в «Барских полях».</p></div><article class="return-coupon"><img loading="lazy" decoding="async" src="assets/guest-coupon.png" alt="Купон на 3 000 рублей на дополнительные услуги при следующем приезде" width="1080" height="1350"><div><h3>Для вашего следующего отдыха</h3><p>${esc(D.afterstay.scope)}. ${esc(D.afterstay.terms)}</p><div class="coupon-code"><small>Ваш купон</small><strong>${esc(D.afterstay.code)}</strong><button class="text-button" data-copy-coupon>Скопировать код</button></div><div class="form-actions"><a class="primary-button" href="assets/guest-coupon.png" download="Барские-поля-купон-3000.png">Сохранить купон ↓</a><button class="outline-button" data-booking-contact>Обсудить следующий приезд</button></div></div></article><article class="winter-card"><span class="service-icon">${icon('gift')}</span><div><p class="eyebrow">Зимний отдых</p><h3>Новый год по-барски</h3><p>Запланируйте каникулы в доме у леса. Перед прогулкой уточните у администратора, открыты ли горка и каток.</p><a class="text-button" href="https://barskie-polya.ru/new-year" target="_blank" rel="noopener">Посмотреть Новый год ↗</a></div></article><div class="after-reviews"><h3>Как прошёл ваш отдых?</h3><p>Будем благодарны за несколько слов о вашем приезде.</p>${D.reviews.map(r=>`<a class="outline-button" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>`).join('')}</div>`;
 }
 
 function renderContext(){
@@ -150,9 +150,33 @@ function prepare(text,target='booking'){
  recipient(target==='administrator'?'administrator':'booking');
  $('copy-request').onclick=()=>copy($('request-text').value);
 }
+async function copyWifi(button) {
+ const password=button.dataset.copyWifi==='password';
+ const value=password?D.stay.wifi_password:H()?.name;
+ const status=$('wifi-status');
+ if(!value||!status)return;
+ let copied=false;
+ // A cross-origin frame may lack clipboard-write even for a tap.
+ const policy=document.permissionsPolicy||document.featurePolicy;
+ if(!policy?.allowsFeature||policy.allowsFeature('clipboard-write')){
+  try{await navigator.clipboard.writeText(value);copied=true}catch{}
+ }
+ if(!status.isConnected)return;
+ if(!copied){
+  const field=document.createElement('textarea');
+  field.value=value;field.readOnly=true;
+  field.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';
+  status.after(field);
+  try{field.focus({preventScroll:true});field.select();field.setSelectionRange(0,value.length);copied=document.execCommand('copy')}catch{}
+  finally{field.remove();button.focus({preventScroll:true})}
+ }
+ const hidden=password&&popup.querySelector('[data-wifi-reveal]').getAttribute('aria-expanded')!=='true';
+ status.textContent=copied?(password?'Пароль скопирован.':'Логин скопирован.'):
+   (hidden?'Нажмите «Показать пароль», затем выделите его и скопируйте.':'Выделите текст и скопируйте его вручную.');
+}
 function wifi(){
  const h=H();if(!h)return houses('wifi');
- show('Wi-Fi в вашем доме',`<p class="note">Логин — название выбранного дома. Если подключение не получилось, поможет администратор базы.</p><div class="wifi-credentials"><div><small>Логин / название дома</small><strong>${esc(h.name)}</strong><button class="text-button" data-copy-wifi="login">Скопировать логин</button></div><div><small>Пароль</small><strong id="wifi-password" aria-live="polite">${'•'.repeat(D.stay.wifi_password.length)}</strong><button class="text-button" data-wifi-reveal>Показать пароль</button><button class="text-button" data-copy-wifi="password">Скопировать пароль</button></div></div><button class="outline-button" data-contact>Нужна помощь с подключением</button>`,'Интернет и Wi-Fi');
+ show('Wi-Fi в вашем доме',`<p class="note">Используйте название вашего дома как логин. Если нужна помощь, позвоните администратору.</p><div class="wifi-credentials"><div><small>Логин</small><strong id="wifi-login">${esc(h.name)}</strong><button class="text-button" data-copy-wifi="login">Скопировать логин</button></div><div><small>Пароль</small><strong id="wifi-password" aria-live="polite">${'•'.repeat(D.stay.wifi_password.length)}</strong><button class="text-button" data-wifi-reveal aria-expanded="false">Показать пароль</button><button class="text-button" data-copy-wifi="password">Скопировать пароль</button></div></div><p id="wifi-status" class="note" role="status"></p><a class="outline-button" href="${esc(D.contacts.administrator.phone_url)}">Позвонить администратору</a>`,'Интернет');
 }
 
 function localAnswer(text){
@@ -169,7 +193,7 @@ function ask(q){if(!q)return;chatHistory.push({who:'user',text:q},{who:'assistan
 function switchTab(value){tab=['pre','after'].includes(value)?value:'home';updateURL(true);renderContext();renderGuide($('guide-search').value);if(!phoneViewport.matches)$('quick').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})}
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');if(!el)return;const d=el.dataset;
- if('bookingContact'in d)contact('booking');else if('copyCoupon'in d)copy(D.afterstay.code,'Код купона скопирован.');else if('copyWifi'in d)copy(d.copyWifi==='login'?H()?.name||'':D.stay.wifi_password,'Скопировано. Вставьте в настройках Wi-Fi.');else if('wifiReveal'in d){const open=el.getAttribute('aria-expanded')!=='true';el.setAttribute('aria-expanded',String(open));$('wifi-password').textContent=open?D.stay.wifi_password:'•'.repeat(D.stay.wifi_password.length);el.textContent=open?'Скрыть пароль':'Показать пароль';}else if('housePhoto'in d)showHousePhoto();else if('contact'in d)contact();else if('chat'in d)chat();else if('houses'in d)houses();else if('wifi'in d)wifi();else if('houseChoice'in d)selectHouse(d.houseChoice);else if('tab'in d)switchTab(d.tab);
+ if('bookingContact'in d)contact('booking');else if('copyCoupon'in d)copy(D.afterstay.code,'Код купона скопирован.');else if('copyWifi'in d)copyWifi(el);else if('wifiReveal'in d){$('wifi-status').textContent='';const open=el.getAttribute('aria-expanded')!=='true';el.setAttribute('aria-expanded',String(open));$('wifi-password').textContent=open?D.stay.wifi_password:'•'.repeat(D.stay.wifi_password.length);el.textContent=open?'Скрыть пароль':'Показать пароль';}else if('housePhoto'in d)showHousePhoto();else if('contact'in d)contact();else if('chat'in d)chat();else if('houses'in d)houses();else if('wifi'in d)wifi();else if('houseChoice'in d)selectHouse(d.houseChoice);else if('tab'in d)switchTab(d.tab);
  else if('serviceCategory'in d){serviceCategory=d.serviceCategory;serviceExpanded=false;renderServices()}else if('service'in d)orderService(d.service);
  else if('productInfo'in d)productInfo(d.productInfo);else if('productAdd'in d){foodQty(d.productAdd,1);close();toast('Блюдо добавлено в список заказа.')}else if('foodCategory'in d){foodCategory=d.foodCategory;renderFood()}else if('foodAdd'in d)foodQty(d.foodAdd,1);else if('foodRemove'in d)foodQty(d.foodRemove,-1);
  else if('question'in d)ask(d.question);
@@ -191,3 +215,6 @@ updateURL();renderContext();renderServices();renderFood();renderGuide();
 syncMobileScreen(true);
 initExperience({data:D,sections,house:H,icon,close,wifi});
 if(!phoneViewport.matches&&['#food','#services','#map','#guide','#reviews'].includes(location.hash))requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView({block:'start',behavior:'instant'}));
+
+document.documentElement.removeAttribute('data-starting');
+document.getElementById('guide-boot')?.remove();

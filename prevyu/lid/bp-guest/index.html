@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-starting>
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#243d34"><meta name="robots" content="noindex,nofollow">
@@ -9,8 +9,42 @@
  <link rel="stylesheet" href="interactive-map.css?v=20261023-map">
  <link rel="stylesheet" href="guest-updates.css?v=20261027-contact">
  <script src="connection.js?v=20261029-light" defer></script>
+ <link rel="modulepreload" href="./data.js?v=20261223-guest">
+ <link rel="modulepreload" href="./guest-rules.js?v=20261026-menu">
+ <link rel="modulepreload" href="./house-photo.js">
+ <link rel="modulepreload" href="./interactive-map.js?v=20261029-light">
+ <link rel="modulepreload" href="./map-data.js?v=20261029-light">
+ <link rel="modulepreload" href="./experience.js?v=20261026-menu">
+ <style>
+  html[data-starting] body{overflow:hidden;background:#f4f1e9}
+  html[data-starting] body>:not(#guide-boot){visibility:hidden!important;pointer-events:none!important}
+  #guide-boot{position:fixed;inset:0;z-index:2147483646;display:grid;align-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#f4f1e9;color:#243d34;font:16px/1.5 Manrope,Rubik,Arial,sans-serif}
+  #guide-boot img{width:175px;height:60px;object-fit:contain;background:#243d34;padding:10px;border-radius:12px}
+  #guide-boot a{display:block;padding:12px;color:inherit;text-decoration:underline}
+  #guide-boot details{max-width:320px}
+  #guide-boot summary{cursor:pointer;padding:12px}
+  #wifi-login,#wifi-password{-webkit-user-select:text;user-select:text}
+ </style>
+ <script type="module" src="app.js?v=20261223-guest"></script>
 </head>
 <body data-mobile-screen="home">
+ <div id="guide-boot">
+  <img src="assets/logo.svg" alt="Барские поля">
+  <div role="status">Загружаем путеводитель…</div>
+  <details><summary>Не открывается?</summary>
+   <a href="">Попробовать ещё раз</a>
+   <a href="tel:+79010510220">Позвонить администратору</a>
+  </details>
+  <noscript>Включите JavaScript в браузере, чтобы открыть путеводитель.</noscript>
+ </div>
+ <script>
+  setTimeout(function(){
+   var start=document.getElementById('guide-boot');
+   if(!start)return;
+   start.querySelector('[role=status]').textContent='Загрузка занимает больше времени, чем обычно. Проверьте подключение к интернету.';
+   start.querySelector('details').open=true;
+  },8000);
+ </script>
  <a href="#main" class="skip">К содержимому</a>
  <header class="masthead"><div class="masthead-inner"><a href="#home" aria-label="Барские поля — путеводитель"><img src="assets/logo.svg" width="234" height="44" alt="Барские поля"></a><div class="masthead-right"><span>Всегда рядом с вашим отдыхом</span><button class="contact-top" data-contact aria-label="Связаться с базой"><span class="contact-label">Связаться с базой</span><span class="contact-icon" data-icon="chat"></span></button></div></div></header>
  <main id="main" class="page">
@@ -23,7 +57,7 @@
   <section id="after-stay" class="after-stay" hidden></section>
   <nav id="guest-stories" class="guest-stories" aria-label="Короткие памятки"></nav>
   <nav class="shortcuts" aria-label="Быстрые действия"><a href="#food"><span data-icon="food"></span>Меню кухни</a><a href="#services"><span data-icon="bath"></span>Баня и услуги</a><a href="#map"><span data-icon="map"></span>Карта территории</a><a href="#guide" class="mobile-shortcut"><span data-icon="book"></span>Памятка гостя</a><button data-chat><span data-icon="chat"></span>Помощник гостя</button><a href="#reviews" class="mobile-shortcut"><span data-icon="heart"></span>Оставить отзыв</a></nav>
-  <aside class="winter-note"><span data-icon="gift"></span><div><b>Готовимся к зиме</b><p>Скоро — зимняя горка и каток. Об открытии сообщим дополнительно.</p></div><a href="https://barskie-polya.ru/new-year" target="_blank" rel="noopener">Новый год ↗</a></aside>
+  <aside class="winter-note"><span data-icon="gift"></span><div><b>Зимние забавы</b><p>Горка и каток работают в подходящую погоду. Уточните у администратора, открыты ли они сегодня.</p></div><a href="https://barskie-polya.ru/new-year" target="_blank" rel="noopener">Новый год ↗</a></aside>
   <section id="services" class="content-section"><div class="section-head"><div><p class="eyebrow">Добавьте приятного</p><h2 id="services-title">Можно заказать</h2></div><button class="text-button" data-contact>Уточнить у администратора ↗</button></div><p class="section-lead">Чаны и услуги согласуем с отделом бронирования, принадлежности — с администратором базы.</p><div id="service-categories" class="chips" aria-label="Категории услуг"></div><div id="service-grid" class="service-grid"></div><div class="service-bottom"><button id="more-services" class="outline-button">Показать все услуги</button></div></section>
   <section id="food" class="content-section food-section"><div class="section-head"><div><p class="eyebrow">К столу, без хлопот</p><h2>Меню нашей кухни</h2></div><a class="text-button" href="https://barskie-polya.ru/menu" target="_blank" rel="noopener">Открыть полное меню ↗</a></div><p id="food-note" class="section-lead"></p><div class="menu-controls"><div id="food-categories" class="chips" aria-label="Категории меню"></div><label class="menu-search"><span class="sr-only">Поиск блюда</span><input id="food-search" type="search" placeholder="Найти блюдо" autocomplete="off"></label></div><div id="food-grid" class="food-grid"></div><p id="food-empty" class="empty" hidden>Такого блюда в меню нет. Попробуйте другое название.</p><div class="cart-panel" id="cart-panel" hidden><div><strong id="cart-count"></strong><small id="cart-sum"></small></div><button class="primary-button" id="open-cart">Подготовить заказ →</button></div></section>
   <section id="guide" class="content-section"><div class="section-head"><div><p class="eyebrow">Чтобы всё было понятно</p><h2 id="guide-title">О доме и территории</h2></div></div><label class="guide-search"><span data-icon="search"></span><span class="sr-only">Поиск по путеводителю</span><input id="guide-search" type="search" placeholder="Wi-Fi, выезд, мангал, питомцы…" autocomplete="off"><button id="clear-search" aria-label="Очистить поиск" hidden>×</button></label><div id="guide-sections" class="guide-grid"></div></section>
@@ -36,5 +70,5 @@
  <dialog id="sheet" class="sheet"><div class="sheet-grip" aria-hidden="true"></div><div class="sheet-head"><p id="sheet-eyebrow" class="eyebrow"></p><button id="close-sheet" class="close-button" aria-label="Закрыть окно">×</button></div><h2 id="sheet-title"></h2><div id="sheet-body"></div></dialog>
  <dialog id="story-view" class="story-view" aria-label="Короткая памятка"><div id="story-progress" class="story-progress"></div><header class="story-head"><span>Памятка гостя</span><button id="close-story" aria-label="Закрыть памятку">×</button></header><div id="story-body" class="story-body"></div><div class="story-controls"><button id="previous-story" aria-label="Предыдущий слайд">←</button><span id="story-count"></span><button id="next-story" aria-label="Следующий слайд">→</button></div><button id="story-action" class="story-action"></button><p class="story-hint">Нажмите справа, чтобы листать · удерживайте для паузы</p></dialog>
  <div id="toast" class="toast" role="status" aria-live="polite"></div>
- <script type="module" src="app.js?v=20261029-light"></script>
+
 </body></html>

@@ -1,8 +1,8 @@
 // Scope is restricted to this guide. Never intercept the main resort website.
 const scope = new URL(self.registration.scope);
 const prefix = 'berbar-guest:'+scope.pathname+':';
-const cacheName = prefix+'20261029-light';
-const shell = ["./", "assets/tree.svg", "style.css?v=20261029-light", "phone.css?v=20261013-phone", "experience.css?v=20261026-menu", "interactive-map.css?v=20261023-map", "guest-updates.css?v=20261027-contact", "connection.js?v=20261029-light", "app.js?v=20261029-light", "./data.js?v=20261027-contact", "./guest-rules.js?v=20261026-menu", "./house-photo.js", "./interactive-map.js?v=20261029-light", "./map-data.js?v=20261029-light", "./experience.js?v=20261026-menu", "assets/fonts/noto-serif-display.woff", "assets/fonts/rubik-cyrillic.woff2", "assets/fonts/rubik-latin.woff2"];
+const cacheName = prefix+'20261223-guest';
+const shell = ["./", "assets/tree.svg", "style.css?v=20261029-light", "phone.css?v=20261013-phone", "experience.css?v=20261026-menu", "interactive-map.css?v=20261023-map", "guest-updates.css?v=20261027-contact", "connection.js?v=20261029-light", "app.js?v=20261223-guest", "./data.js?v=20261223-guest", "./guest-rules.js?v=20261026-menu", "./house-photo.js", "./interactive-map.js?v=20261029-light", "./map-data.js?v=20261029-light", "./experience.js?v=20261026-menu", "assets/fonts/noto-serif-display.woff", "assets/fonts/rubik-cyrillic.woff2", "assets/fonts/rubik-latin.woff2"];
 const key = input => {const u=new URL(typeof input==='string'?input:input.url,scope);u.search='';u.hash='';if(u.pathname===scope.pathname+'index.html')u.pathname=scope.pathname;return u.href;};
 const allowed = url => url.origin===scope.origin && url.pathname.startsWith(scope.pathname);
 const image = url => /\.(?:webp|png|jpe?g|svg|woff2?)$/i.test(url.pathname);
@@ -20,7 +20,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
   // Only the small application shell; never all houses, map images or PDFs.
   await Promise.all(shell.map(async file=>{
-    const url=new URL(file,scope),response=await fetch(url,{cache:'force-cache'});
+    const url=new URL(file,scope),response=await fetch(url,{cache:'no-cache'});
     if(!response.ok)throw new Error('Guide shell unavailable');
     await cache.put(key(url.href),response);
   }));

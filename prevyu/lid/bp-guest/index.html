@@ -38,6 +38,12 @@
   <noscript>Включите JavaScript в браузере, чтобы открыть путеводитель.</noscript>
  </div>
  <script>
+  // Signal only the official BP page, after the guide has finished its initial render.
+  if(window.parent!==window)document.addEventListener('DOMContentLoaded',function(){
+   if(!document.documentElement.hasAttribute('data-starting') && !document.getElementById('guide-boot')){
+    window.parent.postMessage('bp-guest-ready-v1','https://barskie-polya.ru');
+   }
+  },{once:true});
   setTimeout(function(){
    var start=document.getElementById('guide-boot');
    if(!start)return;

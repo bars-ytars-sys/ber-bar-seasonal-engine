@@ -3810,6 +3810,10 @@ dialog.bpc-date-dialog.bst.bpds-trip-dialog{width:min(440px,calc(100vw - 24px));
   tripDialog.addEventListener('cancel',e=>{e.preventDefault();tripDialog.close();});
   tripDialog.addEventListener('click',e=>{if(e.target!==tripDialog)return;const r=tripDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)tripDialog.close();});
   tripDialog.addEventListener('keydown',tripKeys);
+  window.addEventListener('keydown',e=>{
+   if(e.key!=='Escape'||!tripDialog.open)return;
+   e.preventDefault();e.stopImmediatePropagation();tripDialog.close();
+  },true);
   section.querySelector('.bpds-form').addEventListener('submit',e=>{e.preventDefault();if(mode==='dates')search();});
   syncControls();
 

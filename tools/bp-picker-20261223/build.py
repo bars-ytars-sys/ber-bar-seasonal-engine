@@ -52,6 +52,12 @@ h = one(h, "if (!hasLinkedSelection) restoreTrip();", "if (!hasLinkedSelection &
 h = one(h,'if(close)close.click();const go=()=>section.scrollIntoView(', "if(close)close.click();if(mode!=='dates')setMode('dates');const go=()=>section.scrollIntoView(")
 h = one(h,"catalog:'/houses',winter:'/new-year'","catalog:'https://barskie-polya.ru/houses',winter:'https://barskie-polya.ru/new-year'")
 h = one(h,"const catalogueHref='/houses';","const catalogueHref='https://barskie-polya.ru/houses';")
+# An inherited page handler cancels native Escape even when the trip dialog is open.
+h = one(h, "  tripDialog.addEventListener('keydown',tripKeys);", """  tripDialog.addEventListener('keydown',tripKeys);
+  window.addEventListener('keydown',e=>{
+   if(e.key!=='Escape'||!tripDialog.open)return;
+   e.preventDefault();e.stopImmediatePropagation();tripDialog.close();
+  },true);""")
 # Put a route out of the planner next to its main action, even before a search.
 h = one(h, '<p class="bpds-form-hint">Дом заранее выбирать не нужно. Проверим все подходящие варианты.</p>', '<p class="bpds-form-hint"><a href="${catalogueHref}" class="bpds-open-catalog">Открыть каталог всех 15 домов</a><span hidden></span></p>')
 h = one(h,"section.querySelector('.bpds-form-hint').textContent=dated?'Дом заранее выбирать не нужно. Проверим все подходящие варианты.':'Выберите дом ниже и откройте «Даты и цены». Даты можно применить ко всем домам.';", """section.querySelector('.bpds-open-catalog').hidden=!dated;

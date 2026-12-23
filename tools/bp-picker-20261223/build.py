@@ -1,4 +1,4 @@
-"""Isolated preview. Run with a fresh barskie-polya.ru homepage snapshot."""
+"""Build the isolated BP preview with build.py homepage.html booking.html."""
 from pathlib import Path
 import re, sys, hashlib
 
@@ -70,6 +70,13 @@ h = one(h, '</head>', """<style>
 #bb-stay[data-search-mode="dates"] .bpds-form-hint{text-align:center}
 </style></head>""")
 h = one(h,'<a class="aud-btn aud-btn--main" href="#zayavka">Подобрать дом</a>', '<button class="aud-btn aud-btn--main" type="button" aria-haspopup="dialog" aria-controls="bp-fast" data-bp-fast>Подобрать дом</button>')
+# The demo disables analytics. Its header must not inherit the 300 ms statistics
+# redirect, or Tilda's 500 ms fade-out redirect. Use ordinary browser navigation.
+h = one(h, "class='tn-atom js-click-zero-stat'\nhref=\"" + booking + '\"' + key,
+        "class='tn-atom'\nhref=\"" + booking + '\" data-bp-booking')
+h = one(h, "var goTo=this.getAttribute('href');if(goTo!==null&&!goTo.startsWith('#'))",
+        "var goTo=this.getAttribute('href');if(this.matches('[data-bp-booking], .demo-ny-mobile-book, #bb-stay [data-checkout]'))return;if(goTo!==null&&!goTo.startsWith('#'))")
+h = one(h, "</head>", (base/'booking-transition.html.inc').read_text() + "</head>")
 # Keep forms and counters offline. The only cross-origin data calls are read-only availability lookups.
 h=re.sub(r'<script\b[^>]*>.*?</script>',lambda m:'' if any(x in m[0] for x in ['mc.yandex.ru/metrika/', 'tildastatscript']) else m[0],h,flags=re.I|re.S)
 h=re.sub(r'<noscript>[^<]*<div>[^<]*<img[^>]*mc\.yandex\.ru[^>]*>.*?</noscript>', '', h, flags=re.I|re.S)
@@ -79,7 +86,7 @@ h=h.replace('window.location.pathname', 'location.pathname').replace('location.p
 # JS with new URL(...).pathname is unaffected.
 guard="""<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://public-api.reservationsteps.ru/v1/api/closed_dates_with_reasons https://public-api.reservationsteps.ru/v1/api/min_prices; frame-src 'none'; object-src 'none'; img-src https://*.maps.yandex.net https://yastatic.net/s3/front-maps-static/ data: blob: https://*.tildacdn.com https://*.tildacdn.info https://bars-ytars-sys.github.io https://barskie-polya.ru; script-src 'self' https://api-maps.yandex.ru https://yastatic.net/s3/front-maps-static/ 'unsafe-inline' 'unsafe-eval' https://*.tildacdn.com https://neo.tildaapi.com https://bars-ytars-sys.github.io">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self' https://widget.reservationsteps.ru https://reservationsteps.ru https://public-api.reservationsteps.ru/v1/api/closed_dates_with_reasons https://public-api.reservationsteps.ru/v1/api/min_prices; frame-src 'none'; object-src 'none'; img-src https://*.maps.yandex.net https://yastatic.net/s3/front-maps-static/ data: blob: https://*.tildacdn.com https://*.tildacdn.info https://bars-ytars-sys.github.io https://barskie-polya.ru; script-src 'self' https://widget.reservationsteps.ru https://api-maps.yandex.ru https://yastatic.net/s3/front-maps-static/ 'unsafe-inline' 'unsafe-eval' https://*.tildacdn.com https://neo.tildaapi.com https://bars-ytars-sys.github.io">
 <script>window.__bpSource=new URL("https://barskie-polya.ru/");
 document.addEventListener("submit",function(e){e.preventDefault();if(!e.target.matches("#bp-fast-form, #bb-stay .bpds-form"))e.stopImmediatePropagation()},true);
 </script>"""
@@ -112,7 +119,42 @@ form=one(form,'   last=trigger;dates();screen(false);dialog.showModal();',"""   
      setGuests(Number(stay.querySelector('[data-adults]').value)+Number(stay.querySelector('[data-children]').value));
    }
    dates();screen(false);dialog.showModal();""")
+# The demo page starts at the date controls. Do not have the widget scroll
+# past them once before and once after its initial availability response.
+h=h.replace(booking,'./booking/?scroll_to_rooms=0')
+h=h.replace("new URL('https://barskie-polya.ru/booking')","new URL('./booking/',location.href)")
+h=one(h,"children:JSON.stringify(state.children),scroll_to_rooms:1","children:JSON.stringify(state.children),scroll_to_rooms:0")
+h=one(h,"u.searchParams.set('scroll_to_rooms','1');return u.href;\n }\n function returnUrl", "u.searchParams.set('scroll_to_rooms','0');return u.href;\n }\n function returnUrl")
+h=h.replace('Проверить даты и забронировать','Цены на мои даты')
 h=one(h,'</body>',form+'\n</body>')
 h=re.sub(r'[ \t]+$', '', h, flags=re.MULTILINE)
 (out/'index.html').write_text(h)
 print(out)
+# Keep the real provider widget and options intact. Only the outer demo page
+# controls first paint, local navigation and the space reserved while loading.
+b=Path(sys.argv[2]).read_text()
+assert 'data-tilda-page-id="41939067"' in b
+b=re.sub(r'<script\b[^>]*>.*?</script>',lambda m:'' if any(x in m[0] for x in ['mc.yandex.ru/metrika/', 'tildastatscript']) else m[0],b,flags=re.I|re.S)
+b=re.sub(r'<noscript>[^<]*<div>[^<]*<img[^>]*mc\.yandex\.ru[^>]*>.*?</noscript>', '', b, flags=re.I|re.S)
+b=one(b,'<title>', '<title>Демо БП · ')
+b=one(b,'<meta charset="utf-8" />','<meta charset="utf-8" />'+(base/'booking-page.html.inc').read_text())
+b=b.replace('window.location.pathname','location.pathname').replace('location.pathname', "'/booking'")
+b=b.replace('Проверить даты и забронировать','Цены на мои даты')
+b=one(b,'href="/#bb-stay"'+key,'href="#bp-frame-area"'+key)
+b=b.replace('href="/booking"','href="#bp-frame-area"')
+b=b.replace('href="/#','href="../#').replace('href="/"','href="../"')
+b=re.sub(r'\b(href|src|poster)=(["\x27])/(?!/)',r'\1=\2https://barskie-polya.ru/',b)
+b=one(b,'<span id="bp-booking-selection">Вы можете вернуться к выбору и продолжить бронирование</span>', '<h1>Онлайн-бронирование</h1><span id="bp-booking-selection">Барские поля</span>')
+b=one(b,"const u=new URL('/',base);","const u=new URL('../',base);")
+b=one(b,'href="https://barskie-polya.ru/#bb-stay">← К выбору отдыха','href="../#bb-stay">← К выбору отдыха')
+b=one(b,'<div id="booking_iframe"',(base/'booking-status.html.inc').read_text()+'<div id="booking_iframe"')
+loader='https://widget.reservationsteps.ru/iframe/library/dist/booking_iframe.js'
+b=one(b,'<script src="'+loader+'"></script> <script type="text/javascript">','''</section><script async id="bp-booking-library" src="'''+loader+'''"></script><script>
+function startBPBooking(){''')
+b=one(b,'BnovoBookFrame.init();\n})();','''BnovoBookFrame.init();
+})();
+}
+if(typeof BookingIframe==='function')startBPBooking();
+else document.getElementById('bp-booking-library').addEventListener('load',startBPBooking,{once:true});''')
+(out/'booking').mkdir(exist_ok=True)
+(out/'booking/index.html').write_text(re.sub(r'[ \t]+$', '', b, flags=re.MULTILINE))

@@ -72,6 +72,18 @@
   reduced.addEventListener('change',()=>reduced.matches?pause():resume());
 })();
 
+// БП. Пункт меню ведёт сразу в конструктор, отдельная акция и форма остаются на своих местах.
+(() => {
+  if (!['barskie-polya.ru', 'www.barskie-polya.ru'].includes(location.hostname)) return;
+  const selector = '#rec1185050696 [data-elem-id="1796814377064000001"] a[href="#certificate"]';
+  const update = () => {
+    const link = document.querySelector(selector);
+    if (link) link.href = 'https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/bp-certificate-order/index.html?v=7059609';
+  };
+  update();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, { once: true });
+})();
+
 // Пункт меню «Подарочные сертификаты»: где на странице нет попапа #certificate (/split, /booking), ведём на страницу заказа сертификата.
 addEventListener('click',e=>{const a=e.target.closest?.('a[href="#certificate"]');if(!a||document.querySelector('[data-tooltip-hook="#certificate"]'))return;e.preventDefault();e.stopImmediatePropagation();location.href='https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/prevyu/lid/bp-certificate-order/index.html?v=7059609';},true);
 

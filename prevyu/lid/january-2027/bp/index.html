@@ -2,7 +2,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self' https://feeds.tildaapi.com/api/getfeed/ https://neo.tildacdn.com/js/ https://widget.reservationsteps.ru https://reservationsteps.ru https://public-api.reservationsteps.ru/v1/api/closed_dates_with_reasons https://public-api.reservationsteps.ru/v1/api/min_prices; frame-src 'self' https://widget.reservationsteps.ru https://yandex.ru/maps-reviews-widget/ https://yandex.ru/map-widget/; object-src 'none'; img-src 'self' https://*.maps.yandex.net https://yastatic.net/s3/front-maps-static/ data: blob: https://*.tildacdn.com https://*.tildacdn.info https://bars-ytars-sys.github.io https://barskie-polya.ru https://ecobr.ru https://widget.reservationsteps.ru; script-src 'self' https://widget.reservationsteps.ru https://api-maps.yandex.ru https://yastatic.net/s3/front-maps-static/ 'unsafe-inline' 'unsafe-eval' https://*.tildacdn.com https://neo.tildaapi.com https://bars-ytars-sys.github.io">
 <script>window.giftRoute=new URL("https://barskie-polya.ru/");
-document.addEventListener("submit",function(e){if(!e.target.matches("#bb-stay .bpds-form")){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener("submit",function(e){if(!e.target.matches("#bb-stay .bpds-form")){e.preventDefault();e.stopImmediatePropagation();
+  if (e.target.matches('#kv form[data-kv-lead]')) e.target.dispatchEvent(new Event('kv-preview'));
+}},true);
 </script>
 <link rel="stylesheet" href="../bp.css">
 <script defer src="../routes.js"></script>
@@ -5667,8 +5669,49 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
           style="background-image:url('https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261124/folk-winter-guests.webp')"> <span>С друзьями</span></button> <button class="kv__opt" type="button" data-kv-pick="кто" data-kv-val="двое"
           style="background-image:url('https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/storis/bp-svidanie.webp')"> <span>Вдвоём</span></button> <button class="kv__opt" type="button" data-kv-pick="кто" data-kv-val="компания"
           style="background-image:url('https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261124/folk-winter-company.webp')"> <span>Большой компанией</span></button> </div> </section> <!-- ── шаг 2 ── --> <section class="kv__q" data-kv-q="1" hidden> <h3 class="kv__qt">Сколько вас будет?</h3> <div class="kv__grid kv__grid--text"> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="сколько" data-kv-val="2"> <span>Двое</span></button> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="сколько" data-kv-val="4"> <span>Трое-четверо</span></button> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="сколько" data-kv-val="6"> <span>Пять-шесть</span></button> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="сколько" data-kv-val="7"> <span>Больше шести</span></button> </div> </section> <!-- ── шаг 3 ── --> <section class="kv__q" data-kv-q="2" hidden> <h3 class="kv__qt">Что важнее всего?</h3> <div class="kv__grid kv__grid--text"> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="важно" data-kv-val="баня"> <span>Личная баня</span></button> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="важно" data-kv-val="чан"> <span>Банный чан</span></button> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="важно" data-kv-val="тишина"> <span>Своя территория</span></button> <button class="kv__opt kv__opt--text" type="button" data-kv-pick="важно" data-kv-val="дети"> <span>Занятия для детей</span></button> </div> </section> <!-- ── шаг 4: пожелания ── --> <section class="kv__q" data-kv-q="3" hidden> <h3 class="kv__qt">Ваши личные пожелания</h3> <p class="kv__hint">Что важно учесть при подборе: даты, гости с животными,
-        детский стульчик, аллергии, повод для поездки. Можно пропустить.</p> <textarea class="kv__text" aria-label="Ваши пожелания" data-kv-wish rows="3"
-        placeholder="Например: приедем с собакой, нужен детский стульчик"></textarea> <div class="kv__row"> <button class="kv__btn kv__btn--main" type="button" data-kv-done>Показать подбор</button> <button class="kv__btn kv__btn--ghost" type="button" data-kv-skip>Пропустить</button> </div> </section> <!-- ── результат ── --> <section class="kv__res" hidden data-kv-res> <p class="kv__res-label">Вам подойдёт</p> <h3 class="kv__res-name" data-kv-name></h3> <p class="kv__res-text" data-kv-text></p> <ul class="kv__res-list" data-kv-list></ul> <p class="kv__res-wish" data-kv-reswish hidden></p> <div class="kv__res-btns"> <a class="kv__btn kv__btn--main" data-kv-book href="#">Проверить даты и забронировать</a> <a class="kv__btn" data-kv-manager href="#" target="_blank" rel="noopener">Написать менеджеру</a> </div> <button class="kv__again" type="button" data-kv-again>Пройти заново</button> </section> <div class="kv__nav"> <button class="kv__btn kv__btn--ghost" type="button" data-kv-back hidden>Назад</button> </div> </div> </div> <style>
+        детский стульчик, аллергии, повод для поездки. Можно пропустить.</p> <textarea class="kv__text" aria-label="Ваши пожелания" data-kv-wish rows="3" maxlength="700"
+        placeholder="Например: приедем с собакой, нужен детский стульчик"></textarea> <div class="kv__row"> <button class="kv__btn kv__btn--main" type="button" data-kv-done>Показать подбор</button> <button class="kv__btn kv__btn--ghost" type="button" data-kv-skip>Пропустить</button> </div> </section> <!-- ── результат ── --> <section class="kv__res" hidden data-kv-res>
+<div class="kv__choice"> <p class="kv__res-label">Вам подойдёт</p> <h3 class="kv__res-name" data-kv-name></h3> <details data-kv-details><summary>Подробнее о доме</summary> <p class="kv__res-text" data-kv-text></p> <ul class="kv__res-list" data-kv-list></ul></details> </div>
+  <div class="kv__contact">
+    <form data-kv-lead method="post" aria-labelledby="kv-contact-title" autocomplete="off">
+      <h3 id="kv-contact-title" class="kv__qt">Узнать стоимость отдыха</h3>
+      <p class="kv__explain">Менеджер перезвонит, уточнит даты и предложит варианты с ценами.</p>
+      <input type="hidden" name="company">
+      <input type="hidden" name="guests">
+      <input type="hidden" name="priority">
+      <input type="hidden" name="wishes">
+      <input type="hidden" name="house">
+      <div class="kv__fields">
+        <label>Имя <span>по желанию</span>
+          <input type="text" name="firstName" placeholder="Как к вам обращаться" maxlength="60" autocomplete="given-name">
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" required maxlength="24" autocomplete="tel" placeholder="+7 (___) ___-__-__" inputmode="tel">
+        </label>
+      </div>
+      <label class="kv__consent">
+        <input type="checkbox" name="consent" required>
+        <span>Соглашаюсь на обработку персональных данных в соответствии с <a href="https://barskie-polya.ru/privacy" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a></span>
+      </label>
+      <button type="submit" class="kv__btn kv__btn--main">Оставить заявку</button>
+      <p class="kv__note">Демо. Заявка не отправляется.</p>
+    </form>
+    <div class="kv__preview" data-kv-preview hidden>
+      <h3 class="kv__qt" tabindex="-1">Заявка на подбор дома</h3>
+      <p class="kv__explain">Это демо. Данные остались на этой странице.</p>
+      <dl>
+        <div><dt>Дом</dt><dd data-field="house"></dd></div>
+        <div><dt>Поездка</dt><dd data-field="company"></dd></div>
+        <div><dt>Гости</dt><dd data-field="guests"></dd></div>
+        <div><dt>Важно</dt><dd data-field="priority"></dd></div>
+        <div><dt>Пожелания</dt><dd data-field="wishes"></dd></div>
+        <div><dt>Имя</dt><dd data-field="firstName"></dd></div>
+        <div><dt>Телефон</dt><dd data-field="phone"></dd></div>
+      </dl>
+      <button type="button" class="kv__btn kv__btn--ghost" data-kv-edit>Изменить контакты</button>
+    </div>
+  </div>
+   </section> <div class="kv__nav"> <button class="kv__btn kv__btn--ghost" type="button" data-kv-back hidden>Назад</button> <button class="kv__again" type="button" data-kv-again>Пройти заново</button> </div> </div> </div> <style>
 /* Оформление снято с живых блоков сайта: белая карточка, скругление 14px,
    заголовки DespairDisplay заглавными, мятный акцент, кнопки как везде. */
 .kv{
@@ -5790,7 +5833,50 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
   content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;
   border-radius:50%;background:var(--kv-accent);
 }
-.kv__res-btns{display:flex;gap:12px;flex-wrap:wrap}
+#kv .kv__res{display:grid;grid-template-columns:1fr 1.1fr;gap:12px 40px;align-items:start}
+#kv .kv__res > *{min-width:0}
+#kv [data-kv-details] summary{display:none}
+#kv .kv__contact{border-left:1px solid var(--kv-line);padding-left:34px;scroll-margin-block:100px}
+#kv .kv__contact .kv__qt{margin:0 0 6px}
+#kv .kv__explain{color:var(--kv-muted);font-size:15px;line-height:1.45;margin:0 0 18px}
+#kv .kv__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;font-size:14px}
+#kv .kv__fields span{font-size:12px;color:var(--kv-muted);margin-left:3px}
+#kv .kv__fields input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #eee5d55c;border-radius:8px;color:var(--kv-ink);background:#304c44;font:inherit;font-size:16px;scroll-margin-block:100px}
+#kv .kv__fields input::placeholder{font-size:14px;color:#c6cfc9}
+#kv .kv__consent{cursor:pointer;display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4;margin:16px 0;color:var(--kv-muted)}
+#kv .kv__consent input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:var(--kv-accent);cursor:pointer}
+#kv .kv__consent a{color:inherit!important;text-decoration:underline;text-underline-offset:2px}
+#kv .kv__contact :is(input,button,a):focus-visible{outline:2px solid #ffbd8b;outline-offset:2px}
+#kv .kv__contact .kv__btn{width:100%;font:inherit;padding:14px 12px;border-radius:7px}
+#kv .kv__note{font-size:12px;text-align:center;margin:9px 0 0;color:var(--kv-muted)}
+#kv .kv__preview{scroll-margin-block:100px}
+#kv .kv__preview dl{margin:0 0 16px}
+#kv .kv__preview dl div{display:grid;grid-template-columns:32% 1fr;gap:8px;font-size:14px;line-height:1.4;padding:7px 0;border-top:1px solid var(--kv-line)}
+#kv .kv__preview dt{color:var(--kv-muted)}
+#kv .kv__preview dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#kv .kv__res[hidden] + .kv__nav .kv__again{display:none}
+#kv .kv__nav .kv__again{margin:0;min-height:44px}
+#kv:has(.kv__res:not([hidden])) .kv__nav{margin:16px 0 0;display:flex;align-items:center;gap:24px}
+#kv:has(.kv__res:not([hidden])) .kv__step{display:none}
+#kv:has(.kv__res:not([hidden])) .kv__bar{margin-bottom:20px}
+@media(max-width:1000px){
+  #kv .kv__fields{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  #kv .kv__res{grid-template-columns:1fr;gap:15px}
+  #kv .kv__contact{border-left:0;border-top:1px solid var(--kv-line);padding:16px 0 0;grid-row:auto}
+  #kv [data-kv-details] summary{display:inline-flex;align-items:center;gap:9px;min-height:34px;font-size:14px;color:#ffbd8b;cursor:pointer;list-style:none}
+  #kv [data-kv-details] summary::-webkit-details-marker{display:none}
+  #kv [data-kv-details] summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  #kv [data-kv-details][open] summary:after{transform:translateY(2px) rotate(225deg)}
+  #kv .kv__res-text,#kv .kv__res-list{font-size:14px;margin:10px 0 0}
+  #kv .kv__res-name{margin:0;font-size:27px}
+  #kv .kv__explain{margin:0 0 14px;font-size:14px}
+  #kv .kv__preview dl div{grid-template-columns:88px 1fr}
+  #kv:has(.kv__res:not([hidden])) .kv__nav{justify-content:space-between;gap:8px}
+  #kv:has(.kv__res:not([hidden])) .kv__btn--ghost[data-kv-back]{width:90px}
+
+}
 .kv__again{
   display:block;margin:18px 0 0;padding:0;border:0;background:none;cursor:pointer;
   font:inherit;font-size:14px;color:var(--kv-muted);text-decoration:underline;
@@ -5807,7 +5893,6 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
   .kv{padding:0 14px}
   .kv__grid{grid-template-columns:1fr;gap:10px}
   .kv__opt{height:220px}
-  .kv__res-btns{flex-direction:column}
   .kv__btn{text-align:center}
 }
 
@@ -5840,7 +5925,43 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
     дети:   'Ферма с животными и детская комната на базе'
   };
 
-  var МЕНЕДЖЕР = 'https://t.me/bazabarskie_polya';
+  const заявка = корень.querySelector('[data-kv-lead]');
+  const поля = заявка.elements;
+  const просмотр = корень.querySelector('[data-kv-preview]');
+  const телефон = поля.phone;
+  const описание = корень.querySelector('[data-kv-details]');
+  const узкийЭкран = matchMedia('(max-width:760px)');
+  узкийЭкран.addEventListener('change', () => { описание.open = !узкийЭкран.matches; });
+  function контакты() {
+    просмотр.hidden = true;
+    заявка.hidden = false;
+    просмотр.querySelectorAll('dd').forEach(item => item.textContent = '');
+  }
+  function проверитьНомер() {
+    const номер = телефон.value.replace(/[\s()–-]/g, '');
+    const верный = /^(?:[78]?\d{10}|\+7\d{10}|\+[1-689]\d{7,14})$/.test(номер);
+    телефон.setCustomValidity(!телефон.value || верный ? '' : 'Укажите номер целиком, например +7 900 000-00-00.');
+  }
+  телефон.addEventListener('input', проверитьНомер);
+  заявка.addEventListener('kv-preview', function () {
+    проверитьНомер();
+    if (!заявка.reportValidity()) return;
+    const данные = new FormData(заявка);
+    просмотр.querySelectorAll('[data-field]').forEach(function(item) {
+      const поле = item.dataset.field;
+      const текст = String(данные.get(поле) || '').trim();
+      item.parentElement.hidden = !текст;
+      item.textContent = поле === 'phone' ? '••• ••• ' + текст.replace(/\D/g, '').slice(-4) : текст;
+    });
+    заявка.hidden = true;
+    просмотр.hidden = false;
+    просмотр.querySelector('h3').focus({preventScroll:true});
+    просмотр.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  корень.querySelector('[data-kv-edit]').addEventListener('click', function () {
+    контакты();
+    телефон.focus();
+  });
   var ответы = {}, шаг = 0;
   var ВОПРОСЫ = [].slice.call(корень.querySelectorAll('[data-kv-q]'));
   var результат = корень.querySelector('[data-kv-res]');
@@ -5855,6 +5976,8 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
     ВОПРОСЫ.forEach(function (q, i) { q.hidden = i !== шаг; });
     var финал = шаг >= ВОПРОСЫ.length;
     результат.hidden = !финал;
+    описание.open = !узкийЭкран.matches;
+    контакты();
     назад.hidden = шаг === 0;
     if (корень.dataset.started) {
       const t = (финал ? результат : ВОПРОСЫ[шаг]).querySelector('h3');
@@ -5863,7 +5986,7 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
     корень.dataset.started='1';
     полоса.style.width = Math.round((Math.min(шаг, ВОПРОСЫ.length) / ВОПРОСЫ.length) * 100) + '%';
     подпись.textContent = финал
-      ? 'Готово'
+      ? 'Результат подбора'
       : 'Шаг ' + (шаг + 1) + ' из ' + ВОПРОСЫ.length;
   }
 
@@ -5893,6 +6016,9 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
     if (e.target.closest('[data-kv-back]')) { if (шаг > 0) { шаг--; показать(); } }
     if (e.target.closest('[data-kv-again]')) {
       ответы = {}; шаг = 0;
+      заявка.reset();
+      телефон.setCustomValidity('');
+      заявка.querySelectorAll('input[type="hidden"]').forEach(x => x.value = '');
       корень.querySelectorAll('[aria-pressed]').forEach(function (д) {
         д.removeAttribute('aria-pressed');
       });
@@ -5904,7 +6030,6 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
 
   function собрать() {
     var дом = ДОМА[ответы.сколько] || ДОМА[4];
-    корень.querySelector('[data-kv-book]').hidden = ответы.сколько === '7';
     корень.querySelector('[data-kv-name]').textContent = дом.имя;
     корень.querySelector('[data-kv-text]').textContent = дом.текст;
 
@@ -5917,25 +6042,15 @@ tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <
       список.appendChild(li);
     });
 
-    /* Пожелание показываем в результате и уносим менеджеру: иначе гость
-       его написал, а оно никуда не пошло. */
-    var пожелание = (корень.querySelector('[data-kv-wish]') || {}).value || '';
-    пожелание = пожелание.trim();
-    var строка = корень.querySelector('[data-kv-reswish]');
-    строка.hidden = !пожелание;
-    строка.textContent = пожелание ? 'Ваши пожелания: ' + пожелание : '';
-
-    var пожелания = Array.from(корень.querySelectorAll('button[data-kv-pick][aria-pressed=true]'), function(x){return x.innerText.trim()}).join(', ');
-    var письмо = 'Здравствуйте! Прошёл подбор на сайте. \n' + пожелания + '.\n' +
-                 'Подошло: ' + дом.имя + ' (' + дом.гостей + ').' +
-                 (пожелание ? '\nПожелания: ' + пожелание : '');
-    корень.querySelector('[data-kv-manager]')
-      .setAttribute('href', МЕНЕДЖЕР + '?text=' + encodeURIComponent(письмо));
-
-    /* Число гостей передаём в модуль бронирования. Даты не подставляем:
-       модуль принимает только формат ГГГГ-ММ-ДД, а гость их ещё не выбрал. */
-    корень.querySelector('[data-kv-book]').setAttribute('href',
-      'https://barskie-polya.ru/booking?adults=' + Math.min(ответы.сколько || 2, 6) + '&scroll_to_rooms=0');
+    function выбранный(вопрос) {
+      return корень.querySelector('[data-kv-pick="' + вопрос + '"][aria-pressed="true"]').textContent.trim();
+    }
+    поля.company.value = выбранный('кто');
+    поля.guests.value = выбранный('сколько');
+    поля.priority.value = выбранный('важно');
+    поля.wishes.value = корень.querySelector('[data-kv-wish]').value.trim();
+    поля.house.value = дом.имя;
+    корень.querySelector('[data-kv-details] summary').textContent = ответы.сколько === '7' ? 'Подробнее о размещении' : 'Подробнее о доме';
   }
 
   показать();

@@ -1,0 +1,16 @@
+#br-home-layout #br-home-offers,#br-home-layout #rec3546311701,#rec6667982301{display:none!important}
+#br-home-layout #gift{scroll-margin-top:90px}
+#br-home-layout .brh-house__button,#br-home-layout .brx__cta{white-space:normal;box-sizing:border-box;line-height:1.24;text-align:center;max-width:100%;text-wrap:balance}
+#br-home-layout .brh-house__button {padding:9px 12px}
+#br-home-layout #brg .brg__title{font-size:clamp(26px,3.4vw,47px);overflow-wrap:normal}
+#br-home-layout #br-home-newyear{scroll-margin-top:94px}
+@media(max-width:700px){
+ #br-home-layout .brx__cta{padding:10px 16px}
+ #br-home-layout #brg .brg__open{min-height:100%}
+}
+@media(max-width:700px){
+ #br-home-layout #brg .brg__open{min-height:580px;grid-template-rows:300px auto}
+ #br-home-layout #brg .brg__open img{height:300px}
+ #br-home-layout #brg{min-height:580px}
+ #br-home-layout #brg .brg__open-txt{align-self:start}
+}
